@@ -29,8 +29,8 @@
 
 ### Prerequisites
 
-- **Node.js**: >= 18
-- **pnpm**: >= 9
+- **Node.js**: >= 22 (versions used by CI)
+- **pnpm**: >= 11
 
 ### Install & Run
 
@@ -123,6 +123,9 @@ Dark vars are applied three ways (safely layered):
 | **Divider**                | SCSS Module                | Horizontal / vertical orientation                                                                          |
 | **Stack**                  | SCSS Module                | Vertical or horizontal layout with configurable spacing and wrap                                           |
 | **Select**                 | SCSS Module                | `outlined` / `filled` / `ghost`, searchable, clearable, sizes                                              |
+| **Combobox**               | SCSS Module                | Multi-select searchable dropdown, client-side filter or async via `onQueryChange`, loading and empty states |
+| **DatePicker**             | SCSS Module                | Single and range calendar picker; `min`/`max`, clearable, `dd/mm/yyyy` and `yyyy-mm-dd` formats             |
+| **FileUpload**             | SCSS Module                | Drag-and-drop and click upload; `accept`/`maxSize`/`maxFiles` validation, per-file status, `onReject`       |
 | **Checkbox**               | SCSS Module                | Checked / unchecked, indeterminate, colors, error state                                                    |
 | **Radio** / **RadioGroup** | SCSS Module                | Grouped selection, vertical / horizontal orientation                                                       |
 | **Switch**                 | SCSS Module                | On/off toggle, sizes, color, label and helper text                                                         |
@@ -255,7 +258,7 @@ nemo-ui/
 ├── packages/
 │   └── ui/                       # @nemo-ui/ui library
 │       └── src/
-│           ├── components/       # Button, Input, Typography (+ stories)
+│           ├── components/       # All components (+ stories)
 │           ├── foundations/      # Static token objects (colors, spacing, etc.)
 │           ├── theme/            # ThemeTokens, ThemeProvider, useTheme
 │           ├── styles/           # SCSS: _variables, themes.scss, mixins, reset
@@ -305,7 +308,8 @@ Komponen berikut sudah ada di `@nemo-ui/ui` dan digunakan melalui playground / S
 
 - Button, Input, Textarea, Typography
 - Card, Badge, Avatar, AvatarGroup, Divider, Stack
-- Select, Checkbox, Radio, RadioGroup, Switch, FormField
+- Select, Combobox, DatePicker, FileUpload
+- Checkbox, Radio, RadioGroup, Switch, FormField
 - Skeleton, Spinner, Progress, Alert, Toast
 - Modal, Drawer, Tooltip, Popover, Menu
 - Tabs, Table, Pagination, ScrollToTop
@@ -318,9 +322,7 @@ Komponen berikut sudah ada di `@nemo-ui/ui` dan digunakan melalui playground / S
 
 ### Later
 
-- [ ] CI/CD pipeline + visual regression tests
-- [ ] Codegen: auto-generate `themes.scss` dari `tokens.ts`
-- [ ] npm publish (`@nemo-ui/ui`)
+- [ ] Visual regression checks dengan Chromatic aktif (secret `CHROMATIC_PROJECT_TOKEN`)
 
 ---
 
