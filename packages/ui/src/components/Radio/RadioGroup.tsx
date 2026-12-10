@@ -24,6 +24,9 @@ export function RadioGroup({
   const controlled = value !== undefined;
   const currentValue = controlled ? value : internalValue;
 
+  // `value` disebarkan apa adanya (boleh undefined saat belum ada pilihan);
+  // Radio menerjemahkannya menjadi `checked: false` sejak render pertama
+  // supaya input tidak berubah dari uncontrolled menjadi controlled.
   const contextValue = useMemo<RadioGroupContextValue>(
     () => ({
       name,

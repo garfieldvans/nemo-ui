@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 
@@ -31,10 +31,12 @@ describe("Checkbox", () => {
 
   it("honors controlled checked prop", async () => {
     const user = userEvent.setup();
-    render(<Checkbox label="Kontrolled" checked />);
+    const onChange = vi.fn();
+    render(<Checkbox label="Kontrolled" checked onChange={onChange} />);
     const input = screen.getByRole("checkbox");
     await user.click(input);
-    // controlled — click should NOT uncheck it
+    // controlled — parent yang menentukan state, klik hanya memicu onChange
+    expect(onChange).toHaveBeenCalledTimes(1);
     expect(input).toBeChecked();
   });
 

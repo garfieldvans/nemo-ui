@@ -165,13 +165,16 @@ function MenuImpl({
   );
 
   const meta: ItemMeta[] = [];
-  const rendered = flattenChildren(children).map((child) => {
+  const rendered = flattenChildren(children).map((child, i) => {
     if (!isMenuItem(child)) return child;
     const idx = meta.length;
     const disabled = child.props.disabled === true;
     const active = activeIndex === idx && !disabled;
     meta.push({ onSelect: child.props.onSelect, disabled });
+    // flatten manual mengikis key children — beri key eksplisit dari indeks
+    // supaya daftar anak tidak memicu warning "unique key" di React.
     return cloneElement(child, {
+      key: i,
       id: `${menuId}-item-${idx}`,
       role: "menuitem",
       "aria-disabled": disabled ? true : undefined,

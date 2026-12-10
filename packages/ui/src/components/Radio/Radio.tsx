@@ -32,11 +32,16 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
     const finalName = name ?? group?.name;
     const finalDisabled = disabled == null ? group?.disabled : disabled;
 
-    // Prop eksplisit menang; fallback ke checked value dari group.
+    // Prop eksplisit menang; fallback ke nilai grup. Radio di dalam
+    // RadioGroup selalu controlled: bila grup belum punya nilai terpilih,
+    // `checked` bernilai `false` sejak render pertama — bukan `undefined`.
+    // Itu mencegah transisi uncontrolled → controlled saat opsi pertama
+    // dipilih. Radio standalone tanpa `checked` tetap uncontrolled,
+    // sehingga `defaultChecked` bekerja seperti native.
     const finalChecked =
       checked !== undefined
         ? checked
-        : group?.value !== undefined
+        : group
           ? group.value === value
           : undefined;
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type FloatingPlacement = "top" | "right" | "bottom" | "left";
 
@@ -28,9 +28,9 @@ export interface UseFloatingResult {
  * `position:fixed` center-aligned terhadap trigger, `flip` bila melebar
  * melewati viewport, dan di-recalc ulang saat scroll (capture) / resize.
  *
- * Ukuran pertama dihitung dari callback ref panel saat mount (fase commit,
- * sebelum paint → tanpa flash), bukan lewat effect, supaya lolos
- * react-hooks/set-state-in-effect.
+ * Ukuran pertama dihitung di useLayoutEffect bersamaan dengan mount panel
+ * (fase commit, sebelum paint → tanpa flash), bukan lewat effect ataupun
+ * microtask, supaya state update selalu dalam act React.
  */
 export function useFloating({
   placement = "bottom",
@@ -40,7 +40,12 @@ export function useFloating({
   const triggerElRef = useRef<HTMLElement | null>(null);
   const panelElRef = useRef<HTMLElement | null>(null);
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
-  const [effPlacement, setEffPlacement] = useState<FloatingPlacement>(placement);
+  const [placementState, setPlacementState] = useState<{
+    requested: FloatingPlacement;
+    effective: FloatingPlacement;
+  }>({ requested: placement, effective: placement });
+  const effPlacement =
+    placementState.requested === placement ? placementState.effective : placement;
 
   const compute = useCallback(
     (trigger: HTMLElement, panel: HTMLElement) => {
@@ -87,7 +92,9 @@ export function useFloating({
       top = Math.min(Math.max(0, top), Math.max(0, vh - p.height));
 
       setPosition({ top, left });
-      setEffPlacement(eff);
+      if (eff !== placement) {
+        setPlacementState({ requested: placement, effective: eff });
+      }
     },
     [placement, offset, flip],
   );
@@ -96,19 +103,21 @@ export function useFloating({
     triggerElRef.current = el;
   }, []);
 
+  // Ukuran pertama dari panel ref di-commit phase: panelElRef sudah ter-set
+  // saat useLayoutEffect jalan (commit yang sama), jadi compute() bisa
+  // dipanggil di dalam effect — state update-nya tetap dalam act React dan
+  // tanpa flash (sebelum paint).
+  useLayoutEffect(() => {
+    const trigger = triggerElRef.current;
+    const panel = panelElRef.current;
+    if (trigger && panel) compute(trigger, panel);
+  }, [compute]);
+
   const panelRef = useCallback(
     (el: HTMLElement | null) => {
       panelElRef.current = el;
-      const trigger = triggerElRef.current;
-      if (!el || !trigger) return;
-      // Jangan hitung sinkron di callback-ref: saat commit React, panel sudah
-      // masuk DOM tapi portal node-nya (data-nemo-portal) belum tentu ter-lampir
-      // ke document → getBoundingClientRect() pada subtree terputus balik 0×0
-      // → posisi jadi ter-clamp ke tepi viewport. Tunda ke microtask: saat itu
-      // useLayoutEffect Portal (satu commit yang sama) sudah selesai menempel.
-      queueMicrotask(() => compute(trigger, el));
     },
-    [compute],
+    [],
   );
 
   useEffect(() => {
