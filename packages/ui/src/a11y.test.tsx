@@ -4,9 +4,11 @@ import { axe } from "vitest-axe";
 import type { ReactElement } from "react";
 
 import {
+  Accordion,
   Alert,
   Avatar,
   Badge,
+  Breadcrumb,
   Button,
   Card,
   CardBody,
@@ -16,6 +18,7 @@ import {
   DatePicker,
   Divider,
   Drawer,
+  EmptyState,
   FileUpload,
   FormField,
   Input,
@@ -30,6 +33,7 @@ import {
   Skeleton,
   Spinner,
   Stack,
+  Stepper,
   Switch,
   Table,
   Tabs,
@@ -46,9 +50,34 @@ const axeOptions = { rules: { "color-contrast": { enabled: false } } };
 type Case = { name: string; element: ReactElement };
 
 const cases: Case[] = [
+  {
+    name: "Accordion",
+    element: (
+      <Accordion
+        defaultValue={["akun"]}
+        items={[{
+          value: "akun",
+          title: "Akun",
+          content: <p>Pengaturan akun.</p>,
+        }]}
+      />
+    ),
+  },
   { name: "Alert", element: <Alert tone="success">Data tersimpan</Alert> },
   { name: "Avatar", element: <Avatar name="Budi Santoso" /> },
   { name: "Badge", element: <Badge>Baru</Badge> },
+  {
+    name: "Breadcrumb",
+    element: (
+      <Breadcrumb
+        items={[
+          { label: "Beranda", href: "#" },
+          { label: "Project", href: "#" },
+          { label: "Pengaturan" },
+        ]}
+      />
+    ),
+  },
   { name: "Button", element: <Button>Simpan</Button> },
   {
     name: "Card",
@@ -83,6 +112,10 @@ const cases: Case[] = [
         <p>Isi drawer</p>
       </Drawer>
     ),
+  },
+  {
+    name: "EmptyState",
+    element: <EmptyState title="Belum ada data" description="Tambahkan data pertama." />,
   },
   { name: "FileUpload", element: <FileUpload label="Berkas" /> },
   {
@@ -153,7 +186,17 @@ const cases: Case[] = [
       </Stack>
     ),
   },
-  { name: "Switch", element: <Switch label="Notifikasi" /> },
+    {
+    name: "Stepper",
+    element: (
+      <Stepper
+        current={1}
+        steps={[{ label: "Profil" }, { label: "Alamat" }, { label: "Selesai" }]}
+      />
+    ),
+  },
+  {
+    name: "Switch", element: <Switch label="Notifikasi" /> },
   {
     name: "Table",
     element: (

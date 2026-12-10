@@ -144,6 +144,10 @@ Dark vars are applied three ways (safely layered):
 | **Table**                  | SCSS Module                | Generic `columns`/`data`, custom cell render, align, striped, empty state                                  |
 | **Pagination**             | SCSS Module                | Page window with ellipsis, first/prev/next/last, controlled `page` / uncontrolled `defaultPage`            |
 | **ScrollToTop**            | SCSS Module                | Floating button after a scroll threshold, three placements and sizes, optional label, reduced-motion aware |
+| **Breadcrumb**             | SCSS Module                | `nav` + ordered list, `aria-current="page"` on the last item, link/button items, custom separator        |
+| **Accordion**              | SCSS Module                | Disclosure panels, single or `multiple`, `aria-expanded`/`region` wiring, `bordered`/`plain` variants    |
+| **Stepper**                | SCSS Module                | Horizontal/vertical steps; derived complete/current/upcoming (+ `error` override), clickable completed steps |
+| **EmptyState**             | SCSS Module                | Centered/left placeholder for empty lists and search results; icon, description, and action slots          |
 
 ---
 
@@ -313,6 +317,7 @@ Komponen berikut sudah ada di `@nemo-ui/ui` dan digunakan melalui playground / S
 - Skeleton, Spinner, Progress, Alert, Toast
 - Modal, Drawer, Tooltip, Popover, Menu
 - Tabs, Table, Pagination, ScrollToTop
+- Breadcrumb, Accordion, Stepper, EmptyState
 
 ### Near-term
 
