@@ -1,6 +1,7 @@
 import {
   Alert,
   Button,
+  EmptyState,
   Progress,
   Skeleton,
   Spinner,
@@ -558,6 +559,123 @@ toast.warning("Ketiga");`,
         type: "string",
         description: "Label aksesibel (role=status).",
       },
+    ],
+  },
+  {
+    slug: "empty-state",
+    name: "EmptyState",
+    group: "Feedback",
+    summary:
+      "Placeholder presentasional untuk keadaan kosong — tidak ada data, tidak ada hasil pencarian, atau daftar yang masih kosong.",
+    examples: [
+      {
+        id: "basic",
+        title: "Dasar",
+        description:
+          "Cukup beri title dan description; slot action biasanya berisi <Button> untuk langkah berikutnya.",
+        code: `<EmptyState
+  title="Belum ada data"
+  description="Data yang Anda cari akan muncul di sini setelah ditambahkan."
+  action={<Button>Tambah data</Button>}
+/>`,
+        preview: (
+          <EmptyState
+            title="Belum ada data"
+            description="Data yang Anda cari akan muncul di sini setelah ditambahkan."
+            action={<Button>Tambah data</Button>}
+          />
+        ),
+      },
+      {
+        id: "with-icon",
+        title: "Dengan ikon",
+        description:
+          "Slot ikon selalu dibungkus aria-hidden — konten di sekitarnya (title/description) yang menyampaikan makna.",
+        code: `<EmptyState
+  icon={
+    <svg width={48} height={48} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
+      <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+    </svg>
+  }
+  title="Kotak masuk kosong"
+  description="Anda sudah membaca semua pesan."
+/>`,
+        preview: (
+          <EmptyState
+            icon={
+              <svg
+                width={48}
+                height={48}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+                <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+              </svg>
+            }
+            title="Kotak masuk kosong"
+            description="Anda sudah membaca semua pesan."
+          />
+        ),
+      },
+      {
+        id: "left-aligned",
+        title: "Rata kiri",
+        code: `<EmptyState
+  align="left"
+  title="Tidak ada hasil"
+  description="Coba ubah kata kunci atau filter pencarian Anda."
+/>`,
+        preview: (
+          <EmptyState
+            align="left"
+            title="Tidak ada hasil"
+            description="Coba ubah kata kunci atau filter pencarian Anda."
+          />
+        ),
+      },
+    ],
+    props: [
+      {
+        name: "title",
+        type: "ReactNode",
+        description: "Judul utama — dirender sebagai teks tebal (bukan heading).",
+      },
+      {
+        name: "description",
+        type: "ReactNode",
+        description: "Keterangan pendukung di bawah judul.",
+      },
+      {
+        name: "icon",
+        type: "ReactNode",
+        description: "Ikon ilustrasi di atas judul, disembunyikan dari assistive technology.",
+      },
+      {
+        name: "action",
+        type: "ReactNode",
+        description: "Slot aksi di bawah deskripsi, misalnya <Button>Tambah data</Button>.",
+      },
+      {
+        name: "align",
+        type: '"center" | "left"',
+        default: '"center"',
+        description: "Perataan konten.",
+      },
+      {
+        name: "className / style",
+        type: "string · CSSProperties",
+        description: "Penyesuaian tampilan tambahan untuk container.",
+      },
+    ],
+    notes: [
+      "EmptyState sengaja tidak memasang role — halaman pemanggil yang memutuskan apakah keadaan ini perlu diumumkan (mis. role=\"status\" pada wrapper).",
+      "Judul juga bukan heading, jadi hierarki heading halaman tidak terganggu; bungkus dengan elemen heading sendiri bila EmptyState adalah konten utama halaman.",
     ],
   },
 ];
