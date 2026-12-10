@@ -39,11 +39,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
     // dipilih. Radio standalone tanpa `checked` tetap uncontrolled,
     // sehingga `defaultChecked` bekerja seperti native.
     const finalChecked =
-      checked !== undefined
-        ? checked
-        : group
-          ? group.value === value
-          : undefined;
+      checked !== undefined ? checked : group ? group.value === value : undefined;
 
     const hasError = Boolean(error);
     const showHelper = hasError || Boolean(helperText);

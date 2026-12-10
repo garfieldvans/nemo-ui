@@ -59,7 +59,10 @@ export function Accordion({
   );
 
   return (
-    <div className={clsx(styles.accordion, styles[`accordion--${variant}`], className)} style={style}>
+    <div
+      className={clsx(styles.accordion, styles[`accordion--${variant}`], className)}
+      style={style}
+    >
       {items.map((item) => {
         const open = openValues.includes(item.value);
         return (

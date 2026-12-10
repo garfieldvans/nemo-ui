@@ -33,11 +33,7 @@ export const Small: Story = {
 
 export const WithButtons: Story = {
   args: {
-    items: [
-      { label: "Beranda" },
-      { label: "Project" },
-      { label: "Pengaturan" },
-    ],
+    items: [{ label: "Beranda" }, { label: "Project" }, { label: "Pengaturan" }],
     separator: "/",
   },
 };

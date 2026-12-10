@@ -13,7 +13,10 @@ export function EmptyState({
   style,
 }: EmptyStateProps) {
   return (
-    <div className={clsx(styles.emptyState, styles[`emptyState--${align}`], className)} style={style}>
+    <div
+      className={clsx(styles.emptyState, styles[`emptyState--${align}`], className)}
+      style={style}
+    >
       {icon && (
         <span aria-hidden="true" className={styles.icon}>
           {icon}

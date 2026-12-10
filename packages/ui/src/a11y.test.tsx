@@ -55,11 +55,13 @@ const cases: Case[] = [
     element: (
       <Accordion
         defaultValue={["akun"]}
-        items={[{
-          value: "akun",
-          title: "Akun",
-          content: <p>Pengaturan akun.</p>,
-        }]}
+        items={[
+          {
+            value: "akun",
+            title: "Akun",
+            content: <p>Pengaturan akun.</p>,
+          },
+        ]}
       />
     ),
   },
@@ -186,7 +188,7 @@ const cases: Case[] = [
       </Stack>
     ),
   },
-    {
+  {
     name: "Stepper",
     element: (
       <Stepper
@@ -196,7 +198,9 @@ const cases: Case[] = [
     ),
   },
   {
-    name: "Switch", element: <Switch label="Notifikasi" /> },
+    name: "Switch",
+    element: <Switch label="Notifikasi" />,
+  },
   {
     name: "Table",
     element: (

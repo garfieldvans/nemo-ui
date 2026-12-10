@@ -11,8 +11,7 @@ const steps: StepperStep[] = [
   { label: "Selesai" },
 ];
 
-const statuses = () =>
-  screen.getAllByRole("listitem").map((li) => li.getAttribute("data-status"));
+const statuses = () => screen.getAllByRole("listitem").map((li) => li.getAttribute("data-status"));
 
 describe("Stepper", () => {
   it("derives complete/current/upcoming from current (default 0)", () => {
@@ -66,11 +65,7 @@ describe("Stepper", () => {
   it("honors an explicit status override (error)", () => {
     render(
       <Stepper
-        steps={[
-          { label: "Profil" },
-          { label: "Alamat", status: "error" },
-          { label: "Pembayaran" },
-        ]}
+        steps={[{ label: "Profil" }, { label: "Alamat", status: "error" }, { label: "Pembayaran" }]}
         current={1}
       />,
     );

@@ -534,7 +534,7 @@ export const navigationDocs: ComponentDoc[] = [
         id: "basic",
         title: "Dasar",
         description:
-          "Item terakhir selalu menjadi halaman saat ini: dirender sebagai teks dengan aria-current=\"page\", bukan link — href miliknya diabaikan.",
+          'Item terakhir selalu menjadi halaman saat ini: dirender sebagai teks dengan aria-current="page", bukan link — href miliknya diabaikan.',
         code: `const items = [
   { label: "Beranda", href: "/" },
   { label: "Project", href: "/project" },
@@ -560,8 +560,7 @@ export const navigationDocs: ComponentDoc[] = [
       {
         id: "buttons",
         title: "Tanpa href (tombol)",
-        description:
-          "Item tanpa href dirender sebagai tombol untuk navigasi SPA lewat onClick.",
+        description: "Item tanpa href dirender sebagai tombol untuk navigasi SPA lewat onClick.",
         code: `const items = [
   { label: "Beranda", onClick: () => go("/") },
   { label: "Project", onClick: () => go("/project") },
@@ -715,7 +714,7 @@ export const navigationDocs: ComponentDoc[] = [
       },
     ],
     notes: [
-      "Header setiap panel adalah tombol di dalam h3 dengan aria-expanded dan aria-controls; panel memakai role=\"region\" dan atribut hidden saat tertutup.",
+      'Header setiap panel adalah tombol di dalam h3 dengan aria-expanded dan aria-controls; panel memakai role="region" dan atribut hidden saat tertutup.',
       "Panel tertutup tetap berada di DOM (atribut hidden), jadi kontennya tidak ikut terbaca screen reader saat tertutup — berbeda dari unmount penuh.",
       "Pada mode controlled tanpa multiple, kirim array berisi maksimal satu value; Accordion tidak memangkas array yang kamu kirim.",
     ],
@@ -837,13 +836,14 @@ export const navigationDocs: ComponentDoc[] = [
           {
             name: "status",
             type: '"complete" | "current" | "upcoming" | "error"',
-            description: "Override status; tanpa ini status diturunkan dari index terhadap current.",
+            description:
+              "Override status; tanpa ini status diturunkan dari index terhadap current.",
           },
         ],
       },
     ],
     notes: [
-      "Langkah current diberi aria-current=\"step\". Atribut data-status pada li bisa dipakai untuk styling atau pengujian.",
+      'Langkah current diberi aria-current="step". Atribut data-status pada li bisa dipakai untuk styling atau pengujian.',
       "Maju ke langkah berikutnya tidak dilakukan Stepper — pemanggil yang mengubah current lewat onChange atau state sendiri.",
     ],
   },

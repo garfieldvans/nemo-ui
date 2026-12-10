@@ -32,14 +32,7 @@ describe("Breadcrumb", () => {
 
   it("renders items without href as buttons and fires onClick", () => {
     const onClick = vi.fn();
-    render(
-      <Breadcrumb
-        items={[
-          { label: "Beranda", onClick },
-          { label: "Detail" },
-        ]}
-      />,
-    );
+    render(<Breadcrumb items={[{ label: "Beranda", onClick }, { label: "Detail" }]} />);
     fireEvent.click(screen.getByRole("button", { name: "Beranda" }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
@@ -54,12 +47,7 @@ describe("Breadcrumb", () => {
   it("disables a button item and does not fire its onClick", () => {
     const onClick = vi.fn();
     render(
-      <Breadcrumb
-        items={[
-          { label: "Beranda", onClick, disabled: true },
-          { label: "Detail" },
-        ]}
-      />,
+      <Breadcrumb items={[{ label: "Beranda", onClick, disabled: true }, { label: "Detail" }]} />,
     );
     const button = screen.getByRole("button", { name: "Beranda" });
     expect(button).toBeDisabled();

@@ -674,7 +674,7 @@ toast.warning("Ketiga");`,
       },
     ],
     notes: [
-      "EmptyState sengaja tidak memasang role — halaman pemanggil yang memutuskan apakah keadaan ini perlu diumumkan (mis. role=\"status\" pada wrapper).",
+      'EmptyState sengaja tidak memasang role — halaman pemanggil yang memutuskan apakah keadaan ini perlu diumumkan (mis. role="status" pada wrapper).',
       "Judul juga bukan heading, jadi hierarki heading halaman tidak terganggu; bungkus dengan elemen heading sendiri bila EmptyState adalah konten utama halaman.",
     ],
   },

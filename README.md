@@ -111,43 +111,43 @@ Dark vars are applied three ways (safely layered):
 
 ## Components
 
-| Component                  | Styling                    | Description                                                                                                |
-| -------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Button**                 | SCSS Module                | `filled` / `outlined` / `text` variants, 3 sizes, color props                                              |
-| **Input**                  | SCSS Module                | `outlined` / `filled` / `ghost` variants, floating label, icons, prefix/suffix, clearable                  |
-| **Textarea**               | SCSS Module                | Extends Input patterns, character count, rows                                                              |
-| **Typography**             | Inline + `useTheme()`      | 12 variants (h1–h6, body, caption, overline, button), semantic `as` prop                                   |
-| **Card**                   | SCSS Module                | Header, body, footer; `filled` / `outlined` variants                                                       |
-| **Badge**                  | SCSS Module                | `filled` / `outlined` / `dot` variants, color and size props                                               |
-| **Avatar**                 | SCSS Module                | Image, initials fallback, sizes, shape; `AvatarGroup` for stacked avatars                                  |
-| **Divider**                | SCSS Module                | Horizontal / vertical orientation                                                                          |
-| **Stack**                  | SCSS Module                | Vertical or horizontal layout with configurable spacing and wrap                                           |
-| **Select**                 | SCSS Module                | `outlined` / `filled` / `ghost`, searchable, clearable, sizes                                              |
-| **Combobox**               | SCSS Module                | Multi-select searchable dropdown, client-side filter or async via `onQueryChange`, loading and empty states |
-| **DatePicker**             | SCSS Module                | Single and range calendar picker; `min`/`max`, clearable, `dd/mm/yyyy` and `yyyy-mm-dd` formats             |
-| **FileUpload**             | SCSS Module                | Drag-and-drop and click upload; `accept`/`maxSize`/`maxFiles` validation, per-file status, `onReject`       |
-| **Checkbox**               | SCSS Module                | Checked / unchecked, indeterminate, colors, error state                                                    |
-| **Radio** / **RadioGroup** | SCSS Module                | Grouped selection, vertical / horizontal orientation                                                       |
-| **Switch**                 | SCSS Module                | On/off toggle, sizes, color, label and helper text                                                         |
-| **FormField**              | SCSS Module                | Label + optional helper text / error, vertical or horizontal layout                                        |
-| **Skeleton**               | SCSS Module                | Text lines, circle, rect; animation variants                                                               |
-| **Spinner**                | Inline + `useTheme()`      | Sizes and color variants                                                                                   |
-| **Progress**               | SCSS Module                | Line and circle variants, indeterminate, value / color options                                             |
-| **Alert**                  | SCSS Module                | `surface` / `filled` variants, tone colors, closable, action slot                                          |
-| **Toast**                  | SCSS Module + `useToast()` | Success / error / warning / info, custom duration, dismiss                                                 |
-| **Modal**                  | SCSS Module                | Centered dialog, header, footer, controlled open state                                                     |
-| **Drawer**                 | SCSS Module                | Edge panel, placement and size variants, focus trap and scroll lock                                        |
-| **Tooltip**                | SCSS Module                | Hover / focus trigger, placement, open/close delays                                                        |
-| **Popover**                | SCSS Module                | Trigger + floating panel, placement, offset, auto-flip                                                     |
-| **Menu**                   | SCSS Module                | Trigger + items, divider, item states and selection pattern                                                |
-| **Tabs**                   | SCSS Module                | ARIA tablist, line/pill variants, arrow-key navigation that skips disabled, controlled/uncontrolled        |
-| **Table**                  | SCSS Module                | Generic `columns`/`data`, custom cell render, align, striped, empty state                                  |
-| **Pagination**             | SCSS Module                | Page window with ellipsis, first/prev/next/last, controlled `page` / uncontrolled `defaultPage`            |
-| **ScrollToTop**            | SCSS Module                | Floating button after a scroll threshold, three placements and sizes, optional label, reduced-motion aware |
-| **Breadcrumb**             | SCSS Module                | `nav` + ordered list, `aria-current="page"` on the last item, link/button items, custom separator        |
-| **Accordion**              | SCSS Module                | Disclosure panels, single or `multiple`, `aria-expanded`/`region` wiring, `bordered`/`plain` variants    |
+| Component                  | Styling                    | Description                                                                                                  |
+| -------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Button**                 | SCSS Module                | `filled` / `outlined` / `text` variants, 3 sizes, color props                                                |
+| **Input**                  | SCSS Module                | `outlined` / `filled` / `ghost` variants, floating label, icons, prefix/suffix, clearable                    |
+| **Textarea**               | SCSS Module                | Extends Input patterns, character count, rows                                                                |
+| **Typography**             | Inline + `useTheme()`      | 12 variants (h1–h6, body, caption, overline, button), semantic `as` prop                                     |
+| **Card**                   | SCSS Module                | Header, body, footer; `filled` / `outlined` variants                                                         |
+| **Badge**                  | SCSS Module                | `filled` / `outlined` / `dot` variants, color and size props                                                 |
+| **Avatar**                 | SCSS Module                | Image, initials fallback, sizes, shape; `AvatarGroup` for stacked avatars                                    |
+| **Divider**                | SCSS Module                | Horizontal / vertical orientation                                                                            |
+| **Stack**                  | SCSS Module                | Vertical or horizontal layout with configurable spacing and wrap                                             |
+| **Select**                 | SCSS Module                | `outlined` / `filled` / `ghost`, searchable, clearable, sizes                                                |
+| **Combobox**               | SCSS Module                | Multi-select searchable dropdown, client-side filter or async via `onQueryChange`, loading and empty states  |
+| **DatePicker**             | SCSS Module                | Single and range calendar picker; `min`/`max`, clearable, `dd/mm/yyyy` and `yyyy-mm-dd` formats              |
+| **FileUpload**             | SCSS Module                | Drag-and-drop and click upload; `accept`/`maxSize`/`maxFiles` validation, per-file status, `onReject`        |
+| **Checkbox**               | SCSS Module                | Checked / unchecked, indeterminate, colors, error state                                                      |
+| **Radio** / **RadioGroup** | SCSS Module                | Grouped selection, vertical / horizontal orientation                                                         |
+| **Switch**                 | SCSS Module                | On/off toggle, sizes, color, label and helper text                                                           |
+| **FormField**              | SCSS Module                | Label + optional helper text / error, vertical or horizontal layout                                          |
+| **Skeleton**               | SCSS Module                | Text lines, circle, rect; animation variants                                                                 |
+| **Spinner**                | Inline + `useTheme()`      | Sizes and color variants                                                                                     |
+| **Progress**               | SCSS Module                | Line and circle variants, indeterminate, value / color options                                               |
+| **Alert**                  | SCSS Module                | `surface` / `filled` variants, tone colors, closable, action slot                                            |
+| **Toast**                  | SCSS Module + `useToast()` | Success / error / warning / info, custom duration, dismiss                                                   |
+| **Modal**                  | SCSS Module                | Centered dialog, header, footer, controlled open state                                                       |
+| **Drawer**                 | SCSS Module                | Edge panel, placement and size variants, focus trap and scroll lock                                          |
+| **Tooltip**                | SCSS Module                | Hover / focus trigger, placement, open/close delays                                                          |
+| **Popover**                | SCSS Module                | Trigger + floating panel, placement, offset, auto-flip                                                       |
+| **Menu**                   | SCSS Module                | Trigger + items, divider, item states and selection pattern                                                  |
+| **Tabs**                   | SCSS Module                | ARIA tablist, line/pill variants, arrow-key navigation that skips disabled, controlled/uncontrolled          |
+| **Table**                  | SCSS Module                | Generic `columns`/`data`, custom cell render, align, striped, empty state                                    |
+| **Pagination**             | SCSS Module                | Page window with ellipsis, first/prev/next/last, controlled `page` / uncontrolled `defaultPage`              |
+| **ScrollToTop**            | SCSS Module                | Floating button after a scroll threshold, three placements and sizes, optional label, reduced-motion aware   |
+| **Breadcrumb**             | SCSS Module                | `nav` + ordered list, `aria-current="page"` on the last item, link/button items, custom separator            |
+| **Accordion**              | SCSS Module                | Disclosure panels, single or `multiple`, `aria-expanded`/`region` wiring, `bordered`/`plain` variants        |
 | **Stepper**                | SCSS Module                | Horizontal/vertical steps; derived complete/current/upcoming (+ `error` override), clickable completed steps |
-| **EmptyState**             | SCSS Module                | Centered/left placeholder for empty lists and search results; icon, description, and action slots          |
+| **EmptyState**             | SCSS Module                | Centered/left placeholder for empty lists and search results; icon, description, and action slots            |
 
 ---
 

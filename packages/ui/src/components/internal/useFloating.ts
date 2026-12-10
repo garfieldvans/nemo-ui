@@ -113,12 +113,9 @@ export function useFloating({
     if (trigger && panel) compute(trigger, panel);
   }, [compute]);
 
-  const panelRef = useCallback(
-    (el: HTMLElement | null) => {
-      panelElRef.current = el;
-    },
-    [],
-  );
+  const panelRef = useCallback((el: HTMLElement | null) => {
+    panelElRef.current = el;
+  }, []);
 
   useEffect(() => {
     const recalc = () => {
