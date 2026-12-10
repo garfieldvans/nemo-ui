@@ -1,0 +1,46 @@
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 32px 16px;
+  font-family: inherit;
+
+  &--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  &--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  color: var(--nemo-neutral-400, #bdc1c6);
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--nemo-neutral-900, #202124);
+}
+
+.description {
+  margin: 0;
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--nemo-neutral-600, #80868b);
+}
+
+.action {
+  margin-top: 12px;
+  display: inline-flex;
+}
