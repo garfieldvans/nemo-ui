@@ -1,0 +1,49 @@
+# Dependabot — dua ekosistem:
+# 1. npm (pnpm workspace: satu lockfile di root, manifest anggota workspace
+#    ikut diperbarui dalam PR yang sama)
+# 2. github-actions (workflow di .github/workflows)
+#
+# Hanya PR yang menyentuh packages/ui/src yang wajib changeset (lihat ci.yml),
+# jadi bump dependabot yang murni manifest + lockfile tidak perlu changeset.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Jakarta"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      # Paket-paket Storybook harus selalu satu versi (addon tidak kompatibel
+      # dengan core dari rilis berbeda), jadi selalu digabung dalam satu PR —
+      # termasuk major bump, supaya tidak ada campuran versi 8.x dan 9.x.
+      storybook:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
+      # Sisanya digabung per rilis mingguan agar PR tidak banjir. Major bump
+      # selalu PR terpisah agar bisa direview sendiri (mis. typescript,
+      # vite, react).
+      non-major-dependencies:
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Jakarta"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore"
+      include: "scope"
