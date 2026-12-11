@@ -27,24 +27,30 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Tanpa token, job tetap hijau supaya kontributor tanpa akses Chromatic
-      # tidak melihat CI merah; review visual otomatis aktif begitu secret
-      # CHROMATIC_PROJECT_TOKEN diisi di repository settings.
+      # Tanpa token, job tetap hijau (non-blocking) supaya kontributor tanpa
+      # akses Chromatic tidak melihat CI merah — tapi TIDAK skip diam-diam:
+      # warning + instruksi aktifkan ditulis ke log setiap run. Review visual
+      # otomatis aktif begitu secret CHROMATIC_PROJECT_TOKEN diisi.
+      # Cara mengaktifkan: buat proyek di chromatic.com, salin project token,
+      # lalu Settings > Secrets and variables > Actions > New repository secret
+      # bernama CHROMATIC_PROJECT_TOKEN.
       - id: token
         name: Cek apakah Chromatic sudah dikonfigurasi
         env:
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
         run: |
           if [ -z "$CHROMATIC_PROJECT_TOKEN" ]; then
-            echo "CHROMATIC_PROJECT_TOKEN belum diset — review visual dilewati."
+            echo "::warning title=Chromatic belum aktif::Secret CHROMATIC_PROJECT_TOKEN belum diset — review visual dilewati (non-blocking, CI tetap hijau). Untuk mengaktifkan: buat proyek di chromatic.com, salin project token, lalu tambahkan sebagai repository secret bernama CHROMATIC_PROJECT_TOKEN di Settings > Secrets and variables > Actions."
             echo "enabled=false" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # `pnpm build-storybook` dipanggil otomatis oleh Chromatic (build script
-      # default), lalu snapshot dibandingkan dengan baseline di cloud.
+      # continue-on-error: kegagalan snapshot/tooling Chromatic tidak memblokir
+      # merge (workflow ini pelengkap, bukan gerbang). Kegagalan tetap terlihat
+      # sebagai step gagal di log run.
       - if: steps.token.outputs.enabled == 'true'
+        continue-on-error: true
         env:
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
         run: pnpm exec chromatic --project-token="$CHROMATIC_PROJECT_TOKEN"
