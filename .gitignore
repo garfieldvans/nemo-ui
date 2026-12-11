@@ -58,3 +58,6 @@ coverage/
 
 # Claude Code
 .claude/
+
+# changesets pack output (release artifacts)
+changesets-artifacts/

@@ -22,7 +22,7 @@
     "format:check": "prettier . --check",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm run build:ui && changeset publish"
+    "release": "pnpm run build:ui && changeset pack --out-dir changesets-artifacts && npm publish --access public changesets-artifacts/packages/*.tgz && changeset git-tag"
   },
   "keywords": [],
   "author": "",

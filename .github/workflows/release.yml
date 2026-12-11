@@ -27,11 +27,9 @@ jobs:
 
       # pnpm 11 memutus OIDC trusted publishing di jalur `changeset publish`
       # (E404 pada PUT registry), lihat https://github.com/pnpm/pnpm/issues/11566.
-      # Workflow ini sengaja menginstal pnpm secara manual (bukan action-setup,
-      # yang menolak versi ganda vs packageManager) dan menurunkannya ke 10.x,
-      # yang meneruskan publish ke npm CLI sehingga OIDC jalan.
-      - name: Install pnpm 10 for release
-        run: npm install -g pnpm@10.30.2 && pnpm --version
+      # Karena itu publish tidak lewat pnpm: `changeset pack` membuat tarball,
+      # lalu npm CLI yang publish langsung (OIDC sehat di jalur npm).
+      - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
         with:
@@ -55,8 +53,13 @@ jobs:
           npmrc="${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
           sed -i '/_authToken/d' "$npmrc"
 
-      # `pnpm release` = `changeset publish`; `prepublishOnly` di packages/ui
-      # menjalankan build + test sebelum tarball diunggah.
+      # `pnpm release` = build + `changeset pack` + `npm publish` tarball.
+      # Sengaja tidak lewat `changeset publish` (jalur pnpm — lihat catatan
+      # di atas); tag & GitHub Release tetap dibuat action dari output
+      # publishedPackages. Tarball dibuat sekali di sini, lalu hook
+      # prepublishOnly di packages/ui TIDAK jalan dua kali untuk tarball
+      # yang sudah jadi — publishing tarball dengan npm publish tidak
+      # men-trigger lifecycle scripts.
       - uses: changesets/action@v1
         id: changeset
         with:
