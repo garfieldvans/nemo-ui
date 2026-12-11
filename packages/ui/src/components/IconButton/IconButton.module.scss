@@ -1,0 +1,42 @@
+// IconButton hanya mengatur bentuk persegi & skala ikon; seluruh styling
+// variant/color/hover/disabled diwariskan dari Button.module.scss lewat
+// komponen Button. Selector ganda (&.size) dipakai supaya width/padding di
+// sini menang atas class ukuran Button (.button--sm/--md/--lg) tanpa
+// bergantung pada urutan import CSS.
+.iconButton {
+  flex-shrink: 0;
+  padding: 0;
+
+  &.iconButton--sm {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &.iconButton--md {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &.iconButton--lg {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
