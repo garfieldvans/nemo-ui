@@ -14,6 +14,7 @@ import {
   CardBody,
   CardHeader,
   Checkbox,
+  Chip,
   Combobox,
   DatePicker,
   Divider,
@@ -69,6 +70,7 @@ const cases: Case[] = [
   { name: "Alert", element: <Alert tone="success">Data tersimpan</Alert> },
   { name: "Avatar", element: <Avatar name="Budi Santoso" /> },
   { name: "Badge", element: <Badge>Baru</Badge> },
+  { name: "Chip", element: <Chip onRemove={() => {}}>Desain</Chip> },
   {
     name: "Breadcrumb",
     element: (

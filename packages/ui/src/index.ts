@@ -37,3 +37,4 @@ export * from "./components/Breadcrumb";
 export * from "./components/Accordion";
 export * from "./components/Stepper";
 export * from "./components/EmptyState";
+export * from "./components/Chip";

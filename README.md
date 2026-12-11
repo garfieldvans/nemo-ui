@@ -149,6 +149,7 @@ Dark vars are applied three ways (safely layered):
 | **Accordion**              | SCSS Module                | Disclosure panels, single or `multiple`, `aria-expanded`/`region` wiring, `bordered`/`plain` variants        |
 | **Stepper**                | SCSS Module                | Horizontal/vertical steps; derived complete/current/upcoming (+ `error` override), clickable completed steps |
 | **EmptyState**             | SCSS Module                | Centered/left placeholder for empty lists and search results; icon, description, and action slots            |
+| **Chip**                   | SCSS Module                | Label pill reusing Badge colors; optional click and removable (×) with accessible `removeLabel`              |
 
 ---
 
@@ -312,7 +313,7 @@ Tokens live in two places:
 Komponen berikut sudah ada di `@nemo-ui/ui` dan digunakan melalui playground / Storybook:
 
 - Button, IconButton, Input, Textarea, Typography
-- Card, Badge, Avatar, AvatarGroup, Divider, Stack
+- Card, Badge, Chip, Avatar, AvatarGroup, Divider, Stack
 - Select, Combobox, DatePicker, FileUpload
 - Checkbox, Radio, RadioGroup, Switch, FormField
 - Skeleton, Spinner, Progress, Alert, Toast
