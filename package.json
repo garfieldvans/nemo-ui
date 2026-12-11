@@ -36,7 +36,7 @@
     "@storybook/addon-themes": "^8.6.19",
     "@storybook/react": "^8.6.19",
     "@storybook/react-vite": "^8.6.19",
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.11",
     "chromatic": "^18.14.5",
     "eslint": "^10.8.0",
     "eslint-plugin-react-hooks": "^7.1.1",
