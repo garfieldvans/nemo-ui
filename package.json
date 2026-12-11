@@ -28,7 +28,7 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
     "@size-limit/file": "^14.3.0",
     "@storybook/addon-a11y": "^8.6.19",
@@ -37,16 +37,16 @@
     "@storybook/react": "^8.6.19",
     "@storybook/react-vite": "^8.6.19",
     "@types/node": "^24.13.3",
-    "chromatic": "^18.14.5",
-    "eslint": "^10.8.0",
+    "chromatic": "^18.17.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.9.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.3.0",
-    "prettier": "^3.9.6",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
     "size-limit": "^14.3.0",
     "storybook": "^8.6.19",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.66.0"
+    "typescript-eslint": "^8.75.0"
   }
 }
