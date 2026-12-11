@@ -33,25 +33,35 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Node 24 membawa npm 11 bawaan (OIDC trusted publishing butuh
+          # npm >= 11.5.1; Node 22 masih npm 10 tanpa modul OIDC).
+          node-version: 24
           cache: pnpm
-          # Menulis .npmrc dengan NODE_AUTH_TOKEN saat step publish.
-          registry-url: https://registry.npmjs.org
+          # SENGAJA tanpa `registry-url`: dengan registry-url, setup-node v4
+          # mengekspor NODE_AUTH_TOKEN dummy (XXXXX-…) ke semua step dan
+          # menulis baris _authToken ke .npmrc. Token dummy itu membuat npm
+          # melewati pertukaran OIDC → publish berakhir ENEEDAUTH/E404.
+          # Registry default npm sudah registry.npmjs.org, jadi tanpa
+          # registry-url publish tetap ke registry yang benar.
 
       - run: pnpm install --frozen-lockfile
 
       # Publish memakai trusted publishing (OIDC), tanpa NPM_TOKEN.
-      # Butuh npm >= 11.5.1 sedangkan Node 22 di runner membawa npm 10.
-      - name: Upgrade npm for trusted publishing
-        run: npm install -g npm@^11.5.1 && npm --version
+      # Node 24 sudah membawa npm 11; step ini hanya memastikan versi yang
+      # terpakai memang mendukung OIDC (gagal cepat kalau tidak).
+      - name: Ensure npm supports OIDC trusted publishing
+        run: |
+          npm --version
+          node -e "const v=require('child_process').execSync('npm --version').toString().trim().split('.'); if (+v[0] < 11) { console.error('npm terlalu tua untuk OIDC:', v.join('.')); process.exit(1); }"
 
-      # setup-node (registry-url) menulis baris _authToken=${NODE_AUTH_TOKEN}
-      # dengan placeholder dummy ke .npmrc; baris itu membuat npm melewati
-      # pertukaran OIDC dan publish berakhir E404, jadi hapus barisnya.
+      # Jaring pengaman: setup-node versi lama mungkin tetap menulis baris
+      # _authToken dummy ke .npmrc (lihat catatan di setup-node). Baris itu
+      # membuat npm melewati OIDC, jadi hapus bila ada. File boleh tidak ada
+      # (tanpa registry-url setup-node tidak menulis .npmrc sama sekali).
       - name: Strip dummy _authToken so OIDC kicks in
         run: |
           npmrc="${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
-          sed -i '/_authToken/d' "$npmrc"
+          if [ -f "$npmrc" ]; then sed -i '/_authToken/d' "$npmrc"; fi
 
       # `pnpm release` = build + `changeset pack` + `npm publish` tarball.
       # Sengaja tidak lewat `changeset publish` (jalur pnpm — lihat catatan
