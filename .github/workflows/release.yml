@@ -73,6 +73,31 @@ jobs:
           if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then echo "ACTIONS_ID_TOKEN_REQUEST_URL: present"; else echo "::warning::ACTIONS_ID_TOKEN_REQUEST_URL tidak ada — permission id-token: write belum aktif"; fi
           if [ -n "${NODE_AUTH_TOKEN:-}" ]; then echo "::warning::NODE_AUTH_TOKEN masih ter-set — dummy token setup-node akan memblokir OIDC"; fi
 
+      # Cetak klaim kunci dari JWT OIDC GitHub agar mismatch dengan
+      # konfigurasi Trusted Publisher di npm terlihat persis (repo,
+      # workflow ref, subject). Token tidak dicetak, hanya klaim publiknya.
+      # Ini yang membedakan "workflow filename salah" vs "environment terisi"
+      # vs "pending validation belum aktif" — ketiganya berpesan sama di npm.
+      - name: Dump OIDC claims (diagnostic)
+        run: |
+          node <<'NODE'
+          const url = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+          const tok = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+          if (!url || !tok) { console.log('::warning::OIDC env tidak tersedia di step ini'); process.exit(0); }
+          const u = new URL(url);
+          u.searchParams.set('audience', 'npm:registry.npmjs.org');
+          fetch(u, { headers: { Authorization: `Bearer ${tok}`, Accept: 'application/json' } })
+            .then((r) => r.json())
+            .then((j) => {
+              const p = j.value.split('.')[1];
+              const d = JSON.parse(Buffer.from(p, 'base64url').toString('utf8'));
+              for (const k of ['repository','repository_id','repository_owner','workflow_ref','workflow','ref','event_name','sub','environment','job_workflow_ref']) {
+                console.log(`${k}: ${d[k]}`);
+              }
+            })
+            .catch((e) => { console.log('::warning::Gagal ambil OIDC token:', e.message); });
+          NODE
+
       # `pnpm release` = build + `changeset pack` + `npm publish` tarball.
       # Sengaja tidak lewat `changeset publish` (jalur pnpm — lihat catatan
       # di atas); tag & GitHub Release tetap dibuat action dari output
