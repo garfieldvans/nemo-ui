@@ -37,7 +37,11 @@ jobs:
 
       - run: pnpm typecheck
 
-      - run: pnpm test:run
+      # Coverage terukur dari config vitest (packages/ui/vite.config.ts).
+      # Threshold sedikit di bawah baseline supaya CI merah hanya saat
+      # coverage benar-benar turun.
+      - name: Run tests with coverage
+        run: pnpm --filter @nemo-ui/ui test:coverage
 
       # Token adalah source of truth; themes.scss yang tidak di-generate ulang
       # berarti CSS statis dan ThemeProvider bisa menampilkan warna berbeda.

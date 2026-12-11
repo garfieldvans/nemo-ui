@@ -36,5 +36,26 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./tests/setup.ts",
     globals: true,
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/**/*.stories.{ts,tsx}",
+        "src/**/*.types.ts",
+        "src/index.ts",
+        "src/global.d.ts",
+      ],
+      reporter: ["text", "html"],
+      // Baseline terukur 2026-12-11 (424 test): statements 85.16, branches
+      // 81.82, functions 86.16, lines 86.68. Threshold dipasang sedikit di
+      // bawah baseline supaya tidak langsung merah; naikkan bertahap.
+      thresholds: {
+        statements: 80,
+        branches: 75,
+        functions: 80,
+        lines: 80,
+      },
+    },
   },
 });
