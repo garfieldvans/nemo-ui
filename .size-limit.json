@@ -1,0 +1,14 @@
+[
+  {
+    "name": "UI JavaScript (gzip)",
+    "path": "packages/ui/dist/index.js",
+    "limit": "40 KB",
+    "gzip": true
+  },
+  {
+    "name": "UI CSS (gzip)",
+    "path": "packages/ui/dist/index.css",
+    "limit": "20 KB",
+    "gzip": true
+  }
+]

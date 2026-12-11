@@ -35,6 +35,11 @@ jobs:
       # Build UI dulu: typecheck & build playground membaca tipe dari dist paket.
       - run: pnpm build
 
+      # Budget ukuran bundle (.size-limit.json) — JS digzip 40 kB & CSS
+      # digzip 20 kB; angka aktual ~34 kB / ~13.5 kB, jadi ini pagar atas.
+      - name: Check bundle size budgets
+        run: pnpm size
+
       - run: pnpm typecheck
 
       # Coverage terukur dari config vitest (packages/ui/vite.config.ts).
