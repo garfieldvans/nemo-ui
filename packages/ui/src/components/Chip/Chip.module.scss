@@ -1,0 +1,179 @@
+// Chip — token sama dengan Badge (var(--nemo-*) + fallback hex). Warna &
+// ukuran reuse BadgeColor/BadgeSize; spacing tombol hapus mengikuti skala
+// Badge sm/md supaya chip tidak membengkak.
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: var(--nemo-radius-full, 9999px);
+  border: 1px solid transparent;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: inherit;
+
+  &--sm {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+
+  &--md {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  // Bila ada onClick, label di dalam dirender <button> — wrapper hanya
+  // membawa cursor; ring fokus ada di .chip-label di bawah.
+  &.chip--clickable {
+    cursor: pointer;
+  }
+
+  &.chip--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Label yang bisa diklik (<button>) — reset button bawaan browser,
+// mewarisi warna & font dari wrapper chip.
+.chip-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--nemo-radius-full, 9999px);
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--nemo-primary-500, #4285f4);
+  }
+}
+
+// Tombol hapus (×) — ikon svg aria-hidden; nama aksesibel dari removeLabel.
+.chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  line-height: 0;
+  border-radius: var(--nemo-radius-full, 9999px);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--nemo-primary-500, #4285f4);
+  }
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+// Colors — identik Badge untuk filled/outlined (tanpa varian dot).
+.chip--primary {
+  &.chip--filled {
+    background: var(--nemo-primary-fill, #1f5bb8);
+    color: var(--nemo-neutral-0, #ffffff);
+    border-color: var(--nemo-primary-fill, #1f5bb8);
+  }
+
+  &.chip--outlined {
+    background: transparent;
+    color: var(--nemo-primary-text, #1967d2);
+    border-color: var(--nemo-primary-text, #1967d2);
+  }
+}
+
+.chip--secondary {
+  &.chip--filled {
+    background: var(--nemo-secondary-fill, #5b3ab0);
+    color: var(--nemo-neutral-0, #ffffff);
+    border-color: var(--nemo-secondary-fill, #5b3ab0);
+  }
+
+  &.chip--outlined {
+    background: transparent;
+    color: var(--nemo-secondary-text, #4c1d95);
+    border-color: var(--nemo-secondary-text, #4c1d95);
+  }
+}
+
+.chip--success {
+  &.chip--filled {
+    background: var(--nemo-success-fill, #14803a);
+    color: var(--nemo-neutral-0, #ffffff);
+    border-color: var(--nemo-success-fill, #14803a);
+  }
+
+  &.chip--outlined {
+    background: transparent;
+    color: var(--nemo-success-text, #0d652d);
+    border-color: var(--nemo-success-text, #0d652d);
+  }
+}
+
+.chip--warning {
+  &.chip--filled {
+    // Kuning tetap kuning dua mode → teks disimpan gelap agar terbaca,
+    // sama seperti Badge/Button warning filled.
+    background: var(--nemo-warning, #fbbc04);
+    color: #171717;
+    border-color: var(--nemo-warning, #fbbc04);
+  }
+
+  &.chip--outlined {
+    background: transparent;
+    color: var(--nemo-warning-text, #7a4e00);
+    border-color: var(--nemo-warning-text, #7a4e00);
+  }
+}
+
+.chip--error {
+  &.chip--filled {
+    background: var(--nemo-error-fill, #a50e0e);
+    color: var(--nemo-neutral-0, #ffffff);
+    border-color: var(--nemo-error-fill, #a50e0e);
+  }
+
+  &.chip--outlined {
+    background: transparent;
+    color: var(--nemo-error-text, #a50e0e);
+    border-color: var(--nemo-error-text, #a50e0e);
+  }
+}
+
+.chip--neutral {
+  &.chip--filled {
+    background: var(--nemo-neutral-100, #f1f3f4);
+    color: var(--nemo-neutral-700, #5f6368);
+    border-color: var(--nemo-neutral-100, #f1f3f4);
+  }
+
+  &.chip--outlined {
+    background: transparent;
+    color: var(--nemo-neutral-700, #5f6368);
+    border-color: var(--nemo-neutral-300, #dadce0);
+  }
+}
