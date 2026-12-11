@@ -25,13 +25,13 @@ jobs:
           # Perlu riwayat penuh agar action bisa mendeteksi tag & commit versi.
           fetch-depth: 0
 
-      # Sengaja pin pnpm 10 di job release ini (mengoverride packageManager 11.x):
       # pnpm 11 memutus OIDC trusted publishing di jalur `changeset publish`
       # (E404 pada PUT registry), lihat https://github.com/pnpm/pnpm/issues/11566.
-      # pnpm 10 meneruskan publish ke npm CLI sehingga OIDC jalan.
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10.30.2
+      # Workflow ini sengaja menginstal pnpm secara manual (bukan action-setup,
+      # yang menolak versi ganda vs packageManager) dan menurunkannya ke 10.x,
+      # yang meneruskan publish ke npm CLI sehingga OIDC jalan.
+      - name: Install pnpm 10 for release
+        run: npm install -g pnpm@10.30.2 && pnpm --version
 
       - uses: actions/setup-node@v4
         with:
