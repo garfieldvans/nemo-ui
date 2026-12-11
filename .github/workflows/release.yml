@@ -63,6 +63,16 @@ jobs:
           npmrc="${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
           if [ -f "$npmrc" ]; then sed -i '/_authToken/d' "$npmrc"; fi
 
+      # Diagnostik OIDC: npm menelan kegagalan exchange secara diam-diam dan
+      # hanya menyisakan ENEEDAUTH. --loglevel verbose (di script release)
+      # plus cek env di sini membuat penolakan registry terlihat di log:
+      # "Failed token exchange request with body message: ...".
+      - name: Check OIDC environment
+        run: |
+          echo "GITHUB_ACTIONS=${GITHUB_ACTIONS:-<unset>}"
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then echo "ACTIONS_ID_TOKEN_REQUEST_URL: present"; else echo "::warning::ACTIONS_ID_TOKEN_REQUEST_URL tidak ada — permission id-token: write belum aktif"; fi
+          if [ -n "${NODE_AUTH_TOKEN:-}" ]; then echo "::warning::NODE_AUTH_TOKEN masih ter-set — dummy token setup-node akan memblokir OIDC"; fi
+
       # `pnpm release` = build + `changeset pack` + `npm publish` tarball.
       # Sengaja tidak lewat `changeset publish` (jalur pnpm — lihat catatan
       # di atas); tag & GitHub Release tetap dibuat action dari output
