@@ -25,7 +25,13 @@ jobs:
           # Perlu riwayat penuh agar action bisa mendeteksi tag & commit versi.
           fetch-depth: 0
 
+      # Sengaja pin pnpm 10 di job release ini (mengoverride packageManager 11.x):
+      # pnpm 11 memutus OIDC trusted publishing di jalur `changeset publish`
+      # (E404 pada PUT registry), lihat https://github.com/pnpm/pnpm/issues/11566.
+      # pnpm 10 meneruskan publish ke npm CLI sehingga OIDC jalan.
       - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.2
 
       - uses: actions/setup-node@v4
         with:
@@ -40,6 +46,14 @@ jobs:
       # Butuh npm >= 11.5.1 sedangkan Node 22 di runner membawa npm 10.
       - name: Upgrade npm for trusted publishing
         run: npm install -g npm@^11.5.1 && npm --version
+
+      # setup-node (registry-url) menulis baris _authToken=${NODE_AUTH_TOKEN}
+      # dengan placeholder dummy ke .npmrc; baris itu membuat npm melewati
+      # pertukaran OIDC dan publish berakhir E404, jadi hapus barisnya.
+      - name: Strip dummy _authToken so OIDC kicks in
+        run: |
+          npmrc="${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
+          sed -i '/_authToken/d' "$npmrc"
 
       # `pnpm release` = `changeset publish`; `prepublishOnly` di packages/ui
       # menjalankan build + test sebelum tarball diunggah.
