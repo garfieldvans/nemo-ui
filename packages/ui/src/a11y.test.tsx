@@ -21,6 +21,7 @@ import {
   EmptyState,
   FileUpload,
   FormField,
+  IconButton,
   Input,
   Menu,
   Modal,
@@ -81,6 +82,16 @@ const cases: Case[] = [
     ),
   },
   { name: "Button", element: <Button>Simpan</Button> },
+  {
+    name: "IconButton",
+    element: (
+      <IconButton label="Tambah">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" strokeWidth={2} strokeLinecap="round" />
+        </svg>
+      </IconButton>
+    ),
+  },
   {
     name: "Card",
     element: (

@@ -114,6 +114,7 @@ Dark vars are applied three ways (safely layered):
 | Component                  | Styling                    | Description                                                                                                  |
 | -------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | **Button**                 | SCSS Module                | `filled` / `outlined` / `text` variants, 3 sizes, color props                                                |
+| **IconButton**             | SCSS Module                | Square icon-only button built on Button; required `label` becomes the accessible name + native `title`       |
 | **Input**                  | SCSS Module                | `outlined` / `filled` / `ghost` variants, floating label, icons, prefix/suffix, clearable                    |
 | **Textarea**               | SCSS Module                | Extends Input patterns, character count, rows                                                                |
 | **Typography**             | Inline + `useTheme()`      | 12 variants (h1–h6, body, caption, overline, button), semantic `as` prop                                     |
@@ -310,7 +311,7 @@ Tokens live in two places:
 
 Komponen berikut sudah ada di `@nemo-ui/ui` dan digunakan melalui playground / Storybook:
 
-- Button, Input, Textarea, Typography
+- Button, IconButton, Input, Textarea, Typography
 - Card, Badge, Avatar, AvatarGroup, Divider, Stack
 - Select, Combobox, DatePicker, FileUpload
 - Checkbox, Radio, RadioGroup, Switch, FormField
