@@ -1,6 +1,7 @@
 import {
   Alert,
   Button,
+  Chip,
   EmptyState,
   Progress,
   Skeleton,
@@ -676,6 +677,127 @@ toast.warning("Ketiga");`,
     notes: [
       'EmptyState sengaja tidak memasang role — halaman pemanggil yang memutuskan apakah keadaan ini perlu diumumkan (mis. role="status" pada wrapper).',
       "Judul juga bukan heading, jadi hierarki heading halaman tidak terganggu; bungkus dengan elemen heading sendiri bila EmptyState adalah konten utama halaman.",
+    ],
+  },
+  {
+    slug: "chip",
+    name: "Chip",
+    group: "Feedback",
+    summary:
+      "Pill label pendek yang reuse warna Badge — bisa presentational, bisa diklik, dan bisa dihapus dengan tombol (×) berlabel aksesibel.",
+    examples: [
+      {
+        id: "basic",
+        title: "Dasar",
+        description:
+          "Tanpa onClick dan onRemove, Chip bersifat presentational seperti Badge — labelnya berupa teks biasa, bukan <button> palsu.",
+        code: `<Chip>Desain</Chip>
+<Chip color="success" variant="outlined">Terverifikasi</Chip>
+<Chip color="neutral" size="sm">react</Chip>`,
+        stack: false,
+        preview: (
+          <Stack direction="row" spacing={2} wrap>
+            <Chip>Desain</Chip>
+            <Chip color="success" variant="outlined">
+              Terverifikasi
+            </Chip>
+            <Chip color="neutral" size="sm">
+              react
+            </Chip>
+          </Stack>
+        ),
+      },
+      {
+        id: "removable",
+        title: "Bisa dihapus",
+        description:
+          'onRemove menampilkan tombol (×) sebagai sibling terpisah dari label — klik hapus tidak ikut memilih chip. Nama aksesibelnya diambil dari removeLabel, atau otomatis "Hapus <label>" bila children berupa string.',
+        code: `<Chip onRemove={() => {}}>Desain</Chip>
+<Chip onRemove={() => {}} removeLabel="Hapus filter React">
+  React
+</Chip>`,
+        stack: false,
+        preview: (
+          <Stack direction="row" spacing={2} wrap>
+            <Chip onRemove={() => {}}>Desain</Chip>
+            <Chip onRemove={() => {}} removeLabel="Hapus filter React">
+              React
+            </Chip>
+          </Stack>
+        ),
+      },
+      {
+        id: "clickable",
+        title: "Bisa diklik & disabled",
+        code: `<Chip onClick={() => {}}>Semua</Chip>
+<Chip disabled onRemove={() => {}}>Desain</Chip>`,
+        stack: false,
+        preview: (
+          <Stack direction="row" spacing={2} wrap>
+            <Chip onClick={() => {}}>Semua</Chip>
+            <Chip disabled onRemove={() => {}}>
+              Desain
+            </Chip>
+          </Stack>
+        ),
+      },
+    ],
+    props: [
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Label chip.",
+      },
+      {
+        name: "color",
+        type: '"primary" | "secondary" | "success" | "warning" | "error" | "neutral"',
+        default: '"primary"',
+        description: "Warna chip — reuse skala warna Badge.",
+      },
+      {
+        name: "variant",
+        type: '"filled" | "outlined"',
+        default: '"filled"',
+        description: "Latar penuh warna atau transparan dengan border berwarna.",
+      },
+      {
+        name: "size",
+        type: '"sm" | "md"',
+        default: '"md"',
+        description: "Ukuran chip.",
+      },
+      {
+        name: "onClick",
+        type: "() => void",
+        description:
+          'Bila diisi, label chip dirender sebagai <button type="button"> dan bisa diklik; tanpa onClick chip presentational.',
+      },
+      {
+        name: "onRemove",
+        type: "() => void",
+        description: "Bila diisi, tombol hapus (×) muncul di samping label.",
+      },
+      {
+        name: "removeLabel",
+        type: "string",
+        description:
+          'Nama aksesibel tombol hapus. Default "Hapus <label>" dari children string; isi eksplisit bila label chip ambigu.',
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        default: "false",
+        description: "Menonaktifkan klik chip dan tombol hapus.",
+      },
+      {
+        name: "className / style",
+        type: "string · CSSProperties",
+        description: "Penyesuaian tampilan tambahan untuk wrapper chip.",
+      },
+    ],
+    notes: [
+      "Chip tidak pernah merender <button> di dalam <button>: wrapper luar selalu <span>, label dan tombol hapus adalah sibling. Klik (×) juga menghentikan propagasi supaya tidak ikut memicu onClick chip.",
+      "Ikon (×) selalu aria-hidden — makna disampaikan removeLabel, mengikuti pola IconButton.",
     ],
   },
 ];
