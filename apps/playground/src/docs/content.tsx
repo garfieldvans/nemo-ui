@@ -10,6 +10,7 @@ import {
   CardFooter,
   CardHeader,
   Divider,
+  IconButton,
   Stack,
   Table,
   Typography,
@@ -17,6 +18,36 @@ import {
   type TableSortState,
 } from "@nemo-ui/ui";
 import type { ComponentDoc } from "./types";
+
+const plusIcon = (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+const trashIcon = (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 6h18" />
+    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+  </svg>
+);
 
 type Member = { nama: string; peran: string; status: string };
 
@@ -246,6 +277,113 @@ export const contentDocs: ComponentDoc[] = [
     ],
     notes: [
       "Button meneruskan seluruh atribut native <button>, termasuk onClick, type, aria-*, dan style.",
+    ],
+  },
+  {
+    slug: "icon-button",
+    name: "IconButton",
+    group: "Actions",
+    summary:
+      "Tombol persegi hanya-ikon di atas Button, dengan nama aksesibel wajib dari prop label.",
+    examples: [
+      {
+        id: "variants",
+        title: "Varian",
+        description:
+          "Varian dan warna mengikuti Button persis; ikon diberi aria-hidden karena makna tombol sudah disampaikan oleh label.",
+        code: `<IconButton label="Tambah">{icon}</IconButton>
+<IconButton label="Hapus" variant="outlined" color="secondary">{icon}</IconButton>
+<IconButton label="Tambah (text)" variant="text">{icon}</IconButton>`,
+        preview: (
+          <>
+            <IconButton label="Tambah">{plusIcon}</IconButton>
+            <IconButton label="Hapus" variant="outlined" color="secondary">
+              {trashIcon}
+            </IconButton>
+            <IconButton label="Tambah (text)" variant="text">
+              {plusIcon}
+            </IconButton>
+          </>
+        ),
+      },
+      {
+        id: "sizes",
+        title: "Ukuran & disabled",
+        description:
+          "Ukuran mengikuti skala Button (sm/md/lg = 32/40/48px) dan ikon svg diskalakan mengikuti ukuran tersebut.",
+        code: `<IconButton label="Tambah kecil" size="sm">{icon}</IconButton>
+<IconButton label="Tambah sedang" size="md">{icon}</IconButton>
+<IconButton label="Tambah besar" size="lg">{icon}</IconButton>
+<IconButton label="Tambah (nonaktif)" disabled>{icon}</IconButton>`,
+        preview: (
+          <>
+            <IconButton label="Tambah kecil" size="sm">
+              {plusIcon}
+            </IconButton>
+            <IconButton label="Tambah sedang" size="md">
+              {plusIcon}
+            </IconButton>
+            <IconButton label="Tambah besar" size="lg">
+              {plusIcon}
+            </IconButton>
+            <IconButton label="Tambah (nonaktif)" disabled>
+              {plusIcon}
+            </IconButton>
+          </>
+        ),
+      },
+    ],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description:
+          "Nama aksesibel — dipakai sebagai aria-label dan, bila title tidak diisi, juga sebagai title (tooltip native). Wajib diisi.",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Ikon yang ditampilkan; beri aria-hidden pada svg ikon.",
+      },
+      {
+        name: "variant",
+        type: '"filled" | "outlined" | "text"',
+        default: '"filled"',
+        description: "Bobot visual tombol, sama seperti Button.",
+      },
+      {
+        name: "color",
+        type: '"primary" | "secondary" | "success" | "warning" | "error"',
+        default: '"primary"',
+        description: "Warna semantik tombol, sama seperti Button.",
+      },
+      {
+        name: "size",
+        type: '"sm" | "md" | "lg"',
+        default: '"md"',
+        description: "Ukuran persegi tombol: sm/md/lg = 32/40/48px.",
+      },
+      {
+        name: "type",
+        type: '"button" | "submit" | "reset"',
+        default: '"button"',
+        description: "Mencegah submit form yang tidak disengaja; override eksplisit bila perlu.",
+      },
+      {
+        name: "title",
+        type: "string",
+        description: "Tooltip native. Default mengikuti label.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        default: "false",
+        description: "Menonaktifkan tombol (atribut native).",
+      },
+    ],
+    notes: [
+      "IconButton meneruskan seluruh atribut native <button> ke Button, termasuk onClick, aria-*, dan style; aria-label dan title eksplisit selalu menang atas label.",
+      "Pasang aria-hidden pada svg ikon agar screen reader hanya membaca nama aksesibel dari label.",
     ],
   },
   {
