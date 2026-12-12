@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import * as prettier from "prettier";
 
 import { darkTheme, defaultTheme, toCssVarMap, type ThemeTokens } from "../src/theme/tokens";
+import { fontFamily } from "../src/foundations/fontFamily";
 
 // `themes.scss` adalah cermin statis dari token JS: ThemeProvider memakai
 // `toCssVarMap()` saat runtime, sedangkan halaman tanpa provider mengandalkan
@@ -30,7 +31,7 @@ const FONT_FACE = `// Inter font — Google Fonts, gratis untuk komersial.
   src: url(https://fonts.gstatic.com/s/inter/v15/UcC73Firl7l6czZJVmBLJeQTUBR7o.ttf) format("ttf");
 }`;
 
-const FONT_FAMILY = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+const FONT_FAMILY = fontFamily;
 
 function sectionLabel(key: string): string {
   if (key.startsWith("--nemo-primary-")) return "Colors — primary";
@@ -43,6 +44,7 @@ function sectionLabel(key: string): string {
   if (key.startsWith("--nemo-radius-")) return "Radius";
   if (key.startsWith("--nemo-shadow-")) return "Shadows";
   if (key.startsWith("--nemo-opacity-")) return "Opacity";
+  if (key.startsWith("--nemo-font-")) return "Typography";
   return "Other";
 }
 
@@ -100,8 +102,7 @@ export function generateThemesScss(): string {
 
   const lightBlock = `${renderDeclarations(defaultTheme, lightKeys, "  ", true)}
 
-  color-scheme: light;
-  --nemo-font-family: ${FONT_FAMILY};`;
+  color-scheme: light;`;
 
   const darkBlock = `${renderDeclarations(darkTheme, darkKeys, "  ", false)}
 

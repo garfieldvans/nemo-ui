@@ -3,6 +3,7 @@ import { spacing } from "../foundations/spacing";
 import { radius } from "../foundations/radius";
 import { shadows } from "../foundations/shadows";
 import { opacity } from "../foundations/opacity";
+import { fontFamily } from "../foundations/fontFamily";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -47,6 +48,7 @@ export interface ThemeTokens {
   radius: ThemeRadius;
   shadows: ThemeShadows;
   opacity: ThemeOpacity;
+  fontFamily: string;
 }
 
 export type ThemeMode = "light" | "dark";
@@ -80,6 +82,7 @@ export const defaultTheme: ThemeTokens = {
   radius: { ...radius },
   shadows: { ...shadows },
   opacity: { ...opacity },
+  fontFamily,
 };
 
 // ---------------------------------------------------------------------------
@@ -211,6 +214,9 @@ export function toCssVarMap(tokens: ThemeTokens, namespace = "nemo"): CssVarMap 
 
   // opacity
   flatten(tokens.opacity, `--${namespace}-opacity`, map);
+
+  // font family
+  map[`--${namespace}-font-family`] = tokens.fontFamily;
 
   return map;
 }

@@ -1,4 +1,5 @@
 export * from "./colors";
+export * from "./fontFamily";
 export * from "./spacing";
 export * from "./radius";
 export * from "./typography";
