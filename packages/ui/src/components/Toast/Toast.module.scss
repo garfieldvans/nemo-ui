@@ -120,7 +120,7 @@ $toast-shadow: var(--nemo-shadow-lg, 0 10px 15px rgba(0, 0, 0, 0.1));
   background: transparent;
   border: none;
   font-family: inherit;
-  border-radius: var(--nemo-radius-sm, 4px);
+  border-radius: var(--nemo-radius-md, 8px);
   color: var(--nemo-neutral-600, #80868b);
   cursor: pointer;
   transition: color 0.2s ease;
