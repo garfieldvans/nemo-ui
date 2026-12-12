@@ -815,9 +815,86 @@ body {
   font-weight: 500;
 }
 
-.site-content {
-  min-width: 0;
-  max-width: 820px;
+/* Di desktop tombol burger, backdrop, dan kepala drawer disembunyikan;
+   ketiganya hidup hanya di blok ≤960px di bawah. */
+.site-docs__nav-toggle,
+.site-sidebar-backdrop,
+.site-sidebar__head {
+  display: none;
+}
+
+/* Rail kanan «Di halaman ini» — hanya halaman komponen (via DocsLayout toc).
+   3 kolom: sidebar kiri + konten + rail. Konten menyempit dari 820px ke
+   ~880px di ≤1440px, masih di atas min-width tabel API (560px). */
+.site-docs--toc {
+  grid-template-columns: 236px minmax(0, 1fr) 200px;
+  gap: 40px;
+}
+
+.site-docs--toc .site-content {
+  max-width: none;
+}
+
+.site-toc {
+  position: sticky;
+  top: calc(var(--site-header-h) + 24px);
+  max-height: calc(100vh - var(--site-header-h) - 48px);
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.site-toc__title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--site-subtle);
+  margin: 0 0 10px;
+  padding-left: 12px;
+}
+
+.site-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--site-border);
+}
+
+.site-toc__link {
+  display: block;
+  padding: 5px 12px;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  color: var(--site-muted);
+  text-decoration: none;
+  line-height: 1.45;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.site-toc__link:hover {
+  color: var(--site-text);
+}
+
+.site-toc__link--sub {
+  padding-left: 24px;
+}
+
+.site-toc__link[aria-current="true"] {
+  color: var(--site-accent);
+  border-left-color: var(--site-accent);
+  font-weight: 500;
+}
+
+@media (max-width: 1180px) {
+  .site-docs--toc {
+    grid-template-columns: 236px minmax(0, 1fr);
+  }
+
+  .site-toc {
+    display: none;
+  }
 }
 
 /* ---------- Doc page ---------- */
@@ -1192,46 +1269,111 @@ body {
 @media (max-width: 960px) {
   .site-docs {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding-top: 24px;
+    gap: 20px;
+    padding-top: 20px;
+  }
+
+  /* Burger: membuka sidebar sebagai drawer dari sisi kiri. */
+  .site-docs__nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    padding: 8px 14px;
+    border: 1px solid var(--site-border);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: var(--site-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .site-docs__nav-toggle:hover {
+    background: var(--site-hover);
+  }
+
+  .site-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    border: 0;
+    padding: 0;
+    background: rgb(0 0 0 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .site-sidebar-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .site-sidebar {
-    position: static;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: min(280px, 85vw);
+    height: 100vh;
     max-height: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 8px;
-    border: 1px solid var(--site-border);
-    border-radius: 10px;
+    padding: 16px 20px 32px;
+    overflow-y: auto;
+    border-right: 1px solid var(--site-border);
     background: var(--site-surface);
+    box-shadow: var(--nemo-shadow-lg, 0 12px 32px rgb(0 0 0 / 0.12));
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+  }
+
+  .site-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .site-sidebar__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .site-sidebar__head .site-sidebar__title {
+    margin: 0;
+    padding: 0 10px;
+  }
+
+  .site-sidebar__close {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--site-border);
+    border-radius: 6px;
+    background: var(--site-surface);
+    color: var(--site-muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .site-sidebar__close:hover {
+    background: var(--site-hover);
+    color: var(--site-text);
   }
 
   .site-sidebar .site-search {
-    width: 100%;
-    margin-bottom: 4px;
-    padding: 0 4px;
-  }
-
-  .site-sidebar__group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px;
-    width: 100%;
-  }
-
-  .site-sidebar__empty {
-    width: 100%;
+    margin-bottom: 16px;
   }
 
   .site-sidebar__group + .site-sidebar__group {
-    margin-top: 8px;
+    margin-top: 22px;
   }
 
-  .site-sidebar__title {
-    width: 100%;
-    margin-bottom: 2px;
+  .site-sidebar__link:hover {
+    background: var(--site-hover);
   }
 }
 
