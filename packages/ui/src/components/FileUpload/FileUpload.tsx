@@ -3,6 +3,7 @@ import styles from "./FileUpload.module.scss";
 
 import type { FileUploadProps, FileUploadRejection, FileUploadRef } from "./FileUpload.types";
 import { clsx } from "../../utils/clsx";
+import { useLocale } from "../../i18n/LocaleContext";
 
 function UploadIcon() {
   return (
@@ -141,7 +142,7 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
       maxFiles,
       disabled = false,
       fullWidth = true,
-      dropText = "Tarik file ke sini atau klik untuk memilih",
+      dropText,
       hint,
       value,
       defaultValue,
@@ -156,6 +157,7 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
     },
     ref,
   ) => {
+    const { t } = useLocale();
     const inputRef = useRef<HTMLInputElement>(null);
     const zoneRef = useRef<HTMLDivElement>(null);
     const dragDepth = useRef(0);
@@ -343,7 +345,7 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
           <span className={styles["dropzone-icon"]}>
             <UploadIcon />
           </span>
-          <span className={styles["dropzone-text"]}>{dropText}</span>
+          <span className={styles["dropzone-text"]}>{dropText ?? t.dropText}</span>
           {hint && <span className={styles["dropzone-hint"]}>{hint}</span>}
         </div>
 
@@ -356,8 +358,8 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
               const progress = Math.min(100, Math.max(0, Math.round(itemState?.progress ?? 0)));
               const statusLabel =
                 status === "uploading"
-                  ? `Mengunggah ${progress}%`
-                  : (itemState?.message ?? (status === "success" ? "Selesai" : "Gagal diunggah"));
+                  ? t.uploadProgress(progress)
+                  : (itemState?.message ?? (status === "success" ? t.uploadDone : t.uploadFailed));
 
               return (
                 <li
@@ -375,7 +377,7 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
                       <span
                         className={styles["file-progress"]}
                         role="progressbar"
-                        aria-label={`Progres unggah ${file.name}`}
+                        aria-label={t.uploadProgressLabel(file.name)}
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-valuenow={progress}
@@ -416,7 +418,7 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
                   <button
                     type="button"
                     className={styles["file-remove"]}
-                    aria-label={`Hapus ${file.name}`}
+                    aria-label={t.removeFile(file.name)}
                     disabled={disabled || uploading}
                     onClick={() => removeFile(index)}
                   >

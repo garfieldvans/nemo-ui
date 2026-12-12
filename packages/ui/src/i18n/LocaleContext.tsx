@@ -45,6 +45,12 @@ export interface LocaleDictionary {
   selectDateRange: string;
   removeOption: (label: string) => string;
   rowsOnPage: (count: number, current: number, total: number) => string;
+  removeFile: (name: string) => string;
+  uploadProgress: (progress: number) => string;
+  uploadProgressLabel: (name: string) => string;
+  uploadDone: string;
+  uploadFailed: string;
+  dropText: string;
 }
 
 const enUS: LocaleDictionary = {
@@ -77,6 +83,12 @@ const enUS: LocaleDictionary = {
   selectDateRange: "Select date range",
   removeOption: (label) => `Remove ${label}`,
   rowsOnPage: (count, current, total) => `${count} rows · page ${current} of ${total}`,
+  removeFile: (name) => `Remove ${name}`,
+  uploadProgress: (progress) => `Uploading ${progress}%`,
+  uploadProgressLabel: (name) => `Upload progress ${name}`,
+  uploadDone: "Done",
+  uploadFailed: "Upload failed",
+  dropText: "Drag files here or click to choose",
 };
 
 const idID: LocaleDictionary = {
@@ -109,6 +121,12 @@ const idID: LocaleDictionary = {
   selectDateRange: "Pilih rentang tanggal",
   removeOption: (label) => `Hapus ${label}`,
   rowsOnPage: (count, current, total) => `${count} baris · halaman ${current} dari ${total}`,
+  removeFile: (name) => `Hapus ${name}`,
+  uploadProgress: (progress) => `Mengunggah ${progress}%`,
+  uploadProgressLabel: (name) => `Progres unggah ${name}`,
+  uploadDone: "Selesai",
+  uploadFailed: "Gagal diunggah",
+  dropText: "Tarik file ke sini atau klik untuk memilih",
 };
 
 export const dictionaries: Record<Locale, LocaleDictionary> = {
