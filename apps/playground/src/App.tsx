@@ -1,4 +1,5 @@
 import {
+  LocaleProvider,
   ScrollToTop,
   themeNames,
   themeSurfaces,
@@ -6,6 +7,7 @@ import {
   ToastProvider,
   ThemeProvider,
   useTheme,
+  type Locale,
   type ThemeName,
 } from "@nemo-ui/ui";
 import { useEffect, useState, type CSSProperties } from "react";
@@ -20,6 +22,7 @@ import { Link, useRoute } from "./router";
 
 const THEME_STORAGE_KEY = "nemo-playground-theme";
 const MODE_STORAGE_KEY = "nemo-playground-mode";
+const LOCALE_STORAGE_KEY = "nemo-playground-locale";
 
 function loadStoredTheme(): ThemeName {
   try {
@@ -41,6 +44,16 @@ function loadStoredMode(): "light" | "dark" {
     // storage tidak tersedia — pakai default.
   }
   return "light";
+}
+
+function loadStoredLocale(): Locale {
+  try {
+    const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (stored === "id-ID" || stored === "en-US") return stored;
+  } catch {
+    // storage tidak tersedia — pakai default en-US.
+  }
+  return "en-US";
 }
 
 function NotFound() {
@@ -137,6 +150,7 @@ function Site({
 
 function App() {
   const [themeName, setThemeName] = useState<ThemeName>(loadStoredTheme);
+  const [locale, setLocale] = useState<Locale>(loadStoredLocale);
   const surfaces = themeSurfaces(themeName);
 
   useEffect(() => {
@@ -146,6 +160,15 @@ function App() {
       // abaikan bila storage tidak tersedia
     }
   }, [themeName]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+    } catch {
+      // abaikan bila storage tidak tersedia
+    }
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   return (
     <ThemeProvider
@@ -162,9 +185,11 @@ function App() {
         } as CSSProperties
       }
     >
-      <ToastProvider>
-        <Site themeName={themeName} onThemeChange={setThemeName} />
-      </ToastProvider>
+      <LocaleProvider value={locale} onLocaleChange={setLocale}>
+        <ToastProvider>
+          <Site themeName={themeName} onThemeChange={setThemeName} />
+        </ToastProvider>
+      </LocaleProvider>
     </ThemeProvider>
   );
 }

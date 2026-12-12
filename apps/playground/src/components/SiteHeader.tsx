@@ -1,4 +1,12 @@
-import { primaryColor, Select, themeNames, useTheme, type ThemeName } from "@nemo-ui/ui";
+import {
+  primaryColor,
+  Select,
+  themeNames,
+  useLocale,
+  useTheme,
+  type Locale,
+  type ThemeName,
+} from "@nemo-ui/ui";
 import { Link, useRoute } from "../router";
 import { NPM_URL, REPO_URL, UI_VERSION } from "../siteMeta";
 import { themeLabels } from "../themeLabels";
@@ -56,6 +64,7 @@ export function SiteHeader({
 }) {
   const path = useRoute();
   const { mode, setMode } = useTheme();
+  const { locale, setLocale } = useLocale();
   const isDocs = path === "/docs" || path.startsWith("/docs/") || path === "/playground";
 
   return (
@@ -107,6 +116,19 @@ export function SiteHeader({
           >
             npm
           </a>
+          <div className="site-locale" role="group" aria-label="Bahasa antarmuka komponen">
+            {(["en-US", "id-ID"] as Locale[]).map((value) => (
+              <button
+                key={value}
+                type="button"
+                className="site-locale__option"
+                aria-pressed={locale === value}
+                onClick={() => setLocale(value)}
+              >
+                {value === "en-US" ? "EN" : "ID"}
+              </button>
+            ))}
+          </div>
           <div className="site-palette">
             <span
               className="site-palette__dot"

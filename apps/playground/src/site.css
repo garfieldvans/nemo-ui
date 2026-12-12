@@ -202,6 +202,47 @@ body {
   gap: 8px;
 }
 
+.site-locale {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  background: var(--site-surface);
+}
+
+.site-locale__option {
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--site-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.site-locale__option:hover {
+  color: var(--site-text);
+}
+
+.site-locale__option[aria-pressed="true"] {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.site-locale__option:focus-visible {
+  outline: 2px solid var(--nemo-primary-text, #1967d2);
+  outline-offset: 1px;
+}
+
 .site-palette {
   display: inline-flex;
   align-items: center;
