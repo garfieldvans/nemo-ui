@@ -8,16 +8,40 @@ const startLinks = [
   { href: "/docs/getting-started", label: "Memulai" },
   { href: "/docs/theming", label: "Tema & warna" },
   { href: "/docs/components", label: "Semua komponen" },
+  { href: "/playground", label: "Playground" },
 ];
 
-export function SiteSidebar() {
+export function SiteSidebar({
+  open = false,
+  onClose,
+  onNavigate,
+}: {
+  open?: boolean;
+  onClose?: () => void;
+  onNavigate?: () => void;
+}) {
   const path = useRoute();
   const [query, setQuery] = useState("");
   const matches = searchComponents(query);
   const isSearching = query.trim().length > 0;
 
   return (
-    <aside className="site-sidebar" aria-label="Navigasi dokumentasi">
+    <aside
+      id="site-sidebar"
+      className={`site-sidebar${open ? " is-open" : ""}`}
+      aria-label="Navigasi dokumentasi"
+    >
+      <div className="site-sidebar__head">
+        <p className="site-sidebar__title">Navigasi</p>
+        <button
+          type="button"
+          className="site-sidebar__close"
+          aria-label="Tutup navigasi"
+          onClick={onClose}
+        >
+          ×
+        </button>
+      </div>
       {/* Halaman indeks punya kolom pencarian sendiri untuk grid komponen. */}
       {path === "/docs/components" ? null : <ComponentSearch value={query} onChange={setQuery} />}
 
@@ -29,6 +53,7 @@ export function SiteSidebar() {
             to={link.href}
             className="site-sidebar__link"
             aria-current={path === link.href ? "page" : undefined}
+            onClick={onNavigate}
           >
             {link.label}
           </Link>
@@ -50,6 +75,7 @@ export function SiteSidebar() {
               to={href}
               className="site-sidebar__link"
               aria-current={path === href ? "page" : undefined}
+              onClick={onNavigate}
             >
               {doc.name}
             </Link>

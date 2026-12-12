@@ -1,10 +1,19 @@
 import { PropTable } from "../components/CodeBlock";
 import { CodeBlock } from "../components/CodeBlock";
 import { Example } from "../components/Example";
+import type { TocItem } from "../components/PageToc";
 import { componentDocs } from "../docs";
 import type { ComponentDoc } from "../docs/types";
 import { Link } from "../router";
 import { DocsLayout } from "./Docs";
+
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export function ComponentPage({ doc }: { doc: ComponentDoc }) {
   const index = componentDocs.findIndex((item) => item.slug === doc.slug);
@@ -12,8 +21,23 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
   const next =
     index >= 0 && index < componentDocs.length - 1 ? componentDocs[index + 1] : undefined;
 
+  const toc: TocItem[] = [
+    { id: "contoh", label: "Contoh" },
+    ...doc.examples.map((example) => ({
+      id: example.id,
+      label: example.title,
+      depth: 1 as const,
+    })),
+    { id: "api", label: "API Reference" },
+    ...(doc.sections ?? []).map((section) => ({
+      id: `api-${slugify(section.title)}`,
+      label: section.title,
+      depth: 1 as const,
+    })),
+  ];
+
   return (
-    <DocsLayout>
+    <DocsLayout toc={toc}>
       <nav className="site-breadcrumb" aria-label="Breadcrumb">
         <Link to="/docs">Dokumentasi</Link>
         <span aria-hidden="true">/</span>
@@ -52,7 +76,7 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
       <PropTable title={doc.name} rows={doc.props} />
 
       {doc.sections?.map((section) => (
-        <section key={section.title}>
+        <section key={section.title} id={`api-${slugify(section.title)}`}>
           <h3 className="site-h3">{section.title}</h3>
           <PropTable title={section.title} rows={section.rows} />
         </section>

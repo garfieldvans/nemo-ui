@@ -1,25 +1,25 @@
 import { Example } from "../components/Example";
 import { componentDocs } from "../docs";
 import { Link } from "../router";
+import { DocsLayout } from "./Docs";
 
 export function Playground() {
   return (
-    <div className="site-playground">
-      <header className="site-playground__head">
+    <DocsLayout>
+      <nav className="site-breadcrumb" aria-label="Breadcrumb">
+        <Link to="/docs">Dokumentasi</Link>
+        <span aria-hidden="true">/</span>
+        <span>Playground</span>
+      </nav>
+
+      <header className="site-doc-head">
         <h1>Playground</h1>
-        <p>
+        <p className="site-doc-summary">
           Setiap komponen Nemo UI dirender langsung di halaman ini. Ganti palet dan mode dari header
-          untuk melihat reaksinya, lalu salin kode dari tab Kode pada tiap contoh.
+          untuk melihat reaksinya, lalu salin kode dari tab Kode pada tiap contoh. Pakai pencarian
+          atau daftar komponen di sidebar untuk melompat ke komponen tertentu.
         </p>
       </header>
-
-      <nav className="site-chip-row" aria-label="Lompat ke komponen">
-        {componentDocs.map((doc) => (
-          <Link key={doc.slug} to={`#${doc.slug}`} className="site-chip">
-            {doc.name}
-          </Link>
-        ))}
-      </nav>
 
       {componentDocs.map((doc) => (
         <section key={doc.slug} id={doc.slug} style={{ marginTop: 56 }}>
@@ -39,6 +39,6 @@ export function Playground() {
           ))}
         </section>
       ))}
-    </div>
+    </DocsLayout>
   );
 }

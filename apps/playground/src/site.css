@@ -7,7 +7,7 @@
    ========================================================================== */
 
 :root {
-  --site-max: 1200px;
+  --site-max: 1440px;
   --site-gutter: 24px;
   --site-header-h: 60px;
   --site-text: var(--nemo-neutral-900, #202124);
@@ -18,6 +18,12 @@
   --site-canvas: var(--nemo-neutral-50, #f8f9fa);
   --site-hover: var(--nemo-neutral-100, #f1f3f4);
   --site-accent: var(--nemo-primary-text, #1967d2);
+  --site-scrollbar-thumb: color-mix(in srgb, var(--nemo-neutral-400, #9aa0a6) 55%, transparent);
+  --site-scrollbar-thumb-hover: color-mix(
+    in srgb,
+    var(--nemo-neutral-500, #80868b) 80%,
+    transparent
+  );
   --site-code-bg: #0d1117;
   --site-code-text: #e6edf3;
   --site-mono:
@@ -32,6 +38,41 @@ html {
 body {
   font-family: var(--nemo-font-family, system-ui, sans-serif);
   color: var(--site-text);
+}
+
+/* Scrollbar minimalis: lintasan transparan, thumb pil tipis yang sedikit
+   menebal & menguat saat di-hover/diseret. Berlaku global supaya sidebar,
+   rail TOC, blok kode, dan tabel API ikut rapi. Firefox memakai
+   scrollbar-width/color; WebKit/Blink memakai pseudo-element. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--site-scrollbar-thumb);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--site-scrollbar-thumb-hover);
+  border-width: 2px;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 .site-shell {
@@ -68,6 +109,7 @@ body {
   height: var(--site-header-h);
   border-bottom: 1px solid var(--site-border);
   background: color-mix(in srgb, var(--site-surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
@@ -1071,55 +1113,6 @@ body {
   font-size: 14px;
   font-weight: 500;
   color: var(--site-text);
-}
-
-/* ---------- Playground ---------- */
-
-.site-playground {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 48px var(--site-gutter) 120px;
-}
-
-.site-playground__head {
-  margin-bottom: 8px;
-}
-
-.site-playground__head h1 {
-  font-size: clamp(30px, 4vw, 38px);
-  letter-spacing: -0.03em;
-  margin: 0 0 10px;
-  color: var(--site-text);
-}
-
-.site-playground__head p {
-  margin: 0;
-  color: var(--site-muted);
-  font-size: 16px;
-  max-width: 620px;
-  line-height: 1.65;
-}
-
-.site-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 22px;
-}
-
-.site-chip {
-  padding: 4px 11px;
-  border: 1px solid var(--site-border);
-  border-radius: 999px;
-  font-size: 13px;
-  color: var(--site-muted);
-  text-decoration: none;
-  background: var(--site-surface);
-}
-
-.site-chip:hover {
-  border-color: var(--site-accent);
-  color: var(--site-accent);
 }
 
 /* ---------- Footer ---------- */

@@ -56,7 +56,7 @@ export function SiteHeader({
 }) {
   const path = useRoute();
   const { mode, setMode } = useTheme();
-  const isDocs = path === "/docs" || path.startsWith("/docs/");
+  const isDocs = path === "/docs" || path.startsWith("/docs/") || path === "/playground";
 
   return (
     <header className="site-header">
@@ -83,13 +83,6 @@ export function SiteHeader({
           </Link>
           <Link to="/docs" className="site-nav__link" aria-current={isDocs ? "page" : undefined}>
             Dokumentasi
-          </Link>
-          <Link
-            to="/playground"
-            className="site-nav__link"
-            aria-current={path === "/playground" ? "page" : undefined}
-          >
-            Playground
           </Link>
         </nav>
 

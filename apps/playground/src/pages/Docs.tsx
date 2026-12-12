@@ -1,15 +1,51 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { CodeBlock } from "../components/CodeBlock";
 import { ComponentSearch } from "../components/ComponentSearch";
+import { PageToc, type TocItem } from "../components/PageToc";
 import { SiteSidebar } from "../components/SiteSidebar";
 import { componentDocs, componentGroups, GROUP_ORDER, searchComponents } from "../docs";
 import { Link } from "../router";
 
-export function DocsLayout({ children }: { children: ReactNode }) {
+export function DocsLayout({ children, toc }: { children: ReactNode; toc?: TocItem[] }) {
+  const [navOpen, setNavOpen] = useState(false);
+  const closeNav = () => setNavOpen(false);
+
+  // Saat drawer terbuka: Escape menutup, scroll halaman dikunci.
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeNav();
+    };
+    document.addEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [navOpen]);
+
   return (
-    <div className="site-docs">
-      <SiteSidebar />
+    <div className={`site-docs${toc ? " site-docs--toc" : ""}`}>
+      <button
+        type="button"
+        className="site-docs__nav-toggle"
+        aria-expanded={navOpen}
+        aria-controls="site-sidebar"
+        onClick={() => setNavOpen(true)}
+      >
+        <span aria-hidden="true">☰</span> Navigasi
+      </button>
+      <button
+        type="button"
+        className={`site-sidebar-backdrop${navOpen ? " is-open" : ""}`}
+        aria-label="Tutup navigasi"
+        tabIndex={navOpen ? 0 : -1}
+        onClick={closeNav}
+      />
+      <SiteSidebar open={navOpen} onClose={closeNav} onNavigate={closeNav} />
       <div className="site-content">{children}</div>
+      {toc ? <PageToc items={toc} /> : null}
     </div>
   );
 }
