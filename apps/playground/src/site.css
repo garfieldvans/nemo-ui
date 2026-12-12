@@ -114,6 +114,15 @@ body {
   border: 1px solid var(--site-border);
   border-radius: 999px;
   padding: 2px 7px;
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.site-brand__badge:hover {
+  color: var(--site-accent);
+  border-color: var(--site-accent);
 }
 
 .site-nav {
@@ -215,6 +224,22 @@ body {
 .site-palette:focus-within {
   outline: 2px solid var(--nemo-primary-text, #1967d2);
   outline-offset: 2px;
+}
+
+/* Tautan npm di header: tombol ikon selebar teks “npm”. */
+.site-icon-button--npm {
+  width: auto;
+  padding: 0 10px;
+  font-family: var(--site-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--site-muted);
+  text-decoration: none;
+}
+
+.site-icon-button--npm:hover {
+  color: var(--site-text);
 }
 
 /* ---------- Umum ---------- */
@@ -357,6 +382,76 @@ body {
   flex-wrap: wrap;
   gap: 8px 20px;
   font-size: 13px;
+  color: var(--site-subtle);
+}
+
+.site-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 48px;
+  align-items: center;
+}
+
+/* Panel pratinjau hidup di hero — komponen Nemo UI asli, bukan gambar. */
+.site-preview {
+  border: 1px solid var(--site-border);
+  border-radius: 16px;
+  background: var(--site-surface);
+  box-shadow: var(--nemo-shadow-lg, 0 12px 32px rgb(0 0 0 / 0.12));
+  overflow: hidden;
+}
+
+.site-preview__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-canvas);
+}
+
+.site-preview__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f87171;
+}
+
+.site-preview__dot--yellow {
+  background: #fbbf24;
+}
+
+.site-preview__dot--green {
+  background: #34d399;
+}
+
+.site-preview__title {
+  margin-left: 8px;
+  font-family: var(--site-mono);
+  font-size: 12px;
+  color: var(--site-subtle);
+}
+
+.site-preview__body {
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.site-preview__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-preview__caption {
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--site-border);
+  background: var(--site-canvas);
+  font-size: 12.5px;
+  line-height: 1.55;
   color: var(--site-subtle);
 }
 
@@ -1057,10 +1152,40 @@ body {
   color: var(--site-text);
 }
 
-.site-footer__nav {
+.site-footer__groups {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 24px 56px;
+}
+
+.site-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-footer__title {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--site-subtle);
+}
+
+.site-footer__version {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--site-subtle);
+}
+
+.site-footer__bottom {
+  width: 100%;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--site-border);
+  font-size: 12.5px;
+  color: var(--site-subtle);
 }
 
 .site-footer__brand {
@@ -1148,5 +1273,22 @@ body {
 
   .site-props table {
     min-width: 480px;
+  }
+}
+
+@media (max-width: 960px) {
+  .site-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header__npm {
+    display: none;
+  }
+
+  .site-preview__body {
+    padding: 18px;
   }
 }

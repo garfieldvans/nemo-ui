@@ -125,7 +125,7 @@ export function GettingStarted() {
         <h2 className="site-h2">1. Install</h2>
         <p className="site-p">
           Paket dipublikasikan sebagai <code className="site-inline-code">@nemo-ui/ui</code> dan
-          membutuhkan React 18 ke atas.
+          membutuhkan React 19 (peer dependency) — Node.js 22 atau lebih baru untuk build tooling.
         </p>
       </div>
       <CodeBlock code={installSnippet} standalone />

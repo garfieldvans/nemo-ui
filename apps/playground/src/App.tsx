@@ -109,7 +109,15 @@ function Site({
   useEffect(() => {
     const slug = path.startsWith("/docs/components/") ? path.slice("/docs/components/".length) : "";
     const doc = slug ? getComponentDoc(slug) : undefined;
-    document.title = doc ? `${doc.name} — Nemo UI` : "Nemo UI — Dokumentasi";
+    const titles: Record<string, string> = {
+      "/": "Nemo UI — Dokumentasi",
+      "/playground": "Playground — Nemo UI",
+      "/docs": "Dokumentasi — Nemo UI",
+      "/docs/getting-started": "Memulai — Nemo UI",
+      "/docs/theming": "Tema & warna — Nemo UI",
+      "/docs/components": "Semua komponen — Nemo UI",
+    };
+    document.title = doc ? `${doc.name} — Nemo UI` : (titles[path] ?? "Nemo UI — Dokumentasi");
   }, [path]);
 
   return (
