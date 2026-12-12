@@ -83,7 +83,11 @@ export function Pagination({
     clsx(styles.button, styles[`button--${size}`], active && styles["button--active"], extra);
 
   return (
-    <nav aria-label={ariaLabel ?? t.paginationLabel} className={clsx(styles.nav, className)} style={style}>
+    <nav
+      aria-label={ariaLabel ?? t.paginationLabel}
+      className={clsx(styles.nav, className)}
+      style={style}
+    >
       <button
         type="button"
         className={buttonClasses(false, styles["button--nav"])}

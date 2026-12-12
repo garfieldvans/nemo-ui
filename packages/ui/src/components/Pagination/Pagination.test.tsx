@@ -13,20 +13,14 @@ describe("Pagination", () => {
 
   it("marks the first page active by default", () => {
     render(<Pagination pageCount={5} />);
-    expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
   });
 
   it("collapses with ellipsis on large pageCount", () => {
     render(<Pagination pageCount={20} defaultPage={10} />);
     expect(screen.getByRole("button", { name: "Page 1" })).toBeDefined();
     expect(screen.getByRole("button", { name: "Page 20" })).toBeDefined();
-    expect(screen.getByRole("button", { name: "Page 10" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(screen.getByRole("button", { name: "Page 10" })).toHaveAttribute("aria-current", "page");
     // Halaman jauh dari jendela tidak dirender sebagai tombol.
     expect(screen.queryByRole("button", { name: "Page 15" })).toBeNull();
     // Ada elipsis tersembunyi dari screen reader.
@@ -39,10 +33,7 @@ describe("Pagination", () => {
     fireEvent.click(screen.getByRole("button", { name: "Page 3" }));
     expect(onChange).toHaveBeenCalledWith(3);
     // Uncontrolled → internal state ikut bergerak.
-    expect(screen.getByRole("button", { name: "Page 3" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(screen.getByRole("button", { name: "Page 3" })).toHaveAttribute("aria-current", "page");
   });
 
   it("does not move internally when controlled", () => {
@@ -51,16 +42,10 @@ describe("Pagination", () => {
     fireEvent.click(screen.getByRole("button", { name: "Page 4" }));
     expect(onChange).toHaveBeenCalledWith(4);
     // Controlled: tetap di halaman 1 sampai parent update.
-    expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
 
     rerender(<Pagination page={4} pageCount={5} onChange={onChange} />);
-    expect(screen.getByRole("button", { name: "Page 4" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(screen.getByRole("button", { name: "Page 4" })).toHaveAttribute("aria-current", "page");
   });
 
   it("disables prev/first at the start and next/last at the end", () => {
@@ -107,9 +92,6 @@ describe("Pagination", () => {
     // Klik Halaman terakhir saat sudah di akhir → tetap 5, tidak overflow.
     fireEvent.click(screen.getByRole("button", { name: "Page 5" }));
     expect(onChange).toHaveBeenCalledWith(5);
-    expect(screen.getByRole("button", { name: "Page 5" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(screen.getByRole("button", { name: "Page 5" })).toHaveAttribute("aria-current", "page");
   });
 });
