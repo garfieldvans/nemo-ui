@@ -13,7 +13,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # `changeset status --since` membandingkan dengan base branch, jadi
           # butuh riwayat penuh (default checkout hanya 1 commit).
