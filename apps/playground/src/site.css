@@ -164,13 +164,6 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 32px;
-  padding: 0 8px 0 10px;
-  border: 1px solid var(--site-border);
-  border-radius: 6px;
-  background: var(--site-surface);
-  color: var(--site-muted);
-  position: relative;
 }
 
 .site-palette__dot {
@@ -181,23 +174,29 @@ body {
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
 }
 
+/* Pemilih palet memakai komponen Select dari @nemo-ui/ui (sm/outlined)
+   supaya daftar dropdown ikut token tema, bukan tampilan native browser.
+   Lebar dikunci di wrapper — container dan input Select mengikuti lebar ini;
+   menu dropdown adalah turunan container yang sama, jadi selebar kontrol. */
 .site-palette__select {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--site-text);
-  font: inherit;
-  font-size: 13px;
-  padding: 0 14px 0 0;
-  cursor: pointer;
-  outline: none;
+  width: 132px;
 }
 
-.site-palette__chevron {
+.site-palette__select > div {
+  width: 100%;
+}
+
+/* Label Select untuk pembaca layar — tidak muncul di header. */
+.site-palette__select label {
   position: absolute;
-  right: 9px;
-  pointer-events: none;
-  color: var(--site-subtle);
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .site-icon-button {
@@ -220,8 +219,7 @@ body {
   color: var(--site-text);
 }
 
-.site-icon-button:focus-visible,
-.site-palette:focus-within {
+.site-icon-button:focus-visible {
   outline: 2px solid var(--nemo-primary-text, #1967d2);
   outline-offset: 2px;
 }
@@ -1258,7 +1256,7 @@ body {
   }
 
   .site-palette__select {
-    max-width: 92px;
+    width: 124px;
   }
 }
 

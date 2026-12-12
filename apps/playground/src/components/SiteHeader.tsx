@@ -1,4 +1,4 @@
-import { primaryColor, themeNames, useTheme, type ThemeName } from "@nemo-ui/ui";
+import { primaryColor, Select, themeNames, useTheme, type ThemeName } from "@nemo-ui/ui";
 import { Link, useRoute } from "../router";
 import { NPM_URL, REPO_URL, UI_VERSION } from "../siteMeta";
 import { themeLabels } from "../themeLabels";
@@ -120,32 +120,20 @@ export function SiteHeader({
               style={{ background: primaryColor(themeName) }}
               aria-hidden="true"
             />
-            <select
-              aria-label="Palet tema"
+            <Select
               className="site-palette__select"
+              label="Palet tema"
+              options={themeNames.map((name) => ({
+                value: name,
+                label: themeLabels[name],
+              }))}
               value={themeName}
-              onChange={(event) => onThemeChange(event.target.value as ThemeName)}
-              title="Palet tema"
-            >
-              {themeNames.map((name) => (
-                <option key={name} value={name}>
-                  {themeLabels[name]}
-                </option>
-              ))}
-            </select>
-            <svg
-              className="site-palette__chevron"
-              width="10"
-              height="10"
-              viewBox="0 0 12 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M3 4.5 6 7.5l3-3" />
-            </svg>
+              onChange={(value) => onThemeChange(value as ThemeName)}
+              size="sm"
+              variant="outlined"
+              clearable={false}
+              placeholder="Palet tema"
+            />
           </div>
 
           <button
