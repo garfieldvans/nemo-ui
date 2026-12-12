@@ -1,8 +1,11 @@
 name: Storybook
 
 on:
-  push:
-    branches: [main]
+  # Push ke main SENGAJA tidak men-trigger workflow ini: build Storybook
+  # masih error dan run-nya yang gagal bersamaan dengan Release bikin
+  # terlihat seolah publish yang bermasalah. Aktifkan lagi (kembalikan
+  # trigger push) setelah build Storybook diperbaiki. Sementara itu,
+  # jalankan manual dari tab Actions kapan pun perlu.
   workflow_dispatch:
 
 # Hanya butuh Pages; tidak ada secret. Aktifkan sekali di
