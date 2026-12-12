@@ -143,6 +143,7 @@ $drawer-height-lg: 400px;
   padding: 4px;
   background: transparent;
   border: none;
+  font-family: inherit;
   border-radius: var(--nemo-radius-sm, 4px);
   color: var(--nemo-neutral-600, #80868b);
   cursor: pointer;

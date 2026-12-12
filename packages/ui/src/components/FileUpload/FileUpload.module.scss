@@ -304,6 +304,7 @@ $file-upload-transition: all 0.2s ease;
   height: $file-remove-size;
   padding: 0;
   border: none;
+  font-family: inherit;
   border-radius: var(--nemo-radius-sm, 4px);
   background: transparent;
   color: var(--nemo-neutral-600, #80868b);

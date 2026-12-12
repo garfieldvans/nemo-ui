@@ -119,6 +119,7 @@ $toast-shadow: var(--nemo-shadow-lg, 0 10px 15px rgba(0, 0, 0, 0.1));
   padding: 3px;
   background: transparent;
   border: none;
+  font-family: inherit;
   border-radius: var(--nemo-radius-sm, 4px);
   color: var(--nemo-neutral-600, #80868b);
   cursor: pointer;
