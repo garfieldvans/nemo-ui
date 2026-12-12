@@ -2,6 +2,7 @@ import styles from "./Input.module.scss";
 
 import type { InputProps, TextareaProps } from "./Input.types";
 import { clsx } from "../../utils/clsx";
+import { useLocale } from "../../i18n/LocaleContext";
 import { useRef, useState, useImperativeHandle, forwardRef } from "react";
 
 type InputRef = Pick<HTMLInputElement, "focus" | "blur" | "select" | "setSelectionRange">;
@@ -39,6 +40,7 @@ export const Input = forwardRef<InputRef, InputProps>(
     },
     ref,
   ) => {
+    const { t } = useLocale();
     const inputRef = useRef<HTMLInputElement>(null);
     const inputId = id || `input-${Math.random().toString(36).slice(2, 9)}`;
 
@@ -178,7 +180,7 @@ export const Input = forwardRef<InputRef, InputProps>(
               type="button"
               className={clsx(styles.icon, styles["icon--right"], styles["icon--clear"])}
               onClick={handleClear}
-              aria-label="Clear input"
+              aria-label={t.clearInput}
             >
               <svg
                 width="20"
@@ -249,6 +251,7 @@ export const Textarea = forwardRef<TextareaRef, TextareaProps>(
     },
     ref,
   ) => {
+    const { t } = useLocale();
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const inputId = id || `textarea-${Math.random().toString(36).slice(2, 9)}`;
 
@@ -412,7 +415,7 @@ export const Textarea = forwardRef<TextareaRef, TextareaProps>(
                 styles["icon--textarea"],
               )}
               onClick={handleClear}
-              aria-label="Clear textarea"
+              aria-label={t.clearTextarea}
             >
               <svg
                 width="20"

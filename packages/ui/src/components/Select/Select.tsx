@@ -3,6 +3,7 @@ import styles from "./Select.module.scss";
 
 import type { SelectProps, SelectRef } from "./Select.types";
 import { clsx } from "../../utils/clsx";
+import { useLocale } from "../../i18n/LocaleContext";
 
 function ChevronIcon() {
   return (
@@ -113,7 +114,8 @@ export const Select = forwardRef<SelectRef, SelectProps>(
       filteredOptions.length === 0 ? -1 : Math.min(activeIndex, filteredOptions.length - 1);
 
     const showClear = clearable && Boolean(currentValue) && !disabled;
-    const toggleLabel = open ? "Tutup dropdown" : "Buka dropdown";
+    const { t } = useLocale();
+    const toggleLabel = open ? t.closeDropdown : t.openDropdown;
 
     const wrapperClasses = clsx(
       styles["select-wrapper"],
@@ -300,7 +302,7 @@ export const Select = forwardRef<SelectRef, SelectProps>(
               className={clsx(styles["icon-button"], styles["select-clear"])}
               onClick={handleClear}
               tabIndex={-1}
-              aria-label="Hapus pilihan"
+              aria-label={t.clearSelection}
             >
               <ClearIcon />
             </button>

@@ -40,7 +40,7 @@ describe("Combobox", () => {
     await user.click(screen.getByRole("option", { name: /React/ }));
 
     expect(onChange).toHaveBeenLastCalledWith(["react"]);
-    expect(screen.getByRole("button", { name: "Hapus React" })).toBeDefined();
+    expect(screen.getByRole("button", { name: "Remove React" })).toBeDefined();
     expect(getInput()).toHaveValue("");
   });
 
@@ -49,9 +49,9 @@ describe("Combobox", () => {
     const onChange = vi.fn();
     renderCombobox({ defaultValue: ["react", "vue"], onChange });
 
-    await user.click(screen.getByRole("button", { name: "Hapus Vue" }));
+    await user.click(screen.getByRole("button", { name: "Remove Vue" }));
     expect(onChange).toHaveBeenLastCalledWith(["react"]);
-    expect(screen.queryByRole("button", { name: "Hapus Vue" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Remove Vue" })).toBeNull();
   });
 
   it("removes the last chip with Backspace when the input is empty", async () => {
@@ -132,13 +132,13 @@ describe("Combobox", () => {
 
     await user.click(getInput());
     await user.click(screen.getByRole("option", { name: /React/ }));
-    expect(screen.getByRole("button", { name: "Hapus React" })).toBeDefined();
+    expect(screen.getByRole("button", { name: "Remove React" })).toBeDefined();
 
     rerender(<Combobox options={[]} label="Framework" />);
-    expect(screen.getByRole("button", { name: "Hapus React" })).toBeDefined();
+    expect(screen.getByRole("button", { name: "Remove React" })).toBeDefined();
 
-    await user.click(screen.getByRole("button", { name: "Hapus React" }));
-    expect(screen.queryByRole("button", { name: "Hapus React" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Remove React" }));
+    expect(screen.queryByRole("button", { name: "Remove React" })).toBeNull();
   });
 
   it("submits every selected value through hidden inputs sharing the name", () => {

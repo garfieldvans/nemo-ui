@@ -4,6 +4,7 @@ import styles from "./Combobox.module.scss";
 
 import type { ComboboxOption, ComboboxProps, ComboboxRef } from "./Combobox.types";
 import { clsx } from "../../utils/clsx";
+import { useLocale } from "../../i18n/LocaleContext";
 
 function ChevronIcon() {
   return (
@@ -93,6 +94,7 @@ export const Combobox = forwardRef<ComboboxRef, ComboboxProps>(
     },
     ref,
   ) => {
+    const { t } = useLocale();
     const inputRef = useRef<HTMLInputElement>(null);
     const randomId = useId().replace(/:/g, "");
     const inputId = id ?? `combobox-${randomId}`;
@@ -334,7 +336,7 @@ export const Combobox = forwardRef<ComboboxRef, ComboboxProps>(
                     removeValue(option.value);
                   }}
                   disabled={disabled}
-                  aria-label={`Hapus ${String(option.label)}`}
+                  aria-label={t.removeOption(String(option.label))}
                 >
                   <CloseIcon />
                 </button>
@@ -376,7 +378,7 @@ export const Combobox = forwardRef<ComboboxRef, ComboboxProps>(
             onClick={handleChevronClick}
             disabled={disabled}
             tabIndex={-1}
-            aria-label={open ? "Tutup daftar opsi" : "Buka daftar opsi"}
+            aria-label={open ? t.closeOptions : t.openOptions}
           >
             <ChevronIcon />
           </button>

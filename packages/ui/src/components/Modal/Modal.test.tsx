@@ -108,7 +108,7 @@ describe("Modal", () => {
         Isi
       </Modal>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Tutup" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
@@ -149,7 +149,7 @@ describe("Modal", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog.contains(document.activeElement)).toBe(true);
 
-    fireEvent.click(screen.getByRole("button", { name: "Tutup" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(openBtn);
   });

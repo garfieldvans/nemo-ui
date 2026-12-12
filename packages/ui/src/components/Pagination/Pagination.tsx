@@ -3,6 +3,7 @@ import styles from "./Pagination.module.scss";
 
 import type { PaginationProps } from "./Pagination.types";
 import { clsx } from "../../utils/clsx";
+import { useLocale } from "../../i18n/LocaleContext";
 
 type PageItem = number | "gap";
 
@@ -56,10 +57,11 @@ export function Pagination({
   onChange,
   siblingCount = 1,
   size = "md",
-  ariaLabel = "Navigasi halaman",
+  ariaLabel,
   className,
   style,
 }: PaginationProps) {
+  const { t } = useLocale();
   const isControlled = page !== undefined;
   const [internalPage, setInternalPage] = useState(defaultPage);
   const current = isControlled ? page : internalPage;
@@ -81,11 +83,11 @@ export function Pagination({
     clsx(styles.button, styles[`button--${size}`], active && styles["button--active"], extra);
 
   return (
-    <nav aria-label={ariaLabel} className={clsx(styles.nav, className)} style={style}>
+    <nav aria-label={ariaLabel ?? t.paginationLabel} className={clsx(styles.nav, className)} style={style}>
       <button
         type="button"
         className={buttonClasses(false, styles["button--nav"])}
-        aria-label="Halaman pertama"
+        aria-label={t.firstPage}
         disabled={!canPrev}
         onClick={() => goto(1)}
       >
@@ -94,7 +96,7 @@ export function Pagination({
       <button
         type="button"
         className={buttonClasses(false, styles["button--nav"])}
-        aria-label="Halaman sebelumnya"
+        aria-label={t.previousPage}
         disabled={!canPrev}
         onClick={() => goto(current - 1)}
       >
@@ -115,7 +117,7 @@ export function Pagination({
             key={item}
             type="button"
             className={buttonClasses(item === current)}
-            aria-label={`Halaman ${item}`}
+            aria-label={t.page(item)}
             aria-current={item === current ? "page" : undefined}
             onClick={() => goto(item)}
           >
@@ -127,7 +129,7 @@ export function Pagination({
       <button
         type="button"
         className={buttonClasses(false, styles["button--nav"])}
-        aria-label="Halaman berikutnya"
+        aria-label={t.nextPage}
         disabled={!canNext}
         onClick={() => goto(current + 1)}
       >
@@ -136,7 +138,7 @@ export function Pagination({
       <button
         type="button"
         className={buttonClasses(false, styles["button--nav"])}
-        aria-label="Halaman terakhir"
+        aria-label={t.lastPage}
         disabled={!canNext}
         onClick={() => goto(pageCount)}
       >

@@ -6,6 +6,7 @@ import type { TableColumn, TableProps, TableSortState } from "./Table.types";
 import { clsx } from "../../utils/clsx";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { Pagination } from "../Pagination/Pagination";
+import { useLocale } from "../../i18n/LocaleContext";
 
 function defaultCell<T>(row: T, key: string): React.ReactNode {
   const value = (row as Record<string, unknown>)[key];
@@ -52,6 +53,7 @@ export function Table<T>({
   className,
   style,
 }: TableProps<T>) {
+  const { t } = useLocale();
   const [internalSort, setInternalSort] = useState<TableSortState | null>(defaultSort ?? null);
   const [internalSelected, setInternalSelected] = useState<string[]>(defaultSelectedKeys ?? []);
   const [internalPage, setInternalPage] = useState(pagination?.defaultPage ?? 1);
@@ -165,7 +167,7 @@ export function Table<T>({
                     indeterminate={!allSelected && someSelected}
                     disabled={pageData.length === 0}
                     onChange={toggleAll}
-                    aria-label="Pilih semua baris"
+                    aria-label={t.selectAllRows}
                   />
                 </th>
               )}
@@ -236,7 +238,7 @@ export function Table<T>({
                           size="sm"
                           checked={selected}
                           onChange={() => toggleRow(key)}
-                          aria-label={`Pilih baris ${key}`}
+                          aria-label={t.selectRow(key)}
                         />
                       </td>
                     )}
@@ -257,8 +259,8 @@ export function Table<T>({
         <div className={styles["pagination"]}>
           <span className={styles["pagination-info"]}>
             {totalRows !== undefined
-              ? `${totalRows} baris · halaman ${currentPage} dari ${pageCount}`
-              : `Halaman ${currentPage} dari ${pageCount}`}
+              ? t.rowsOnPage(totalRows, currentPage, pageCount)
+              : t.pageOf(currentPage, pageCount)}
           </span>
           <Pagination
             page={currentPage}

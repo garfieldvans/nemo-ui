@@ -3,6 +3,7 @@ import styles from "./DatePicker.module.scss";
 
 import type { DatePickerProps, DatePickerRange, DatePickerRef } from "./DatePicker.types";
 import { clsx } from "../../utils/clsx";
+import { useLocale } from "../../i18n/LocaleContext";
 import {
   addDays,
   addMonths,
@@ -118,6 +119,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
     },
     ref,
   ) => {
+    const { locale, t } = useLocale();
     const inputRef = useRef<HTMLInputElement>(null);
     const randomId = useId().replace(/:/g, "");
     const inputId = id ?? `datepicker-${randomId}`;
@@ -187,7 +189,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
       () => buildMonthMatrix(viewMonth, weekStartsOn),
       [viewMonth, weekStartsOn],
     );
-    const labels = useMemo(() => weekdayLabels(weekStartsOn), [weekStartsOn]);
+    const labels = useMemo(() => weekdayLabels(weekStartsOn, locale), [weekStartsOn, locale]);
     const today = startOfDay(new Date());
 
     const commit = (next: Date | DatePickerRange | null) => {
@@ -506,7 +508,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
             <button
               type="button"
               className={clsx(styles["icon-button"], styles["clear-button"])}
-              aria-label={isRangeMode ? "Hapus rentang tanggal" : "Hapus tanggal"}
+              aria-label={isRangeMode ? t.clearDateRange : t.clearDate}
               tabIndex={-1}
               onMouseDown={(e) => e.preventDefault()}
               onClick={handleClear}
@@ -518,7 +520,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
           <button
             type="button"
             className={clsx(styles["icon-button"], styles["calendar-toggle"])}
-            aria-label={open ? "Tutup kalender" : "Buka kalender"}
+            aria-label={open ? t.closeCalendar : t.openCalendar}
             tabIndex={-1}
             disabled={disabled || readOnly}
             onMouseDown={(e) => e.preventDefault()}
@@ -532,14 +534,14 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
               id={calendarId}
               className={styles.calendar}
               role="dialog"
-              aria-label={isRangeMode ? "Pilih rentang tanggal" : "Pilih tanggal"}
+              aria-label={isRangeMode ? t.selectDateRange : t.selectDate}
               onMouseLeave={() => setHoveredDate(null)}
             >
               <div className={styles["calendar-header"]}>
                 <button
                   type="button"
                   className={styles["calendar-nav"]}
-                  aria-label="Bulan sebelumnya"
+                  aria-label={t.previousMonth}
                   tabIndex={-1}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setViewMonth((month) => addMonths(month, -1))}
@@ -547,12 +549,12 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
                   <ChevronIcon direction="left" />
                 </button>
                 <span className={styles["calendar-title"]} aria-live="polite">
-                  {formatMonthLabel(viewMonth)}
+                  {formatMonthLabel(viewMonth, locale)}
                 </span>
                 <button
                   type="button"
                   className={styles["calendar-nav"]}
-                  aria-label="Bulan berikutnya"
+                  aria-label={t.nextMonth}
                   tabIndex={-1}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setViewMonth((month) => addMonths(month, 1))}
@@ -610,7 +612,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
                                   open &&
                                   styles["calendar-day--active"],
                               )}
-                              aria-label={formatLongDate(day)}
+                              aria-label={formatLongDate(day, locale)}
                               aria-current={isSameDay(day, today) ? "date" : undefined}
                               disabled={outOfRange}
                               onMouseDown={(e) => e.preventDefault()}

@@ -104,7 +104,7 @@ describe("ToastProvider", () => {
   it("dismisses via the close button", () => {
     renderTrigger((toast) => toast.success("Bisa ditutup"));
     fireEvent.click(screen.getByRole("button", { name: "trigger" }));
-    fireEvent.click(screen.getByRole("button", { name: "Tutup notifikasi" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close notification" }));
     expect(screen.queryByText("Bisa ditutup")).toBeNull();
   });
 
@@ -150,7 +150,7 @@ describe("ToastProvider", () => {
   it("does not render a close button when closable is false", () => {
     renderTrigger((toast) => toast.success("Tanpa tombol", { closable: false }));
     fireEvent.click(screen.getByRole("button", { name: "trigger" }));
-    expect(screen.queryByRole("button", { name: "Tutup notifikasi" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Close notification" })).toBeNull();
   });
 
   it("throws when useToast is used outside the provider", () => {
@@ -175,7 +175,7 @@ describe("ToastProvider", () => {
 
     // Urutan di DOM sesuai urutan pemanggilan (warning = role alert, jadi
     // cek urutan lewat children viewport, bukan lewat role status).
-    const region = screen.getByRole("region", { name: "Notifikasi" });
+    const region = screen.getByRole("region", { name: "Notifications" });
     const texts = Array.from(region.children).map((el) => el.textContent);
     expect(texts[0]).toContain("Pertama");
     expect(texts[1]).toContain("Kedua");
@@ -207,7 +207,7 @@ describe("ToastProvider", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "trigger" }));
 
-    fireEvent.click(screen.getByRole("button", { name: "Tutup notifikasi" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close notification" }));
     expect(screen.queryByText("Pertama")).toBeNull();
     expect(screen.getByText("Kedua")).toBeDefined();
   });
@@ -249,7 +249,7 @@ describe("ToastProvider", () => {
     expect(screen.getByText("Dua")).toBeDefined();
     expect(screen.queryByText("Satu")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: "Tutup notifikasi" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close notification" }));
     expect(screen.getByText("Tiga")).toBeDefined();
     expect(screen.queryByText("Satu")).toBeNull();
   });
@@ -299,7 +299,7 @@ describe("ToastProvider", () => {
     renderTrigger((toast) => toast.success("Fokus dulu"));
     fireEvent.click(screen.getByRole("button", { name: "trigger" }));
 
-    const closeButton = screen.getByRole("button", { name: "Tutup notifikasi" });
+    const closeButton = screen.getByRole("button", { name: "Close notification" });
     act(() => closeButton.focus());
     act(() => {
       vi.advanceTimersByTime(10000);

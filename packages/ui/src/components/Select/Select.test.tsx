@@ -127,7 +127,7 @@ describe("Select", () => {
     render(<Select options={options} defaultValue="pro" onChange={onChange} />);
     const combo = screen.getByRole("combobox");
     expect(combo).toHaveValue("Pro");
-    await user.click(screen.getByRole("button", { name: "Hapus pilihan" }));
+    await user.click(screen.getByRole("button", { name: "Clear selection" }));
     expect(onChange).toHaveBeenCalledWith("");
     expect(combo).toHaveValue("");
   });
