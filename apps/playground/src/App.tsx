@@ -35,7 +35,7 @@ function loadStoredTheme(): ThemeName {
   } catch {
     // localStorage bisa diblokir (privacy mode) — pakai default.
   }
-  return "sapphireOceanSerenity";
+  return "monochrome";
 }
 
 function loadStoredMode(): "light" | "dark" {

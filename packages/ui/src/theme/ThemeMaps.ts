@@ -1,6 +1,23 @@
 import type { ThemeOverride } from "./tokens";
 
 export const palette = {
+  monochrome: {
+    palette: {
+      ink: "#171717",
+      slate: "#404040",
+      steel: "#737373",
+      mist: "#D4D4D4",
+      paper: "#FAFAFA",
+    },
+    semantic: {
+      primary: "ink",
+      secondary: "slate",
+      accent: "steel",
+      background: "paper",
+      text: "ink",
+    },
+  },
+
   sapphireOceanSerenity: {
     palette: {
       duskBlue: "#4c6085",
