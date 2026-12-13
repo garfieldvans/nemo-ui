@@ -42,12 +42,26 @@ export interface ThemeOpacity {
   [key: string]: number;
 }
 
+export interface ThemeGlass {
+  /** Radius blur untuk `backdrop-filter` permukaan kaca, mis. `"14px"`. */
+  blur: string;
+  /** Saturasi di belakang permukaan kaca, mis. `"1.4"`. */
+  saturate: string;
+  /** Warna tint permukaan kaca (dipakai translucent via color-mix). */
+  tint: string;
+  /** Opasitas tint di mode terang (0–100); mode gelap diturunkan otomatis. */
+  surfaceOpacity: number;
+  /** Warna border tepi kaca (dipakai translucent via color-mix). */
+  border: string;
+}
+
 export interface ThemeTokens {
   colors: ThemeColors;
   spacing: ThemeSpacing;
   radius: ThemeRadius;
   shadows: ThemeShadows;
   opacity: ThemeOpacity;
+  glass: ThemeGlass;
   fontFamily: string;
 }
 
@@ -82,6 +96,16 @@ export const defaultTheme: ThemeTokens = {
   radius: { ...radius },
   shadows: { ...shadows },
   opacity: { ...opacity },
+  // Kaca default: tint putih translusen — di mode terang nyaris putih, di
+  // mode gelap jadi kaca abu gelap. Palet Glass menimpa tint/blur lewat
+  // `toThemeOverride()`.
+  glass: {
+    blur: "14px",
+    saturate: "1.4",
+    tint: "#FFFFFF",
+    surfaceOpacity: 42,
+    border: "#FFFFFF",
+  },
   fontFamily,
 };
 
@@ -141,6 +165,7 @@ export const darkTheme: ThemeTokens = {
   },
   spacing: defaultTheme.spacing,
   radius: defaultTheme.radius,
+  glass: defaultTheme.glass,
   shadows: {
     sm: "0 1px 2px rgba(0, 0, 0, 0.35)",
     md: "0 4px 6px rgba(0, 0, 0, 0.4)",
@@ -224,6 +249,21 @@ export function toCssVarMap(
 
   // opacity
   flatten(tokens.opacity, `--${namespace}-opacity`, map);
+
+  // Efek kaca (glassmorphism): permukaan translucent + blur latar.
+  // -*-surface: tint dengan opasitas token; mode gelap porsinya diturunkan
+  //   (~45%) supaya teks terang tetap kontras di atas latar yang gelap.
+  // Konsumen yang tidak mengenal token ini (tema lama dari user) tetap aman
+  // lewat fallback ke glass default.
+  const glass = tokens.glass ?? defaultTheme.glass;
+  const glassSurfacePct =
+    mode === "dark" ? Math.round(glass.surfaceOpacity * 0.45) : glass.surfaceOpacity;
+  map[`--${namespace}-glass-blur`] = glass.blur;
+  map[`--${namespace}-glass-saturate`] = glass.saturate;
+  map[`--${namespace}-glass-filter`] = `blur(${glass.blur}) saturate(${glass.saturate})`;
+  map[`--${namespace}-glass-surface`] =
+    `color-mix(in srgb, ${glass.tint} ${glassSurfacePct}%, transparent)`;
+  map[`--${namespace}-glass-border`] = `color-mix(in srgb, ${glass.border} 55%, transparent)`;
 
   // font family
   map[`--${namespace}-font-family`] = tokens.fontFamily;

@@ -32,6 +32,15 @@ export const palette = {
       background: "frost",
       text: "deep",
     },
+    glass: {
+      blur: "14px",
+      saturate: "1.4",
+      // Tint = warna latar palet sendiri (frost) supaya kaca ikut nuansa
+      // tema, bukan putih polos. Border pakai pearl yang terang.
+      tint: "#E0F2FE",
+      surfaceOpacity: 42,
+      border: "#F0F9FF",
+    },
   },
 } as const;
 
@@ -129,6 +138,7 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
   const success = resolve("success");
   const text = resolve("text");
   const secondary = resolve("secondary");
+  const glass = (theme as { glass?: ThemeOverride["glass"] }).glass;
 
   // Skala warna dari satu warna dasar (resep sama untuk primary & secondary).
   const scale = (b: string) => ({
@@ -145,6 +155,7 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
   });
 
   return {
+    ...(glass ? { glass } : {}),
     colors: {
       primary: scale(base),
       ...(secondary ? { secondary: scale(secondary) } : {}),

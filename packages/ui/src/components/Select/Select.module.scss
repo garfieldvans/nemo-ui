@@ -309,8 +309,10 @@ $select-transition: all 0.2s ease;
   margin: 0;
   padding: 4px;
   list-style: none;
-  background: var(--nemo-neutral-0, #ffffff);
-  border: 1px solid var(--nemo-neutral-200, #e8eaed);
+  background: var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
+  backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
+  border: 1px solid var(--nemo-glass-border, var(--nemo-neutral-200, #e8eaed));
   border-radius: var(--nemo-radius-md, 8px);
   box-shadow: var(--nemo-shadow-lg, 0 10px 15px rgba(0, 0, 0, 0.1));
 }

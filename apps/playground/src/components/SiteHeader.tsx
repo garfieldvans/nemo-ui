@@ -1,6 +1,5 @@
 import { FiGithub, FiMoon, FiSun } from "react-icons/fi";
 import {
-  Select,
   primaryColor,
   themeNames,
   useLocale,
@@ -64,18 +63,19 @@ export function SiteHeader({
               style={{ background: primaryColor(themeName) }}
               aria-hidden="true"
             />
-            <Select
-              label={t.nav.themePalette}
-              options={themeNames.map((name) => ({
-                label: themeLabel(name),
-                value: name,
-              }))}
+            <select
+              className="site-palette__select"
               value={themeName}
-              onChange={(value) => onThemeChange(value as ThemeName)}
-              clearable={false}
-              searchable={false}
-              size="sm"
-            />
+              onChange={(event) => onThemeChange(event.target.value as ThemeName)}
+              aria-label={t.nav.themePalette}
+              title={t.nav.themePalette}
+            >
+              {themeNames.map((name) => (
+                <option key={name} value={name}>
+                  {themeLabel(name)}
+                </option>
+              ))}
+            </select>
           </div>
           <a
             className="site-icon-button"

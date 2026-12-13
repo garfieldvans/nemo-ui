@@ -117,6 +117,13 @@
   --nemo-opacity-hover: 0.9;
   --nemo-opacity-pressed: 0.8;
 
+  // Other
+  --nemo-glass-blur: 14px;
+  --nemo-glass-saturate: 1.4;
+  --nemo-glass-filter: blur(14px) saturate(1.4);
+  --nemo-glass-surface: color-mix(in srgb, #ffffff 42%, transparent);
+  --nemo-glass-border: color-mix(in srgb, #ffffff 55%, transparent);
+
   // Typography
   --nemo-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 
@@ -170,6 +177,9 @@
   --nemo-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.45);
   --nemo-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.5);
 
+  // Other
+  --nemo-glass-surface: color-mix(in srgb, #ffffff 19%, transparent);
+
   color-scheme: dark;
 }
 
@@ -219,6 +229,9 @@
     --nemo-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
     --nemo-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.45);
     --nemo-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.5);
+
+    // Other
+    --nemo-glass-surface: color-mix(in srgb, #ffffff 19%, transparent);
 
     color-scheme: dark;
   }

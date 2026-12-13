@@ -30,7 +30,9 @@ $menu-z-index: 1400; // zIndex.popover — selapis dengan popover, di bawah tool
   min-width: 200px;
   max-width: calc(100vw - 32px);
   padding: 4px;
-  background: var(--nemo-neutral-0, #ffffff);
+  background: var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
+  backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
   border: 1px solid var(--nemo-neutral-200, #e8eaed);
   border-radius: var(--nemo-radius-md, 8px);
   box-shadow: var(--nemo-shadow-lg, 0 10px 15px rgba(0, 0, 0, 0.1));

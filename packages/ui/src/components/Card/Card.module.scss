@@ -4,7 +4,10 @@
   transition: box-shadow 0.2s ease;
 
   &--elevated {
-    background: var(--nemo-neutral-0, #ffffff);
+    background: var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff));
+    -webkit-backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
+    backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
+    border: 1px solid var(--nemo-glass-border, var(--nemo-neutral-200, #e8eaed));
     box-shadow: var(--nemo-shadow-md, 0 4px 6px rgba(0, 0, 0, 0.1));
 
     &:hover {
@@ -13,7 +16,9 @@
   }
 
   &--outlined {
-    background: var(--nemo-neutral-0, #ffffff);
+    background: var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff));
+    -webkit-backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
+    backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
     border: 1px solid var(--nemo-neutral-200, #e8eaed);
   }
 

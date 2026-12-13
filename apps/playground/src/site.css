@@ -206,11 +206,31 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-width: 148px;
+  flex: none;
 }
 
-.site-palette select {
+/* Picker tema: select native ringkas setinggi tombol ikon header (32px),
+   bukan Select paket yang membawa label besar + combobox. */
+.site-palette__select {
+  height: 32px;
   width: 132px;
+  padding: 0 10px;
+  border: 1px solid var(--site-border);
+  border-radius: 6px;
+  background: var(--site-surface);
+  color: var(--site-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.site-palette__select:hover {
+  background: var(--site-hover);
+}
+
+.site-palette__select:focus-visible {
+  outline: 2px solid var(--nemo-primary-text, #1967d2);
+  outline-offset: 1px;
 }
 
 .site-palette__dot {
@@ -605,10 +625,10 @@ body {
 .site-glass__card {
   border-radius: 14px;
   padding: 20px;
-  background: rgb(255 255 255 / 0.32);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  border: 1px solid rgb(255 255 255 / 0.55);
+  background: var(--nemo-glass-surface, rgb(255 255 255 / 0.32));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
+  backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
+  border: 1px solid var(--nemo-glass-border, rgb(255 255 255 / 0.55));
   box-shadow: 0 8px 24px rgb(12 74 110 / 0.18);
   color: #0c4a6e;
 }
