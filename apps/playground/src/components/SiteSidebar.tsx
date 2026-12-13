@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocale } from "@nemo-ui/ui";
 import { componentDocs, searchComponents } from "../docs";
 import { useSiteText } from "../i18n/siteText";
 import { Link, useRoute } from "../router";
@@ -14,6 +15,7 @@ export function SiteSidebar({
   onNavigate?: () => void;
 }) {
   const t = useSiteText();
+  const { locale } = useLocale();
   const startLinks = [
     { href: "/docs", label: t.sidebar.introduction },
     { href: "/docs/getting-started", label: t.sidebar.gettingStarted },
@@ -23,7 +25,7 @@ export function SiteSidebar({
   ];
   const path = useRoute();
   const [query, setQuery] = useState("");
-  const matches = searchComponents(query);
+  const matches = searchComponents(query, locale);
   const isSearching = query.trim().length > 0;
 
   return (

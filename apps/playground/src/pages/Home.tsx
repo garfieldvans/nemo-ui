@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Badge, Button, Input, Switch, useToast } from "@nemo-ui/ui";
+import { Badge, Button, Input, Switch, useLocale, useToast } from "@nemo-ui/ui";
 import { CodeBlock } from "../components/CodeBlock";
 import { componentDocs } from "../docs";
+import { getLocalizedDoc } from "../i18n/docsText";
 import { useSiteText } from "../i18n/siteText";
 import { Link } from "../router";
 import { UI_VERSION } from "../siteMeta";
@@ -144,6 +145,9 @@ function HeroPreview() {
 
 export function Home() {
   const t = useSiteText();
+  const { locale } = useLocale();
+  const docs = componentDocs.map((doc) => getLocalizedDoc(doc, locale));
+  const count = docs.length;
   return (
     <>
       <section className="site-hero">
@@ -152,7 +156,7 @@ export function Home() {
             <span className="site-eyebrow">{t.home.heroEyebrow}</span>
             <h1>{t.home.heroTitle}</h1>
             <p className="site-lead">
-              {t.home.heroLeadA} {componentDocs.length} {t.home.heroLeadB}
+              {t.home.heroLeadA} {count} {t.home.heroLeadB}
             </p>
             <div className="site-cta-row site-hero__actions">
               <Link to="/docs/getting-started" className="site-button site-button--lg">
@@ -169,7 +173,7 @@ export function Home() {
               </Link>
             </div>
             <div className="site-hero__meta">
-              <span>{t.home.metaComponents(componentDocs.length)}</span>
+              <span>{t.home.metaComponents(count)}</span>
               <span>{t.home.metaTypeScript}</span>
               <span>{t.home.metaLightDark}</span>
               <span>{t.home.metaPalettes}</span>
@@ -229,14 +233,14 @@ export function Home() {
           <div className="site-section__head">
             <div>
               <h2>{t.home.allComponentsTitle}</h2>
-              <p>{t.home.allComponentsLead(componentDocs.length)}</p>
+              <p>{t.home.allComponentsLead(count)}</p>
             </div>
             <Link to="/docs/components" className="site-link">
               {t.home.seeFullList}
             </Link>
           </div>
           <div className="site-grid">
-            {componentDocs.map((doc) => (
+            {docs.map((doc) => (
               <Link
                 key={doc.slug}
                 to={`/docs/components/${doc.slug}`}

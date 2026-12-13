@@ -3,7 +3,14 @@ import { CodeBlock } from "../components/CodeBlock";
 import { ComponentSearch } from "../components/ComponentSearch";
 import { PageToc, type TocItem } from "../components/PageToc";
 import { SiteSidebar } from "../components/SiteSidebar";
-import { componentDocs, componentGroups, GROUP_ORDER, searchComponents } from "../docs";
+import {
+  componentDocs,
+  componentGroups,
+  GROUP_ORDER,
+  searchComponents,
+  getLocalizedComponentDocs,
+} from "../docs";
+import { useLocale } from "@nemo-ui/ui";
 import { useSiteText } from "../i18n/siteText";
 import { Link } from "../router";
 
@@ -287,8 +294,14 @@ export function Theming() {
 
 export function ComponentsIndex() {
   const t = useSiteText();
+  const { locale } = useLocale();
   const [query, setQuery] = useState("");
-  const matches = searchComponents(query);
+  const matches = searchComponents(query, locale);
+  const localizedDocs = getLocalizedComponentDocs(locale);
+  const localizedGroups = GROUP_ORDER.map((group) => ({
+    group,
+    docs: localizedDocs.filter((doc) => doc.group === group),
+  }));
   const isSearching = query.trim().length > 0;
 
   const groups = isSearching
@@ -296,14 +309,14 @@ export function ComponentsIndex() {
         group,
         docs: matches.filter((doc) => doc.group === group),
       })).filter((group) => group.docs.length > 0)
-    : componentGroups;
+    : localizedGroups;
 
   return (
     <DocsLayout>
       <Breadcrumb current={t.componentsIndex.current} />
       <header className="site-doc-head">
         <h1>{t.componentsIndex.title}</h1>
-        <p className="site-doc-summary">{t.componentsIndex.summary(componentDocs.length)}</p>
+        <p className="site-doc-summary">{t.componentsIndex.summary(localizedDocs.length)}</p>
       </header>
 
       <ComponentSearch value={query} onChange={setQuery} className="site-index-search" />

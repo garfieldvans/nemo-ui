@@ -3,6 +3,8 @@ import { CodeBlock } from "../components/CodeBlock";
 import { Example } from "../components/Example";
 import type { TocItem } from "../components/PageToc";
 import { componentDocs } from "../docs";
+import { getLocalizedDoc } from "../i18n/docsText";
+import { useLocale } from "@nemo-ui/ui";
 import { useSiteText } from "../i18n/siteText";
 import type { ComponentDoc } from "../docs/types";
 import { Link } from "../router";
@@ -16,8 +18,10 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export function ComponentPage({ doc }: { doc: ComponentDoc }) {
+export function ComponentPage({ doc: sourceDoc }: { doc: ComponentDoc }) {
   const t = useSiteText();
+  const { locale } = useLocale();
+  const doc = getLocalizedDoc(sourceDoc, locale);
   const index = componentDocs.findIndex((item) => item.slug === doc.slug);
   const previous = index > 0 ? componentDocs[index - 1] : undefined;
   const next =
