@@ -17,29 +17,31 @@ export const palette = {
       text: "ink",
     },
   },
+  // Glass ala iPhone/iOS (frosted toolbar): abu terang netral, kaca putih
+  // susu buram di atas konten. Bukan biru laut --- warna brand tetap netral,
+  // bedanya dari Monochrome ada di permukaan kaca yang translucent + blur.
   glass: {
     palette: {
-      frost: "#E0F2FE",
-      sky: "#7DD3FC",
-      glacier: "#0284C7",
-      deep: "#0C4A6E",
-      pearl: "#F0F9FF",
+      mist: "#F2F2F7",
+      silver: "#C7C7CC",
+      graphite: "#48484A",
+      ink: "#1C1C1E",
+      pearl: "#FFFFFF",
     },
     semantic: {
-      primary: "glacier",
-      secondary: "deep",
-      accent: "sky",
-      background: "frost",
-      text: "deep",
+      primary: "ink",
+      secondary: "graphite",
+      accent: "silver",
+      background: "mist",
+      text: "ink",
     },
     glass: {
-      blur: "20px",
-      saturate: "1.6",
-      // Tint = warna latar palet sendiri (frost) supaya kaca ikut nuansa
-      // tema, bukan putih polos. Border pakai pearl yang terang.
-      tint: "#E0F2FE",
-      surfaceOpacity: 28,
-      border: "#F0F9FF",
+      blur: "18px",
+      saturate: "1.8",
+      // Tint putih susu: permukaan kaca iOS dominan putih translusen.
+      tint: "#FFFFFF",
+      surfaceOpacity: 62,
+      border: "#FFFFFF",
     },
   },
 } as const;
@@ -106,22 +108,6 @@ export function themeSurfaces(name: ThemeName): {
   return {
     light: `color-mix(in srgb, ${bg} ${lightPct}%, var(--nemo-neutral-50))`,
     dark: `color-mix(in srgb, ${bg} ${darkPct}%, var(--nemo-neutral-50))`,
-  };
-}
-
-/**
- * Latar gradasi cerah untuk palet glass. Kaca `backdrop-filter` hanya
- * terlihat di atas warna — latar polos membuat blur tidak terbaca.
- * Hanya palet `glass` yang punya tahap ini; palet lain kosong.
- */
-export function themeBackdrop(name: ThemeName): { light?: string; dark?: string } {
-  if (name !== "glass") return {};
-  const p = palette.glass.palette as Record<string, string>;
-  const stops = (a: string, b: string, c: string) =>
-    `linear-gradient(135deg, ${a} 0%, ${b} 48%, ${c} 100%)`;
-  return {
-    light: stops(p.sky, p.frost, p.pearl),
-    dark: stops(p.deep, p.glacier, p.deep),
   };
 }
 

@@ -596,9 +596,9 @@ body {
   color: var(--site-subtle);
 }
 
-/* Pratinjau glass — demo palet glass. Gradasi biru sengaja dibuat agar
-   efek blur pada kartu kaca terlihat; di halaman polos efek ini hilang,
-   karena itu kartu glass hanya hidup di atas stage ini. */
+/* Pratinjau glass — demo palet glass ala iPhone/iOS: kartu kaca putih susu
+   buram di atas konten sibuk (bentuk & garis teks abu). Blur kartu terlihat
+   karena konten di belakangnya tajam — seperti toolbar iOS di atas daftar. */
 .site-glass {
   margin: 18px 0 34px;
   border: 1px solid var(--site-border);
@@ -617,20 +617,88 @@ body {
 }
 
 .site-glass__stage {
+  position: relative;
   padding: 24px;
   display: grid;
   gap: 18px;
+  overflow: hidden;
+  background: var(--nemo-neutral-100, #e5e5e5);
+}
+
+/* Konten tajam di belakang kartu: lingkaran + baris teks abu yang hanya
+   terbaca buram lewat kaca — persis efek frosted iOS. */
+.site-glass__underlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--nemo-neutral-400, #a3a3a3);
+}
+
+.site-glass__blob {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.site-glass__blob--a {
+  width: 180px;
+  height: 180px;
+  top: -70px;
+  right: -30px;
+  background: var(--nemo-neutral-400, #a3a3a3);
+}
+
+.site-glass__blob--b {
+  width: 120px;
+  height: 120px;
+  bottom: -50px;
+  left: 8%;
+  background: var(--nemo-neutral-500, #8b8b8b);
+}
+
+.site-glass__blob--c {
+  width: 64px;
+  height: 64px;
+  top: 40%;
+  left: 46%;
+  background: var(--nemo-neutral-600, #737373);
+}
+
+.site-glass__lines {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 28px;
+  display: grid;
+  gap: 10px;
+}
+
+.site-glass__lines span {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: currentColor;
+}
+
+.site-glass__lines span:nth-child(2) {
+  width: 72%;
+}
+
+.site-glass__lines span:nth-child(3) {
+  width: 48%;
 }
 
 .site-glass__card {
   border-radius: 14px;
   padding: 20px;
-  background: var(--nemo-glass-surface, rgb(255 255 255 / 0.32));
-  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
-  backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
-  border: 1px solid var(--nemo-glass-border, rgb(255 255 255 / 0.55));
-  box-shadow: 0 8px 24px rgb(12 74 110 / 0.18);
-  color: #0c4a6e;
+  background: var(--nemo-glass-surface, rgb(255 255 255 / 0.62));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
+  backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
+  border: 1px solid var(--nemo-glass-border, rgb(255 255 255 / 0.7));
+  box-shadow:
+    0 8px 24px rgb(0 0 0 / 0.14),
+    inset 0 1px 0 var(--nemo-glass-highlight, rgb(255 255 255 / 0.9));
+  color: var(--nemo-neutral-900, #171717);
+  position: relative;
 }
 
 .site-glass__card p {
@@ -643,10 +711,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
-}
-
-.site-glass__swatches .site-theme-swatch__text {
-  color: #0c4a6e;
+  position: relative;
 }
 
 .site-section {

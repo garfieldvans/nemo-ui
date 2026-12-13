@@ -169,10 +169,17 @@ export function GlassPreview() {
       <div className="site-glass__bar">
         <span>{t.docsOverview.glassPreviewTitle}</span>
       </div>
-      <div
-        className="site-glass__stage"
-        style={{ background: `linear-gradient(135deg, ${sw.frost}, ${sw.sky} 45%, ${sw.pearl})` }}
-      >
+      <div className="site-glass__stage">
+        <div className="site-glass__underlay" aria-hidden="true">
+          <span className="site-glass__blob site-glass__blob--a" />
+          <span className="site-glass__blob site-glass__blob--b" />
+          <span className="site-glass__blob site-glass__blob--c" />
+          <span className="site-glass__lines">
+            <span />
+            <span />
+            <span />
+          </span>
+        </div>
         <div className="site-glass__card">
           <strong>{t.docsOverview.glassCardTitle}</strong>
           <p>{t.docsOverview.glassCardText}</p>

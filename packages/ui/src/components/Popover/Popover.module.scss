@@ -31,8 +31,8 @@ $popover-z-index: 1400; // zIndex.popover — selapis dengan menu, di bawah tool
   max-width: calc(100vw - 32px);
   padding: 12px;
   background: var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff));
-  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(20px) saturate(1.6));
-  backdrop-filter: var(--nemo-glass-filter, blur(20px) saturate(1.6));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
+  backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
   border: 1px solid var(--nemo-glass-border, var(--nemo-neutral-200, #e8eaed));
   border-radius: var(--nemo-radius-md, 8px);
   box-shadow:

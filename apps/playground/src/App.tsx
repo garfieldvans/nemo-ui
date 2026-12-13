@@ -1,7 +1,6 @@
 import {
   LocaleProvider,
   ScrollToTop,
-  themeBackdrop,
   themeSurfaces,
   toThemeOverride,
   ToastProvider,
@@ -154,7 +153,6 @@ function App() {
   const [locale, setLocale] = useState<Locale>(loadStoredLocale);
   const [themeName, setThemeName] = useState<ThemeName>(loadStoredTheme);
   const surfaces = themeSurfaces(themeName);
-  const backdrop = themeBackdrop(themeName);
 
   useEffect(() => {
     try {
@@ -185,8 +183,6 @@ function App() {
         {
           "--nemo-canvas-light": surfaces.light,
           "--nemo-canvas-dark": surfaces.dark,
-          "--nemo-backdrop-light": backdrop.light,
-          "--nemo-backdrop-dark": backdrop.dark,
         } as CSSProperties
       }
     >

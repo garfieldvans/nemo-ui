@@ -96,14 +96,14 @@ export const defaultTheme: ThemeTokens = {
   radius: { ...radius },
   shadows: { ...shadows },
   opacity: { ...opacity },
-  // Kaca default: tint putih translusen — di mode terang nyaris putih, di
-  // mode gelap jadi kaca abu gelap. Palet Glass menimpa tint/blur lewat
-  // `toThemeOverride()`.
+  // Kaca default: iOS-style frosted glass — putih susu translusen berat
+  // di mode terang, abu gelap translusen di mode gelap. Palet Glass
+  // menimpa tint/blur lewat `toThemeOverride()`.
   glass: {
-    blur: "20px",
-    saturate: "1.6",
+    blur: "18px",
+    saturate: "1.8",
     tint: "#FFFFFF",
-    surfaceOpacity: 28,
+    surfaceOpacity: 62,
     border: "#FFFFFF",
   },
   fontFamily,

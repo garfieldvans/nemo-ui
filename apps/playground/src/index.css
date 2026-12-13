@@ -36,10 +36,8 @@ body {
    ThemeMaps.themeSurfaces(). Fallback = surface default dari token. */
 .nemo-page[data-theme="light"] {
   background-color: var(--nemo-canvas-light, #f8f9fa);
-  background-image: var(--nemo-backdrop-light);
 }
 
 .nemo-page[data-theme="dark"] {
   background-color: var(--nemo-canvas-dark, #0a0a0a);
-  background-image: var(--nemo-backdrop-dark);
 }

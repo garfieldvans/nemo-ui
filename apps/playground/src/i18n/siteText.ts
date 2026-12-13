@@ -185,7 +185,7 @@ const enUS = {
     componentsCount: (count: number) => `${count} components`,
     themeTitle: "Our theme",
     themeText:
-      "We use two palettes: Monochrome, black, white, and grey; and Glass, soft blue for a light, airy look. Status colors stay separate — error is red, warning is yellow, and success is green. The preview below uses the live components, so it follows light and dark mode from the header. Use the palette picker in the header to switch the whole site.",
+      "We use two palettes: Monochrome, black, white, and grey; and Glass, iPhone-style frosted glass in neutral greys. Status colors stay separate — error is red, warning is yellow, and success is green. The preview below uses the live components, so it follows light and dark mode from the header. Use the palette picker in the header to switch the whole site.",
     themePreviewTitle: "Theme preview",
     themePreviewButton: "Primary button",
     themePreviewSecondary: "Secondary",
@@ -195,7 +195,7 @@ const enUS = {
     themeReadMore: "Read the theming page",
     glassTitle: "Glass",
     glassText:
-      'We also have a Glass palette. It is a soft blue. It looks best on a colored background because an overlayCard uses background blur. Use the palette picker in the header to see it on the whole site, or use toThemeOverride("glass") in your app.',
+      'We also have a Glass palette, like the frosted toolbar on iPhone: milky-white translucent surfaces with heavy background blur over content. It uses neutral greys, not a color tint. Use the palette picker in the header to see it on the whole site, or use toThemeOverride("glass") in your app.',
     glassPreviewTitle: "Glass preview",
     glassCardTitle: "Glass card",
     glassCardText: "This card sits on a colored background. The blur makes its edge visible.",
@@ -241,8 +241,11 @@ const enUS = {
       "Use the same tokens in your own components so everything stays consistent when the mode or palette changes. Neutral values 300–900 are automatically inverted in dark mode.",
     palettesTitle: "Built-in palettes",
     palettesText:
-      "Two palettes are available: Monochrome and Glass. Monochrome uses black, white, and grey for the brand colors. Glass is a soft blue. It looks best on a colored background. Status colors stay separate. Error is red, warning is yellow, and success is green. The light/dark mode and palette are stored in localStorage.",
-    palettes: ["Monochrome — black, white, and grey.", "Glass — soft blue for a light, airy look."],
+      "Two palettes are available: Monochrome and Glass. Monochrome uses black, white, and grey for the brand colors. Glass is iPhone-style frosted glass in neutral greys with heavy background blur. Status colors stay separate. Error is red, warning is yellow, and success is green. The light/dark mode and palette are stored in localStorage.",
+    palettes: [
+      "Monochrome — black, white, and grey.",
+      "Glass — iPhone-style frosted glass in neutral greys.",
+    ],
     overrideTitle: "Per-app override",
     overrideTextA: "For your own brand color, pass a",
     overrideTextB:
@@ -451,7 +454,7 @@ const idID: SiteText = {
     componentsCount: (count) => `${count} komponen`,
     themeTitle: "Tema kami",
     themeText:
-      "Kami memakai dua palet: Monochrome, hitam, putih, dan abu; dan Glass, biru lembut untuk tampilan ringan. Warna status tetap terpisah — error merah, warning kuning, dan success hijau. Pratinjau di bawah memakai komponen yang hidup, jadi ikut mode terang dan gelap dari header. Gunakan pemilih palet di header untuk mengganti seluruh situs.",
+      "Kami memakai dua palet: Monochrome, hitam, putih, dan abu; dan Glass, kaca buram ala iPhone dalam abu netral. Warna status tetap terpisah — error merah, warning kuning, dan success hijau. Pratinjau di bawah memakai komponen yang hidup, jadi ikut mode terang dan gelap dari header. Gunakan pemilih palet di header untuk mengganti seluruh situs.",
     themePreviewTitle: "Pratinjau tema",
     themePreviewButton: "Tombol utama",
     themePreviewSecondary: "Sekunder",
@@ -461,10 +464,11 @@ const idID: SiteText = {
     themeReadMore: "Baca halaman tema",
     glassTitle: "Glass",
     glassText:
-      'Kami juga punya palet Glass. Warnanya biru lembut. Palet ini paling bagus di atas background berwarna karena kartu overlay memakai blur background. Gunakan pemilih palet di header untuk melihatnya di seluruh situs, atau pakai toThemeOverride("glass") di aplikasimu.',
+      'Kami juga punya palet Glass, seperti toolbar buram di iPhone: permukaan putih susu translusen dengan blur latar yang berat di atas konten. Pakai abu netral, bukan tint warna. Gunakan pemilih palet di header untuk melihatnya di seluruh situs, atau pakai toThemeOverride("glass") di aplikasimu.',
     glassPreviewTitle: "Pratinjau Glass",
     glassCardTitle: "Kartu Glass",
-    glassCardText: "Kartu ini ada di atas background berwarna. Blur-nya membuat tepinya terlihat.",
+    glassCardText:
+      "Kartu ini melayang di atas konten tajam. Blur-nya melembutkan konten di belakangnya, seperti kaca iPhone.",
     nextSteps: "Langkah berikutnya",
     gettingStartedTitle: "Memulai",
     gettingStartedText: "Install paket dan pasang ThemeProvider di aplikasi kamu.",
@@ -507,10 +511,10 @@ const idID: SiteText = {
       "Gunakan token yang sama di komponen buatanmu supaya tetap konsisten saat mode atau palet berganti. Nilai neutral 300–900 otomatis dibalik pada mode gelap.",
     palettesTitle: "Palet bawaan",
     palettesText:
-      "Dua palet tersedia: Monochrome dan Glass. Monochrome memakai hitam, putih, dan abu untuk warna brand. Glass biru lembut. Palet ini paling bagus di atas background berwarna. Warna status tetap terpisah. Error merah, warning kuning, dan success hijau. Mode terang/gelap dan palet disimpan di localStorage.",
+      "Dua palet tersedia: Monochrome dan Glass. Monochrome memakai hitam, putih, dan abu untuk warna brand. Glass adalah kaca buram ala iPhone dalam abu netral dengan blur latar yang berat. Warna status tetap terpisah. Error merah, warning kuning, dan success hijau. Mode terang/gelap dan palet disimpan di localStorage.",
     palettes: [
       "Monochrome — hitam, putih, dan abu.",
-      "Glass — biru lembut untuk tampilan ringan dan lapang.",
+      "Glass — kaca buram ala iPhone dalam abu netral.",
     ],
     overrideTitle: "Override per aplikasi",
     overrideTextA: "Untuk warna brand sendiri, kirim objek",
