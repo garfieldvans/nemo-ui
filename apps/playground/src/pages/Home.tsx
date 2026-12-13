@@ -7,6 +7,7 @@ import { getLocalizedDoc } from "../i18n/docsText";
 import { useSiteText } from "../i18n/siteText";
 import { Link } from "../router";
 import { UI_VERSION } from "../siteMeta";
+import { ThemePreview } from "./Docs";
 
 const installSnippet = `pnpm add @nemo-ui/ui`;
 
@@ -156,6 +157,21 @@ export function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="site-section">
+        <div className="site-container">
+          <div className="site-section__head">
+            <div>
+              <h2>{t.docsOverview.themeTitle}</h2>
+              <p>{t.docsOverview.themeText}</p>
+            </div>
+            <Link to="/docs/theming" className="site-link">
+              {t.docsOverview.themeReadMore}
+            </Link>
+          </div>
+          <ThemePreview />
         </div>
       </section>
 

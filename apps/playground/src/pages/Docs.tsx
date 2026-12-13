@@ -103,7 +103,7 @@ export function Contoh() {
   );
 }`;
 
-function ThemePreview() {
+export function ThemePreview() {
   const t = useSiteText();
   const { mode } = useTheme();
   const [on, setOn] = useState(true);
