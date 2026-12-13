@@ -8,6 +8,7 @@ import {
   useTheme,
   useLocale,
   type Locale,
+  type ThemeName,
 } from "@nemo-ui/ui";
 import { useEffect, useState, type CSSProperties } from "react";
 import { SiteFooter } from "./components/SiteFooter";
@@ -22,6 +23,7 @@ import { Link, useRoute } from "./router";
 
 const MODE_STORAGE_KEY = "nemo-playground-mode";
 const LOCALE_STORAGE_KEY = "nemo-playground-locale";
+const THEME_STORAGE_KEY = "nemo-playground-theme";
 
 function loadStoredMode(): "light" | "dark" {
   try {
@@ -41,6 +43,16 @@ function loadStoredLocale(): Locale {
     // storage tidak tersedia — pakai default en-US.
   }
   return "en-US";
+}
+
+function loadStoredTheme(): ThemeName {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === "monochrome" || stored === "glass") return stored;
+  } catch {
+    // storage tidak tersedia — pakai default.
+  }
+  return "monochrome";
 }
 
 function NotFound() {
@@ -83,7 +95,13 @@ function renderRoute(path: string) {
   return <NotFound />;
 }
 
-function Site() {
+function Site({
+  themeName,
+  onThemeChange,
+}: {
+  themeName: ThemeName;
+  onThemeChange: (name: ThemeName) => void;
+}) {
   const path = useRoute();
   const { mode } = useTheme();
   const { locale } = useLocale();
@@ -121,7 +139,7 @@ function Site() {
       <a href="#main" className="site-skip">
         {t.skipToContent}
       </a>
-      <SiteHeader />
+      <SiteHeader themeName={themeName} onThemeChange={onThemeChange} />
       <main id="main" className="site-main">
         {renderRoute(path)}
       </main>
@@ -133,7 +151,8 @@ function Site() {
 
 function App() {
   const [locale, setLocale] = useState<Locale>(loadStoredLocale);
-  const surfaces = themeSurfaces("monochrome");
+  const [themeName, setThemeName] = useState<ThemeName>(loadStoredTheme);
+  const surfaces = themeSurfaces(themeName);
 
   useEffect(() => {
     try {
@@ -144,11 +163,19 @@ function App() {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, themeName);
+    } catch {
+      // abaikan bila storage tidak tersedia
+    }
+  }, [themeName]);
+
   return (
     <ThemeProvider
       className="nemo-page"
       mode={loadStoredMode()}
-      theme={toThemeOverride("monochrome")}
+      theme={toThemeOverride(themeName)}
       surface={false}
       // Canvas mode-aware: inline style provider tidak bisa bercabang per
       // mode, jadi kedua var ini dibaca oleh rule di index.css.
@@ -161,7 +188,7 @@ function App() {
     >
       <LocaleProvider value={locale} onLocaleChange={setLocale}>
         <ToastProvider>
-          <Site />
+          <Site themeName={themeName} onThemeChange={setThemeName} />
         </ToastProvider>
       </LocaleProvider>
     </ThemeProvider>

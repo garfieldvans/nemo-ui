@@ -202,6 +202,25 @@ body {
   gap: 8px;
 }
 
+.site-palette {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 148px;
+}
+
+.site-palette select {
+  width: 132px;
+}
+
+.site-palette__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--site-border);
+  flex: none;
+}
+
 .site-locale {
   display: inline-flex;
   align-items: center;
@@ -1505,6 +1524,10 @@ body {
 
 @media (max-width: 780px) {
   .site-nav {
+    display: none;
+  }
+
+  .site-palette {
     display: none;
   }
 

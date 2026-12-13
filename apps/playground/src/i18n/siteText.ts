@@ -15,6 +15,7 @@ const enUS = {
     npmPackage: (version: string) => `npm package @nemo-ui/ui v${version}`,
     viewOnNpm: (version: string) => `View v${version} on npm`,
     localeGroup: "Component interface language",
+    themePalette: "Color palette",
     lightMode: "Light mode",
     darkMode: "Dark mode",
     enableLight: "Switch to light mode",
@@ -116,7 +117,7 @@ const enUS = {
     metaComponents: (count: number) => `${count} components`,
     metaTypeScript: "TypeScript",
     metaLightDark: "Light & dark mode",
-    metaPalettes: "1 color palette",
+    metaPalettes: "2 color palettes",
     metaNpm: (version: string) => `v${version} on npm`,
     metaLicense: "MIT License",
     quickStartTitle: "Start in one minute",
@@ -184,7 +185,7 @@ const enUS = {
     componentsCount: (count: number) => `${count} components`,
     themeTitle: "Our theme",
     themeText:
-      "We use one palette only: Monochrome. It uses black, white, and grey for brand colors. Status colors stay separate — error is red, warning is yellow, and success is green. The preview below uses the live components, so it follows light and dark mode from the header.",
+      "We use two palettes: Monochrome, black, white, and grey; and Glass, soft blue for a light, airy look. Status colors stay separate — error is red, warning is yellow, and success is green. The preview below uses the live components, so it follows light and dark mode from the header. Use the palette picker in the header to switch the whole site.",
     themePreviewTitle: "Theme preview",
     themePreviewButton: "Primary button",
     themePreviewSecondary: "Secondary",
@@ -194,7 +195,7 @@ const enUS = {
     themeReadMore: "Read the theming page",
     glassTitle: "Glass",
     glassText:
-      'We also have a Glass palette. It is a soft blue. It looks best on a colored background because an overlayCard uses background blur. Right now, Glass is only a demo. It does not change the site yet. Use toThemeOverride("glass") to test it in your app.',
+      'We also have a Glass palette. It is a soft blue. It looks best on a colored background because an overlayCard uses background blur. Use the palette picker in the header to see it on the whole site, or use toThemeOverride("glass") in your app.',
     glassPreviewTitle: "Glass preview",
     glassCardTitle: "Glass card",
     glassCardText: "This card sits on a colored background. The blur makes its edge visible.",
@@ -240,8 +241,8 @@ const enUS = {
       "Use the same tokens in your own components so everything stays consistent when the mode or palette changes. Neutral values 300–900 are automatically inverted in dark mode.",
     palettesTitle: "Built-in palettes",
     palettesText:
-      "One palette is available: Monochrome. It uses black, white, and grey for the brand colors. Status colors stay separate. Error is red, warning is yellow, and success is green. The light/dark mode is stored in localStorage.",
-    palettes: ["Monochrome — black, white, and grey."],
+      "Two palettes are available: Monochrome and Glass. Monochrome uses black, white, and grey for the brand colors. Glass is a soft blue. It looks best on a colored background. Status colors stay separate. Error is red, warning is yellow, and success is green. The light/dark mode and palette are stored in localStorage.",
+    palettes: ["Monochrome — black, white, and grey.", "Glass — soft blue for a light, airy look."],
     overrideTitle: "Per-app override",
     overrideTextA: "For your own brand color, pass a",
     overrideTextB:
@@ -280,6 +281,7 @@ const idID: SiteText = {
     npmPackage: (version) => `Paket npm @nemo-ui/ui v${version}`,
     viewOnNpm: (version) => `Lihat v${version} di npm`,
     localeGroup: "Bahasa antarmuka komponen",
+    themePalette: "Palet warna",
     lightMode: "Mode terang",
     darkMode: "Mode gelap",
     enableLight: "Aktifkan mode terang",
@@ -381,7 +383,7 @@ const idID: SiteText = {
     metaComponents: (count) => `${count} komponen`,
     metaTypeScript: "TypeScript",
     metaLightDark: "Mode terang & gelap",
-    metaPalettes: "1 palet warna",
+    metaPalettes: "2 palet warna",
     metaNpm: (version) => `v${version} di npm`,
     metaLicense: "Lisensi MIT",
     quickStartTitle: "Mulai dalam satu menit",
@@ -449,7 +451,7 @@ const idID: SiteText = {
     componentsCount: (count) => `${count} komponen`,
     themeTitle: "Tema kami",
     themeText:
-      "Kami memakai satu palet saja: Monochrome. Palet ini memakai hitam, putih, dan abu untuk warna brand. Warna status tetap terpisah — error merah, warning kuning, dan success hijau. Pratinjau di bawah memakai komponen yang hidup, jadi ikut mode terang dan gelap dari header.",
+      "Kami memakai dua palet: Monochrome, hitam, putih, dan abu; dan Glass, biru lembut untuk tampilan ringan. Warna status tetap terpisah — error merah, warning kuning, dan success hijau. Pratinjau di bawah memakai komponen yang hidup, jadi ikut mode terang dan gelap dari header. Gunakan pemilih palet di header untuk mengganti seluruh situs.",
     themePreviewTitle: "Pratinjau tema",
     themePreviewButton: "Tombol utama",
     themePreviewSecondary: "Sekunder",
@@ -459,7 +461,7 @@ const idID: SiteText = {
     themeReadMore: "Baca halaman tema",
     glassTitle: "Glass",
     glassText:
-      'Kami juga punya palet Glass. Warnanya biru lembut. Palet ini paling bagus di atas background berwarna karena kartu overlay memakai blur background. Untuk sekarang, Glass baru demo. Palet ini belum mengubah tampilan situs. Pakai toThemeOverride("glass") untuk mencobanya di aplikasimu.',
+      'Kami juga punya palet Glass. Warnanya biru lembut. Palet ini paling bagus di atas background berwarna karena kartu overlay memakai blur background. Gunakan pemilih palet di header untuk melihatnya di seluruh situs, atau pakai toThemeOverride("glass") di aplikasimu.',
     glassPreviewTitle: "Pratinjau Glass",
     glassCardTitle: "Kartu Glass",
     glassCardText: "Kartu ini ada di atas background berwarna. Blur-nya membuat tepinya terlihat.",
@@ -505,8 +507,11 @@ const idID: SiteText = {
       "Gunakan token yang sama di komponen buatanmu supaya tetap konsisten saat mode atau palet berganti. Nilai neutral 300–900 otomatis dibalik pada mode gelap.",
     palettesTitle: "Palet bawaan",
     palettesText:
-      "Satu palet tersedia: Monochrome. Palet ini memakai hitam, putih, dan abu untuk warna brand. Warna status tetap terpisah. Error merah, warning kuning, dan success hijau. Mode terang/gelap disimpan di localStorage.",
-    palettes: ["Monochrome — hitam, putih, dan abu."],
+      "Dua palet tersedia: Monochrome dan Glass. Monochrome memakai hitam, putih, dan abu untuk warna brand. Glass biru lembut. Palet ini paling bagus di atas background berwarna. Warna status tetap terpisah. Error merah, warning kuning, dan success hijau. Mode terang/gelap dan palet disimpan di localStorage.",
+    palettes: [
+      "Monochrome — hitam, putih, dan abu.",
+      "Glass — biru lembut untuk tampilan ringan dan lapang.",
+    ],
     overrideTitle: "Override per aplikasi",
     overrideTextA: "Untuk warna brand sendiri, kirim objek",
     overrideTextB:

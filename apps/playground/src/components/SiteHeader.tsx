@@ -1,10 +1,28 @@
 import { FiGithub, FiMoon, FiSun } from "react-icons/fi";
-import { useLocale, useTheme, type Locale } from "@nemo-ui/ui";
+import {
+  Select,
+  primaryColor,
+  themeNames,
+  useLocale,
+  useTheme,
+  type Locale,
+  type ThemeName,
+} from "@nemo-ui/ui";
 import { Link, useRoute } from "../router";
 import { useSiteText } from "../i18n/siteText";
 import { NPM_URL, REPO_URL, UI_VERSION } from "../siteMeta";
 
-export function SiteHeader() {
+function themeLabel(name: ThemeName): string {
+  return name === "glass" ? "Glass" : "Monochrome";
+}
+
+export function SiteHeader({
+  themeName,
+  onThemeChange,
+}: {
+  themeName: ThemeName;
+  onThemeChange: (name: ThemeName) => void;
+}) {
   const path = useRoute();
   const { mode, setMode } = useTheme();
   const { locale, setLocale } = useLocale();
@@ -40,6 +58,25 @@ export function SiteHeader() {
         </nav>
 
         <div className="site-header__actions">
+          <div className="site-palette">
+            <span
+              className="site-palette__dot"
+              style={{ background: primaryColor(themeName) }}
+              aria-hidden="true"
+            />
+            <Select
+              label={t.nav.themePalette}
+              options={themeNames.map((name) => ({
+                label: themeLabel(name),
+                value: name,
+              }))}
+              value={themeName}
+              onChange={(value) => onThemeChange(value as ThemeName)}
+              clearable={false}
+              searchable={false}
+              size="sm"
+            />
+          </div>
           <a
             className="site-icon-button"
             href={REPO_URL}
