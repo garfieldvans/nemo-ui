@@ -219,11 +219,14 @@ body {
   flex: none;
 }
 
-/* Picker tema: select native ringkas setinggi tombol ikon header (32px),
-   bukan Select paket yang membawa label besar + combobox. */
-.site-palette__select {
+/* Picker tema: tombol ringkas setinggi tombol ikon header (32px). Daftar
+   pilihan memakai Menu paket, jadi panelnya ikut warna tema aktif — bukan
+   popup native browser yang tidak ikut tema. */
+.site-palette__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   height: 32px;
-  width: 132px;
   padding: 0 10px;
   border: 1px solid var(--site-border);
   border-radius: 6px;
@@ -234,19 +237,32 @@ body {
   cursor: pointer;
 }
 
-.site-palette__select:hover {
+.site-palette__trigger:hover {
   background: var(--site-hover);
 }
 
-.site-palette__select:focus-visible {
+.site-palette__trigger:focus-visible {
   outline: 2px solid var(--nemo-primary-text, #1967d2);
   outline-offset: 1px;
+}
+
+.site-palette__value {
+  min-width: 62px;
+  text-align: left;
+}
+
+.site-palette__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .site-palette__dot {
   width: 12px;
   height: 12px;
   border-radius: 50%;
+  /* Cincin tipis supaya dot gelap tetap terlihat di panel gelap. */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--site-text) 22%, transparent);
   border: 1px solid var(--site-border);
   flex: none;
 }

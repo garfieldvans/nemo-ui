@@ -1,5 +1,6 @@
-import { FiGithub, FiMoon, FiSun } from "react-icons/fi";
+import { FiCheck, FiChevronDown, FiGithub, FiMoon, FiSun } from "react-icons/fi";
 import {
+  Menu,
   primaryColor,
   themeNames,
   useLocale,
@@ -59,24 +60,45 @@ export function SiteHeader({
 
         <div className="site-header__actions">
           <div className="site-palette">
-            <span
-              className="site-palette__dot"
-              style={{ background: primaryColor(themeName) }}
-              aria-hidden="true"
-            />
-            <select
-              className="site-palette__select"
-              value={themeName}
-              onChange={(event) => onThemeChange(event.target.value as ThemeName)}
-              aria-label={t.nav.themePalette}
-              title={t.nav.themePalette}
+            <Menu
+              placement="bottom"
+              offset={6}
+              ariaLabel={t.nav.themePalette}
+              trigger={
+                <button
+                  type="button"
+                  className="site-palette__trigger"
+                  aria-label={t.nav.themePalette}
+                  title={t.nav.themePalette}
+                >
+                  <span
+                    className="site-palette__dot"
+                    style={{ background: primaryColor(themeName) }}
+                    aria-hidden="true"
+                  />
+                  <span className="site-palette__value">{themeLabel(themeName)}</span>
+                  <FiChevronDown size={14} aria-hidden="true" />
+                </button>
+              }
             >
               {themeNames.map((name) => (
-                <option key={name} value={name}>
-                  {themeLabel(name)}
-                </option>
+                <Menu.Item
+                  key={name}
+                  label={
+                    <span className="site-palette__option">
+                      <span
+                        className="site-palette__dot"
+                        style={{ background: primaryColor(name) }}
+                        aria-hidden="true"
+                      />
+                      {themeLabel(name)}
+                    </span>
+                  }
+                  icon={name === themeName ? <FiCheck size={16} aria-hidden="true" /> : undefined}
+                  onSelect={() => onThemeChange(name)}
+                />
               ))}
-            </select>
+            </Menu>
           </div>
           <a
             className="site-icon-button"

@@ -91,7 +91,11 @@ export function useFloating({
       left = Math.min(Math.max(0, left), Math.max(0, vw - p.width));
       top = Math.min(Math.max(0, top), Math.max(0, vh - p.height));
 
-      setPosition({ top, left });
+      // Bandingkan dulu: ref callback memanggil compute setiap panel/trigger
+      // terpasang, jadi tanpa guard ini state baru terus memicu render ulang.
+      setPosition((prev) =>
+        prev && prev.top === top && prev.left === left ? prev : { top, left },
+      );
       if (eff !== placement) {
         setPlacementState({ requested: placement, effective: eff });
       }
@@ -99,9 +103,16 @@ export function useFloating({
     [placement, offset, flip],
   );
 
-  const triggerRef = useCallback((el: HTMLElement | null) => {
-    triggerElRef.current = el;
-  }, []);
+  // Panel hanya di-mount saat terbuka, jadi effect di bawah tidak sempat
+  // mengukur saat itu. Ukur begitu kedua elemen terpasang lewat ref callback,
+  // supaya panel pertama kali tampil sudah punya koordinat.
+  const triggerRef = useCallback(
+    (el: HTMLElement | null) => {
+      triggerElRef.current = el;
+      if (el && panelElRef.current) compute(el, panelElRef.current);
+    },
+    [compute],
+  );
 
   // Ukuran pertama dari panel ref di-commit phase: panelElRef sudah ter-set
   // saat useLayoutEffect jalan (commit yang sama), jadi compute() bisa
@@ -113,9 +124,13 @@ export function useFloating({
     if (trigger && panel) compute(trigger, panel);
   }, [compute]);
 
-  const panelRef = useCallback((el: HTMLElement | null) => {
-    panelElRef.current = el;
-  }, []);
+  const panelRef = useCallback(
+    (el: HTMLElement | null) => {
+      panelElRef.current = el;
+      if (el && triggerElRef.current) compute(triggerElRef.current, el);
+    },
+    [compute],
+  );
 
   useEffect(() => {
     const recalc = () => {
