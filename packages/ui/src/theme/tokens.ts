@@ -61,6 +61,8 @@ export interface ThemeGlass {
   border: string;
 }
 
+export type TonesWithStrength = "primary" | "secondary" | "success" | "warning" | "error" | "info";
+
 export interface ThemeTokens {
   colors: ThemeColors;
   spacing: ThemeSpacing;
@@ -68,6 +70,12 @@ export interface ThemeTokens {
   shadows: ThemeShadows;
   opacity: ThemeOpacity;
   glass: ThemeGlass;
+  /**
+   * Porsi warna brand saat membentuk `*-text` (0–100, default 60). Porsi kecil
+   * = lebih gelap = kontras lebih tinggi. Untuk warna terang seperti kuning,
+   * porsi default sering gagal AA sehingga tema perlu menurunkannya.
+   */
+  tonePct?: Partial<Record<TonesWithStrength, number>>;
   fontFamily: string;
 }
 
@@ -240,7 +248,10 @@ export function toCssVarMap(
     ["info", tokens.colors.info],
   ];
   for (const [name, hex, pct] of tones) {
-    map[`--${namespace}-${name}-text`] = textTone(hex, pct);
+    map[`--${namespace}-${name}-text`] = textTone(
+      hex,
+      tokens.tonePct?.[name as TonesWithStrength] ?? pct,
+    );
     map[`--${namespace}-${name}-fill`] = fillTone(hex, name);
   }
 

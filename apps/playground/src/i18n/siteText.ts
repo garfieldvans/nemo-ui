@@ -185,7 +185,7 @@ const enUS = {
     componentsCount: (count: number) => `${count} components`,
     themeTitle: "Our theme",
     themeText:
-      "We use three palettes: Monochrome, black, white, and grey; Duotone, plum ink and brass on a warm canvas; and Glass, Apple Liquid Glass in neutral greys. Status colors stay separate — error is red, warning is yellow, and success is green. The preview below uses the live components, so it follows light and dark mode from the header. Use the palette picker in the header to switch the whole site.",
+      "We use three palettes: Monochrome, black, white, and grey; Duotone, black and yellow on a warm canvas; and Glass, Apple Liquid Glass in neutral greys. Status colors stay separate — error is red, warning is yellow, and success is green. The preview below uses the live components, so it follows light and dark mode from the header. Use the palette picker in the header to switch the whole site.",
     themePreviewTitle: "Theme preview",
     themePreviewButton: "Primary button",
     themePreviewSecondary: "Secondary",
@@ -247,7 +247,7 @@ const enUS = {
       "Two palettes are available: Monochrome and Glass. Monochrome uses black, white, and grey for the brand colors. Glass is Apple Liquid Glass in neutral greys: clear glass, thin tint, bright edge highlight, and light blur. Status colors stay separate. Error is red, warning is yellow, and success is green. The light/dark mode and palette are stored in localStorage.",
     palettes: [
       "Monochrome — black, white, and grey.",
-      "Duotone — two tones only: brass accents and plum ink on a warm canvas.",
+      "Duotone — two tones only: black and yellow, no grey.",
       "Glass — Apple Liquid Glass: clear glass with a bright edge.",
     ],
     overrideTitle: "Per-app override",
@@ -458,7 +458,7 @@ const idID: SiteText = {
     componentsCount: (count) => `${count} komponen`,
     themeTitle: "Tema kami",
     themeText:
-      "Kami memakai tiga palet: Monochrome, hitam, putih, dan abu; Duotone, tinta plum dan brass di atas kanvas hangat; dan Glass, Liquid Glass ala Apple dalam abu netral. Warna status tetap terpisah — error merah, warning kuning, dan success hijau. Pratinjau di bawah memakai komponen yang hidup, jadi ikut mode terang dan gelap dari header. Gunakan pemilih palet di header untuk mengganti seluruh situs.",
+      "Kami memakai tiga palet: Monochrome, hitam, putih, dan abu; Duotone, hitam dan kuning di atas kanvas hangat; dan Glass, Liquid Glass ala Apple dalam abu netral. Warna status tetap terpisah — error merah, warning kuning, dan success hijau. Pratinjau di bawah memakai komponen yang hidup, jadi ikut mode terang dan gelap dari header. Gunakan pemilih palet di header untuk mengganti seluruh situs.",
     themePreviewTitle: "Pratinjau tema",
     themePreviewButton: "Tombol utama",
     themePreviewSecondary: "Sekunder",
@@ -520,7 +520,7 @@ const idID: SiteText = {
       "Dua palet tersedia: Monochrome dan Glass. Monochrome memakai hitam, putih, dan abu untuk warna brand. Glass adalah Liquid Glass ala Apple dalam abu netral: kaca bening, tint tipis, tepi terang menyala, dan blur ringan. Warna status tetap terpisah. Error merah, warning kuning, dan success hijau. Mode terang/gelap dan palet disimpan di localStorage.",
     palettes: [
       "Monochrome — hitam, putih, dan abu.",
-      "Duotone — hanya dua nada: aksen brass dan tinta plum di kanvas hangat.",
+      "Duotone — hanya dua nada: hitam dan kuning, tanpa abu.",
       "Glass — Liquid Glass ala Apple: kaca bening dengan tepi terang.",
     ],
     overrideTitle: "Override per aplikasi",

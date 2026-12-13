@@ -48,26 +48,30 @@ export const palette = {
       border: "#FFFFFF",
     },
   },
-  // Duotone: hanya dua warna — plum (tinta) dan brass (aksen). Netral tidak
-  // lagi abu murni: surface & border dicampur plum tipis (lihat `neutralTint`),
-  // canvas memakai parchment hangat. Permukaan rata, jadi tanpa blok `glass`.
+  // Duotone: hanya dua warna — hitam (tinta) dan kuning (aksen). Netral tidak
+  // lagi abu murni: surface & border dicampur kuning tipis (lihat
+  // `neutralTint`), canvas memakai krem hangat. Permukaan rata, tanpa `glass`.
   duotone: {
     palette: {
-      plum: "#2B2137",
-      brass: "#C08A3E",
-      parchment: "#F7F1E8",
-      ivory: "#FFFCF6",
+      ink: "#111111",
+      yellow: "#F5C400",
+      cream: "#FAF7EC",
+      paper: "#FFFFFF",
     },
     semantic: {
-      // Brass jadi primary supaya dua nada kelihatan: aksen hangat di tombol,
-      // plum di teks dan elemen sekunder.
-      primary: "brass",
-      secondary: "plum",
-      accent: "brass",
-      background: "parchment",
-      text: "plum",
+      // Hitam jadi primary: tombol utama hitam dengan teks putih, kontras aman.
+      // Kuning jadi secondary/aksen, karena `*-fill` otomatis digelapkan agar
+      // teks di atasnya lolos AA — kuning murni tidak bisa jadi latar teks putih.
+      primary: "ink",
+      secondary: "yellow",
+      accent: "yellow",
+      background: "cream",
+      text: "ink",
     },
-    neutralTint: "plum",
+    neutralTint: "yellow",
+    // Kuning murni sebagai teks gagal kontras (≈3.3:1 di atas canvas terang),
+    // jadi tone teksnya dicampur lebih banyak hitam.
+    tonePct: { secondary: 30 },
   },
 } as const;
 
@@ -84,6 +88,8 @@ type LooseTheme = {
   semantic: Record<string, string | undefined>;
   /** Warna untuk mencampur skala netral (khusus tema duotone). */
   neutralTint?: string;
+  /** Porsi warna saat membentuk `*-text`; lihat `ThemeTokens.tonePct`. */
+  tonePct?: ThemeOverride["tonePct"];
 };
 
 // Skala netral tema duotone: [token, porsi mode terang, porsi mode gelap].
@@ -91,13 +97,13 @@ type LooseTheme = {
 // `light-dark()` memberi satu nilai untuk dua mode — ThemeProvider selalu
 // men-set `color-scheme` pada wrapper-nya.
 const TINT_STEPS = [
-  ["50", 7, 11],
-  ["100", 9, 14],
-  ["200", 13, 18],
-  ["300", 16, 22],
-  ["400", 18, 26],
-  ["500", 20, 30],
-  ["600", 16, 24],
+  ["50", 6, 6],
+  ["100", 8, 8],
+  ["200", 11, 10],
+  ["300", 13, 11],
+  ["400", 15, 13],
+  ["500", 16, 15],
+  ["600", 14, 14],
 ] as const;
 
 function tintedNeutrals(tint: string): Record<string, string> {
@@ -194,6 +200,7 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
   const secondary = resolve("secondary");
   const glass = (theme as { glass?: ThemeOverride["glass"] }).glass;
   const tint = theme.neutralTint;
+  const tonePct = theme.tonePct;
 
   // Skala warna dari satu warna dasar (resep sama untuk primary & secondary).
   const scale = (b: string) => ({
@@ -211,6 +218,7 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
 
   return {
     ...(glass ? { glass } : {}),
+    ...(tonePct ? { tonePct } : {}),
     colors: {
       primary: scale(base),
       ...(secondary ? { secondary: scale(secondary) } : {}),
