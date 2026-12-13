@@ -76,6 +76,18 @@ export interface ThemeTokens {
    * porsi default sering gagal AA sehingga tema perlu menurunkannya.
    */
   tonePct?: Partial<Record<TonesWithStrength, number>>;
+  /**
+   * Porsi warna brand saat membentuk `*-fill` (0–100, default 65). 100 = warna
+   * brand apa adanya, dipakai tema yang latar tombolnya harus warna brand murni
+   * (mis. duotone: hitam dengan teks putih, kuning dengan teks hitam).
+   */
+  fillPct?: Partial<Record<TonesWithStrength, number>>;
+  /**
+   * Warna teks/ikon di atas tombol primary/secondary filled. Default =
+   * neutral-0. Tema beraksen terang seperti kuning perlu teks gelap di kedua
+   * mode. Fill status (success/error) tidak memakai ini.
+   */
+  onPrimary?: string;
   fontFamily: string;
 }
 
@@ -217,6 +229,10 @@ export function toCssVarMap(
   flatten(tokens.colors.primary, `--${namespace}-primary`, map);
   flatten(tokens.colors.secondary, `--${namespace}-secondary`, map);
   flatten(tokens.colors.neutral, `--${namespace}-neutral`, map);
+  // Warna teks "di atas fill" (tombol filled, badge, alert). Nilainya sama
+  // dengan neutral-0, tapi ditulis sebagai nilai absolut supaya tidak ikut
+  // berubah saat elemen induk memakai skala plate.
+  map[`--${namespace}-on-primary`] = tokens.onPrimary ?? tokens.colors.neutral["0"];
   map[`--${namespace}-success`] = tokens.colors.success;
   map[`--${namespace}-warning`] = tokens.colors.warning;
   map[`--${namespace}-error`] = tokens.colors.error;
@@ -232,11 +248,16 @@ export function toCssVarMap(
   //   Pengecualian: fill brand (primary & secondary) di mode gelap dibuat
   //   putih murni, jadi teksnya perlu gelap (neutral-0 di dark = #050505).
   //   Fill status (success/warning/error/info) tetap berwarna di dua mode.
-  const textTone = (hex: string, pct = 60) => `color-mix(in srgb, ${hex} ${pct}%, CanvasText)`;
-  const fillTone = (hex: string, name: string) =>
-    mode === "dark" && (name === "primary" || name === "secondary")
+  const textTone = (hex: string, pct = 60) =>
+    pct >= 100 ? hex : `color-mix(in srgb, ${hex} ${pct}%, CanvasText)`;
+  const fillTone = (hex: string, name: string) => {
+    const pct = tokens.fillPct?.[name as TonesWithStrength];
+    if (pct !== undefined)
+      return pct >= 100 ? hex : `color-mix(in srgb, ${hex} ${pct}%, CanvasText)`;
+    return mode === "dark" && (name === "primary" || name === "secondary")
       ? "#FFFFFF"
       : `color-mix(in srgb, ${hex} 65%, CanvasText)`;
+  };
   const tones: Array<[string, string, number?]> = [
     ["primary", tokens.colors.primary["500"]],
     ["secondary", tokens.colors.secondary["500"]],

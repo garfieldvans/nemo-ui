@@ -45,6 +45,8 @@
   border: none;
 
   &.button--primary {
+    // Tema beraksen terang (kuning) menimpa warna teksnya lewat on-primary.
+    color: var(--nemo-on-primary, var(--nemo-neutral-0, #ffffff));
     background: var(--nemo-primary-fill, #1f5bb8);
 
     &:hover:not(:disabled) {
@@ -53,6 +55,7 @@
   }
 
   &.button--secondary {
+    color: var(--nemo-on-primary, var(--nemo-neutral-0, #ffffff));
     background: var(--nemo-secondary-fill, #5b3ab0);
 
     &:hover:not(:disabled) {

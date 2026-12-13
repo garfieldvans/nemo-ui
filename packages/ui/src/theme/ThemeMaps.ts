@@ -1,5 +1,22 @@
 import { darkTheme, defaultTheme, type ThemeOverride } from "./tokens";
 
+// Skala netral duotone kuning-hitam: [token, mode terang, mode gelap].
+// Terang: kanvas #FAFAF7, surface putih, border #E5E5DD, teks #171717.
+// Gelap: kanvas #111111, surface #1A1A1A, border #353535, teks #F5F5F5.
+const DUOTONE_NEUTRALS: Record<string, string> = {
+  "0": "light-dark(#FFFFFF, #1A1A1A)",
+  "50": "light-dark(#FAFAF7, #111111)",
+  "100": "light-dark(#F4F4EF, #252525)",
+  "200": "light-dark(#E5E5DD, #353535)",
+  "300": "light-dark(#D8D8CE, #444444)",
+  "400": "light-dark(#B4B4A8, #5C5C5C)",
+  "500": "light-dark(#6E6E66, #8F8F8F)",
+  "600": "light-dark(#737373, #8F8F8F)",
+  "700": "light-dark(#4F4F4A, #A3A3A3)",
+  "800": "light-dark(#2E2E2A, #DDDDDD)",
+  "900": "light-dark(#171717, #F5F5F5)",
+};
+
 export const palette = {
   monochrome: {
     palette: {
@@ -51,33 +68,39 @@ export const palette = {
   // Duotone: hanya dua warna — kuning terang dan hitam. Mode terang memakai
   // kanvas kuning dengan teks hitam; mode gelap dibalik: kanvas hitam dengan
   // aksen kuning. Permukaan rata, jadi tanpa blok `glass`.
+  // Duotone: kuning terang + hitam, dengan plate yang dibalik.
+  // - Mode terang: kanvas kuning, kartu/tombol/input hitam, teks di dalamnya putih.
+  // - Mode gelap: kanvas hitam, kartu/tombol/input kuning, teks di dalamnya hitam.
+  // Teks yang duduk langsung di kanvas tetap hitam (terang) / terang (gelap).
+  // Duotone kuning-hitam: kuning jadi satu-satunya aksen, sisanya netral
+  // hangat (terang) dan netral gelap.
   duotone: {
     palette: {
-      ink: "#111111",
-      yellow: "#FFD60A",
-      paper: "#FFFFFF",
+      yellow: "#E5C400",
+      paper: "#FAFAF7",
+      ink: "#171717",
     },
     semantic: {
-      // Hitam jadi primary: tombol utama hitam dengan teks putih, kontras aman.
-      // Kuning jadi secondary/aksen, karena `*-fill` otomatis digelapkan agar
-      // teks di atasnya lolos AA — kuning murni tidak bisa jadi latar teks putih.
-      primary: "ink",
+      primary: "yellow",
       secondary: "yellow",
       accent: "yellow",
-      background: "yellow",
+      background: "paper",
       text: "ink",
     },
-    // Kanvas eksplisit: kuning terang di mode terang, hitam di mode gelap.
-    surfaces: { light: "#FFD60A", dark: "#0A0A0A" },
-    // Aksen dibalik per mode: emas gelap di atas kanvas kuning, kuning terang
-    // di atas kanvas hitam.
-    secondaryTone: { light: "#8A6A00", dark: "#FFD60A" },
-    // Netral dicampur hitam, bukan kuning, supaya border tetap terbaca di atas
-    // kanvas kuning.
-    neutralTint: "ink",
-    // 100% = tone teks memakai `secondaryTone` apa adanya, tanpa dicampur
-    // CanvasText (kalau dicampur, kuning di mode gelap jadi pucat).
-    tonePct: { secondary: 100 },
+    // Kanvas eksplisit: #FAFAF7 di mode terang, #111111 di mode gelap.
+    surfaces: { light: "#FAFAF7", dark: "#111111" },
+    // Kuning dibedakan per mode: #E5C400 (terang) dan #F5D90A (gelap) supaya
+    // sama-sama terbaca di latar masing-masing.
+    tonePair: { light: "#E5C400", dark: "#F5D90A" },
+    // Hover kuning: sedikit lebih gelap di terang, lebih terang di gelap.
+    hover: { light: "#D4B500", dark: "#FFE84A" },
+    neutrals: DUOTONE_NEUTRALS,
+    // 45% menyisakan cukup hitam/putih untuk teks aksen (≈7:1 terang, ≈15:1 gelap).
+    tonePct: { primary: 45, secondary: 45 },
+    // 100% = bg tombol kuning murni (bukan dicampur hitam).
+    fillPct: { primary: 100, secondary: 100 },
+    // Teks di atas tombol kuning selalu gelap, di kedua mode.
+    onPrimary: "light-dark(#171717, #111111)",
   },
 } as const;
 
@@ -102,10 +125,18 @@ type LooseTheme = {
   /** Porsi warna saat membentuk `*-text`; lihat `ThemeTokens.tonePct`. */
   tonePct?: ThemeOverride["tonePct"];
   /**
-   * Warna aksen berbeda per mode (mis. emas di kanvas kuning, kuning terang di
-   * kanvas hitam). Nilai ini menggantikan warna `secondary` sebagai dasar 500.
+   * Warna brand yang dibalik per mode (mis. hitam di kanvas kuning, kuning di
+   * kanvas hitam). Nilai ini menggantikan `semantic.primary` sebagai dasar 500.
    */
-  secondaryTone?: { light: string; dark: string };
+  tonePair?: { light: string; dark: string };
+  /** Porsi warna saat membentuk `*-fill`; lihat `ThemeTokens.fillPct`. */
+  fillPct?: ThemeOverride["fillPct"];
+  /** Skala netral eksplisit per mode (nilai `light-dark(...)`). */
+  neutrals?: Record<string, string>;
+  /** Warna hover brand per mode; menggantikan turunan 600. */
+  hover?: { light: string; dark: string };
+  /** Warna teks di atas tombol primary/secondary filled. */
+  onPrimary?: string;
 };
 
 // Skala netral tema duotone: [token, porsi mode terang, porsi mode gelap].
@@ -210,7 +241,7 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
   const base = resolve("primary");
   if (!base) return {};
   const mix = (pct: number, withColor: string) =>
-    `color-mix(in srgb, ${base} ${pct}%, ${withColor})`;
+    `color-mix(in srgb, ${brand} ${pct}%, ${withColor})`;
   const soft = "var(--nemo-neutral-50)";
 
   const success = resolve("success");
@@ -219,7 +250,14 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
   const glass = (theme as { glass?: ThemeOverride["glass"] }).glass;
   const tint = theme.neutralTint;
   const tonePct = theme.tonePct;
-  const secondaryTone = theme.secondaryTone;
+  const fillPct = theme.fillPct;
+  const pair = theme.tonePair;
+  // Warna brand efektif: ikut berubah per mode kalau tema punya `tonePair`.
+  const brand = pair ? `light-dark(${pair.light}, ${pair.dark})` : base;
+  const hoverPair = theme.hover;
+  // Hover memakai pasangan warna tema kalau ada (600 = state hover).
+  const withHover = (s: Record<string, string>) =>
+    hoverPair ? { ...s, "600": `light-dark(${hoverPair.light}, ${hoverPair.dark})` } : s;
 
   // Skala warna dari satu warna dasar (resep sama untuk primary & secondary).
   const scale = (b: string) => ({
@@ -238,40 +276,36 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
   return {
     ...(glass ? { glass } : {}),
     ...(tonePct ? { tonePct } : {}),
+    ...(fillPct ? { fillPct } : {}),
+    ...(theme.onPrimary ? { onPrimary: theme.onPrimary } : {}),
     colors: {
-      primary: scale(base),
-      ...(secondary
-        ? {
-            secondary: scale(
-              secondaryTone
-                ? `light-dark(${secondaryTone.light}, ${secondaryTone.dark})`
-                : secondary,
-            ),
-          }
-        : {}),
+      primary: withHover(scale(brand)),
+      ...(secondary ? { secondary: withHover(scale(secondary === base ? brand : secondary)) } : {}),
       ...(success ? { success } : {}),
-      ...(tint || text
-        ? {
-            neutral: {
-              // Tema duotone: netral dasar dicampur warna tema.
-              ...(tint ? tintedNeutrals(tint) : {}),
-              ...(text
-                ? {
-                    // Teks utama: mengikuti warna teks theme, tetap terbaca di
-                    // mode gelap lewat sistem warna CanvasText (40% warna theme +
-                    // 60% hitam/putih sesuai color-scheme → kontras ≥ 4.5:1).
-                    "900": `color-mix(in srgb, ${text} 40%, CanvasText)`,
-                    // Teks sekunder: diturunkan dari 900 (bukan cycle — properti
-                    // berbeda) yang dicampur neutral-500 agar tetap abu-abu.
-                    "800":
-                      "color-mix(in srgb, var(--nemo-neutral-900) 80%, var(--nemo-neutral-500))",
-                    "700":
-                      "color-mix(in srgb, var(--nemo-neutral-900) 55%, var(--nemo-neutral-500))",
-                  }
-                : {}),
-            },
-          }
-        : {}),
+      ...(theme.neutrals
+        ? { neutral: theme.neutrals }
+        : tint || text
+          ? {
+              neutral: {
+                // Tema duotone: netral dasar dicampur warna tema.
+                ...(tint ? tintedNeutrals(tint) : {}),
+                ...(text
+                  ? {
+                      // Teks utama: mengikuti warna teks theme, tetap terbaca di
+                      // mode gelap lewat sistem warna CanvasText (40% warna theme +
+                      // 60% hitam/putih sesuai color-scheme → kontras ≥ 4.5:1).
+                      "900": `color-mix(in srgb, ${text} 40%, CanvasText)`,
+                      // Teks sekunder: diturunkan dari 900 (bukan cycle — properti
+                      // berbeda) yang dicampur neutral-500 agar tetap abu-abu.
+                      "800":
+                        "color-mix(in srgb, var(--nemo-neutral-900) 80%, var(--nemo-neutral-500))",
+                      "700":
+                        "color-mix(in srgb, var(--nemo-neutral-900) 55%, var(--nemo-neutral-500))",
+                    }
+                  : {}),
+              },
+            }
+          : {}),
     },
   };
 }
