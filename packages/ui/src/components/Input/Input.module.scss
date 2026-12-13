@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 // Local geometry/sizing vars (not theme tokens)
 $input-height-sm: 32px;
 $input-height-md: 40px;
@@ -131,7 +133,8 @@ $prefix-suffix-width: 48px;
 
 .input,
 .textarea {
-  background: var(--nemo-neutral-0, #ffffff);
+  // Base bg datang dari container (kaca); inner transparan supaya blur tembus.
+  background: transparent;
   border: none;
   outline: none;
   width: 100%;
@@ -196,19 +199,13 @@ $prefix-suffix-width: 48px;
   font-size: $input-font-size-lg;
 }
 
-// Filled variant
+// Filled variant — permukaan kaca tipis.
 .input-container--filled {
-  background: var(--nemo-neutral-50, #f8f9fa);
+  @include glass-surface(var(--nemo-glass-surface, var(--nemo-neutral-50, #f8f9fa)), 28%);
   border: 1px solid transparent;
 
-  // Container memberi base bg — inner transparan supaya tidak tertutup.
-  .input,
-  .textarea {
-    background: transparent;
-  }
-
   &:hover:not(.input-container--disabled):not(.input-container--readonly) {
-    background: var(--nemo-neutral-100, #f1f3f4);
+    background-color: color-mix(in srgb, var(--nemo-neutral-0, #ffffff) 10%, transparent);
   }
 
   &:focus-within {
@@ -218,9 +215,9 @@ $prefix-suffix-width: 48px;
   }
 }
 
-// Outlined variant
+// Outlined variant — kaca dengan tepi netral.
 .input-container--outlined {
-  background: transparent;
+  @include glass-surface(var(--nemo-glass-surface, transparent), 24%);
   border: 1px solid var(--nemo-neutral-300, #dadce0);
 
   &:hover:not(.input-container--disabled):not(.input-container--readonly) {

@@ -1,0 +1,38 @@
+// Mixin kaca bersama (Liquid Glass).
+// Semua nilai datang dari token --nemo-glass-* yang ditulis tokens.ts, dengan
+// fallback yang sama seperti komponen permukaan lain (Card, Modal, dst).
+
+@mixin glass-blur {
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(16px) saturate(1.8) brightness(1.06));
+  backdrop-filter: var(--nemo-glass-filter, blur(16px) saturate(1.8) brightness(1.06));
+}
+
+// Kilau diagonal tipis di atas permukaan kaca.
+@mixin glass-sheen($strength: 30%) {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(
+        in srgb,
+        var(--nemo-glass-highlight, rgba(255, 255, 255, 0.9)) #{$strength},
+        transparent
+      )
+      0%,
+    transparent 55%
+  );
+}
+
+// Permukaan kaca penuh: tint translusen + blur latar + rim atas menyala.
+// $tint boleh diganti warna bertema (mis. surface success) supaya kaca tetap
+// membawa warna status.
+@mixin glass-surface(
+  $tint: var(--nemo-glass-surface, rgba(255, 255, 255, 0.18)),
+  $sheen: 30%,
+  $shadow: var(--nemo-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05))
+) {
+  background-color: $tint;
+  @include glass-blur;
+  @include glass-sheen($sheen);
+  box-shadow:
+    inset 0 1px 0 var(--nemo-glass-highlight, rgba(255, 255, 255, 0.9)),
+    #{$shadow};
+}

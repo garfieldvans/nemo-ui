@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 // Chip — token sama dengan Badge (var(--nemo-*) + fallback hex). Warna &
 // ukuran reuse BadgeColor/BadgeSize; spacing tombol hapus mengikuti skala
 // Badge sm/md supaya chip tidak membengkak.
@@ -91,6 +93,12 @@
   }
 }
 
+// Semua chip filled mendapat kilau kaca tipis di atas warnanya.
+.chip--filled {
+  @include glass-sheen(30%);
+  box-shadow: inset 0 1px 0 var(--nemo-glass-highlight, rgba(255, 255, 255, 0.9));
+}
+
 // Colors — identik Badge untuk filled/outlined (tanpa varian dot).
 .chip--primary {
   &.chip--filled {
@@ -166,9 +174,9 @@
 
 .chip--neutral {
   &.chip--filled {
-    background: var(--nemo-neutral-100, #f1f3f4);
+    @include glass-surface(var(--nemo-glass-surface, var(--nemo-neutral-100, #f1f3f4)), 24%);
     color: var(--nemo-neutral-700, #5f6368);
-    border-color: var(--nemo-neutral-100, #f1f3f4);
+    border-color: var(--nemo-glass-border, var(--nemo-neutral-100, #f1f3f4));
   }
 
   &.chip--outlined {

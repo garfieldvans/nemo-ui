@@ -1,7 +1,10 @@
+@use "../../styles/glass" as *;
+
 .accordion {
   font-family: inherit;
 
   &--bordered {
+    @include glass-surface(var(--nemo-glass-surface, transparent), 24%);
     border: 1px solid var(--nemo-neutral-200, #e8eaed);
     border-radius: var(--nemo-radius-md, 8px);
     overflow: hidden;
@@ -37,7 +40,7 @@
   transition: background 0.15s ease;
 
   &:hover:not(:disabled) {
-    background: var(--nemo-neutral-50, #f8f9fa);
+    background: color-mix(in srgb, var(--nemo-neutral-0, #ffffff) 12%, transparent);
   }
 
   &:focus-visible {

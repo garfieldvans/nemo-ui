@@ -760,6 +760,19 @@ body {
   color: var(--nemo-neutral-800, #262626);
 }
 
+/* Baris kontrol di dalam kartu kaca: tombol, input, chip, badge. */
+.site-glass__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-glass__controls > :first-child {
+  flex: 1 1 160px;
+  min-width: 140px;
+}
+
 /* Wallpaper demo tetap terang di dua mode, jadi teks kartu tetap gelap.
    Warna teks global sengaja tidak diubah. */
 .site-glass__card p {

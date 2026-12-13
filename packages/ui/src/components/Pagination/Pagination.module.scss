@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 .nav {
   display: inline-flex;
   align-items: center;
@@ -48,9 +50,11 @@
   }
 
   &--active {
-    background: var(--nemo-primary-fill, #1f5bb8);
+    background-color: var(--nemo-primary-fill, #1f5bb8);
+    @include glass-sheen(28%);
     border-color: var(--nemo-primary-fill, #1f5bb8);
     color: var(--nemo-neutral-0, #ffffff);
+    box-shadow: inset 0 1px 0 var(--nemo-glass-highlight, rgba(255, 255, 255, 0.9));
   }
 
   &--nav {

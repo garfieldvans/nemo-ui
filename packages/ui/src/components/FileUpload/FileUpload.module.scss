@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 // Local geometry/sizing vars (not theme tokens)
 $label-font-size: 14px;
 $label-gap: 6px;
@@ -55,16 +57,16 @@ $file-upload-transition: all 0.2s ease;
   gap: 6px;
   width: 100%;
   padding: $dropzone-padding;
-  border: 1px dashed var(--nemo-neutral-300, #dadce0);
+  border: 1px dashed var(--nemo-glass-border, var(--nemo-neutral-300, #dadce0));
   border-radius: $dropzone-radius;
-  background: var(--nemo-neutral-0, #ffffff);
+  @include glass-surface(var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff)), 26%);
   text-align: center;
   cursor: pointer;
   transition: $file-upload-transition;
 
   &:hover:not(.dropzone--disabled) {
     border-color: var(--nemo-primary-500, #4285f4);
-    background: var(--nemo-neutral-50, #f8f9fa);
+    background-color: color-mix(in srgb, var(--nemo-neutral-0, #ffffff) 10%, transparent);
   }
 
   &:focus-visible {
@@ -165,9 +167,9 @@ $file-upload-transition: all 0.2s ease;
   gap: $file-item-gap;
   box-sizing: border-box;
   padding: 8px 10px;
-  border: 1px solid var(--nemo-neutral-200, #e8eaed);
+  border: 1px solid var(--nemo-glass-border, var(--nemo-neutral-200, #e8eaed));
   border-radius: var(--nemo-radius-sm, 4px);
-  background: var(--nemo-neutral-0, #ffffff);
+  @include glass-surface(var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff)), 22%);
   transition: $file-upload-transition;
 
   &--uploading {

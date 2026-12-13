@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 .tablist {
   display: flex;
   gap: 4px;
@@ -10,7 +12,7 @@
   padding: 3px;
   border: none;
   border-radius: var(--nemo-radius-md, 8px);
-  background: var(--nemo-neutral-100, #f1f3f4);
+  @include glass-surface(var(--nemo-glass-surface, var(--nemo-neutral-100, #f1f3f4)), 28%);
 }
 
 .tab {
@@ -67,10 +69,11 @@
   margin-bottom: 0;
   border-radius: var(--nemo-radius-sm, 4px);
 
+  // Pill aktif tetap memakai neutral-0 (flip per mode) supaya teks selalu
+  // punya kontras; kilau kaca cukup di lapisan tipis atasnya.
   &.tab--active {
-    background: var(--nemo-neutral-0, #ffffff);
+    @include glass-surface(var(--nemo-neutral-0, #ffffff), 30%);
     color: var(--nemo-primary-text, #1967d2);
-    box-shadow: var(--nemo-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
   }
 }
 

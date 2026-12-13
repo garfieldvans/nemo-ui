@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 .root {
   display: flex;
   flex-direction: column;
@@ -6,6 +8,12 @@
 
 .wrapper {
   overflow-x: auto;
+  border-radius: var(--nemo-radius-md, 8px);
+  @include glass-surface(
+    var(--nemo-glass-surface, transparent),
+    20%,
+    var(--nemo-shadow-md, 0 4px 6px rgba(0, 0, 0, 0.1))
+  );
 }
 
 .wrapper--scrollable {
@@ -23,8 +31,8 @@
     text-align: left;
     font-weight: 600;
     color: var(--nemo-neutral-700, #5f6368);
-    background: var(--nemo-neutral-50, #f8f9fa);
-    border-bottom: 1px solid var(--nemo-neutral-200, #e8eaed);
+    background: color-mix(in srgb, var(--nemo-neutral-0, #ffffff) 14%, transparent);
+    border-bottom: 1px solid var(--nemo-glass-border, var(--nemo-neutral-200, #e8eaed));
     white-space: nowrap;
   }
 
@@ -63,7 +71,7 @@
 }
 
 .table tbody tr:hover {
-  background: var(--nemo-neutral-100, #f1f3f4);
+  background: color-mix(in srgb, var(--nemo-neutral-0, #ffffff) 12%, transparent);
 }
 
 .checkbox-cell {

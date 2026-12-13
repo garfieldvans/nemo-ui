@@ -1,3 +1,5 @@
+@use "../../styles/glass" as *;
+
 $alert-radius: var(--nemo-radius-md, 8px);
 $alert-padding: 12px 16px;
 $alert-gap: 12px;
@@ -11,26 +13,28 @@ $alert-gap: 12px;
   font-size: 14px;
   color: var(--nemo-neutral-900, #202124);
 
+  // Varian surface: kaca berwarna status (tint status + blur latar).
   &--surface {
+    @include glass-surface(var(--nemo-glass-surface, transparent), 24%);
     border-left: 4px solid var(--nemo-neutral-300, #dadce0);
 
     &.alert--success {
-      background: var(--nemo-surface-success, #f0fdf4);
+      background-color: color-mix(in srgb, var(--nemo-surface-success, #f0fdf4) 72%, transparent);
       border-left-color: var(--nemo-success, #34a853);
     }
 
     &.alert--info {
-      background: var(--nemo-primary-50, #e8f0fe);
+      background-color: color-mix(in srgb, var(--nemo-primary-50, #e8f0fe) 72%, transparent);
       border-left-color: var(--nemo-primary-500, #4285f4);
     }
 
     &.alert--warning {
-      background: var(--nemo-surface-warning, #fffef0);
+      background-color: color-mix(in srgb, var(--nemo-surface-warning, #fffef0) 72%, transparent);
       border-left-color: var(--nemo-warning, #fbbc04);
     }
 
     &.alert--error {
-      background: var(--nemo-surface-error, #fef7f7);
+      background-color: color-mix(in srgb, var(--nemo-surface-error, #fef7f7) 72%, transparent);
       border-left-color: var(--nemo-error, #ea4335);
     }
   }
@@ -39,6 +43,7 @@ $alert-gap: 12px;
     // neutral-0 mengikuti mode; bg *-fill dicampur CanvasText → kontras AA.
     color: var(--nemo-neutral-0, #ffffff);
     border-left: 4px solid transparent;
+    @include glass-sheen(26%);
 
     &.alert--success {
       background: var(--nemo-success-fill, #14803a);

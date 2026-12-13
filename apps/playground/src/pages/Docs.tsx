@@ -1,5 +1,5 @@
 import { FiMenu } from "react-icons/fi";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { CodeBlock } from "../components/CodeBlock";
 import { ComponentSearch } from "../components/ComponentSearch";
 import { PageToc, type TocItem } from "../components/PageToc";
@@ -11,7 +11,7 @@ import {
   searchComponents,
   getLocalizedComponentDocs,
 } from "../docs";
-import { Badge, Button, Chip, palette, Switch, useLocale, useTheme } from "@nemo-ui/ui";
+import { Badge, Button, Chip, Input, palette, Switch, useLocale, useTheme } from "@nemo-ui/ui";
 import { useSiteText } from "../i18n/siteText";
 import { Link } from "../router";
 
@@ -161,6 +161,18 @@ export function ThemePreview() {
   );
 }
 
+// Wallpaper demo tetap terang di dua mode. Token teks di dalam baris kontrol
+// dipaksa gelap supaya isi komponen tetap terbaca di mode gelap.
+const glassDemoVars = {
+  "--nemo-neutral-900": "#101012",
+  "--nemo-neutral-800": "#26262a",
+  "--nemo-neutral-700": "#3f3f46",
+  "--nemo-neutral-300": "rgb(255 255 255 / 0.55)",
+  "--nemo-primary-text": "#0a5bd0",
+  "--nemo-glass-surface": "color-mix(in srgb, #ffffff 26%, transparent)",
+  "--nemo-glass-border": "color-mix(in srgb, #ffffff 70%, transparent)",
+} as CSSProperties;
+
 export function GlassPreview() {
   const t = useSiteText();
   const sw = palette.glass.palette;
@@ -183,8 +195,19 @@ export function GlassPreview() {
         <div className="site-glass__card">
           <strong>{t.docsOverview.glassCardTitle}</strong>
           <p>{t.docsOverview.glassCardText}</p>
-          <div className="site-preview__row">
-            <Button>{t.docsOverview.themePreviewButton}</Button>
+          <div className="site-glass__controls" style={glassDemoVars}>
+            <Input
+              size="sm"
+              placeholder={t.docsOverview.glassControlPlaceholder}
+              aria-label={t.docsOverview.glassControlPlaceholder}
+            />
+            <Button size="sm">{t.docsOverview.themePreviewButton}</Button>
+            <Button size="sm" variant="outlined">
+              {t.docsOverview.themePreviewSecondary}
+            </Button>
+            <Chip color="neutral" variant="filled">
+              {t.docsOverview.glassControlChip}
+            </Chip>
             <Badge color="success">Success</Badge>
           </div>
         </div>

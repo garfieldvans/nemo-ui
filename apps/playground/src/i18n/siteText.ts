@@ -200,6 +200,8 @@ const enUS = {
     glassCardTitle: "Glass card",
     glassCardText:
       "This card is clear glass over sharp content. You can see the content through it, and the edge catches the light.",
+    glassControlPlaceholder: "Search",
+    glassControlChip: "Glass chip",
     nextSteps: "Next steps",
     gettingStartedTitle: "Getting started",
     gettingStartedText: "Install the package and mount ThemeProvider in your app.",
@@ -470,6 +472,8 @@ const idID: SiteText = {
     glassCardTitle: "Kartu Glass",
     glassCardText:
       "Kartu ini kaca bening di atas konten tajam. Isinya terlihat tembus kartu, dan tepinya menangkap cahaya.",
+    glassControlPlaceholder: "Cari",
+    glassControlChip: "Chip kaca",
     nextSteps: "Langkah berikutnya",
     gettingStartedTitle: "Memulai",
     gettingStartedText: "Install paket dan pasang ThemeProvider di aplikasi kamu.",
