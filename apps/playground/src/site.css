@@ -557,6 +557,59 @@ body {
   color: var(--site-subtle);
 }
 
+/* Pratinjau glass — demo palet glass. Gradasi biru sengaja dibuat agar
+   efek blur pada kartu kaca terlihat; di halaman polos efek ini hilang,
+   karena itu kartu glass hanya hidup di atas stage ini. */
+.site-glass {
+  margin: 18px 0 34px;
+  border: 1px solid var(--site-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--site-surface);
+}
+
+.site-glass__bar {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-canvas);
+  font-family: var(--site-mono);
+  font-size: 12px;
+  color: var(--site-subtle);
+}
+
+.site-glass__stage {
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.site-glass__card {
+  border-radius: 14px;
+  padding: 20px;
+  background: rgb(255 255 255 / 0.32);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow: 0 8px 24px rgb(12 74 110 / 0.18);
+  color: #0c4a6e;
+}
+
+.site-glass__card p {
+  margin: 6px 0 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-glass__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.site-glass__swatches .site-theme-swatch__text {
+  color: #0c4a6e;
+}
+
 .site-section {
   padding: 64px 0;
   border-bottom: 1px solid var(--site-border);

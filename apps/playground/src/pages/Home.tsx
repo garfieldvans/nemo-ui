@@ -7,7 +7,7 @@ import { getLocalizedDoc } from "../i18n/docsText";
 import { useSiteText } from "../i18n/siteText";
 import { Link } from "../router";
 import { UI_VERSION } from "../siteMeta";
-import { ThemePreview } from "./Docs";
+import { GlassPreview, ThemePreview } from "./Docs";
 
 const installSnippet = `pnpm add @nemo-ui/ui`;
 
@@ -172,6 +172,9 @@ export function Home() {
             </Link>
           </div>
           <ThemePreview />
+          <h3 className="site-h3">{t.docsOverview.glassTitle}</h3>
+          <p className="site-p">{t.docsOverview.glassText}</p>
+          <GlassPreview />
         </div>
       </section>
 

@@ -17,6 +17,22 @@ export const palette = {
       text: "ink",
     },
   },
+  glass: {
+    palette: {
+      frost: "#E0F2FE",
+      sky: "#7DD3FC",
+      glacier: "#0284C7",
+      deep: "#0C4A6E",
+      pearl: "#F0F9FF",
+    },
+    semantic: {
+      primary: "glacier",
+      secondary: "deep",
+      accent: "sky",
+      background: "frost",
+      text: "deep",
+    },
+  },
 } as const;
 
 // ---------------------------------------------------------------------------

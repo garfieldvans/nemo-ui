@@ -161,6 +161,45 @@ export function ThemePreview() {
   );
 }
 
+export function GlassPreview() {
+  const t = useSiteText();
+  const sw = palette.glass.palette;
+  return (
+    <div className="site-glass">
+      <div className="site-glass__bar">
+        <span>{t.docsOverview.glassPreviewTitle}</span>
+      </div>
+      <div
+        className="site-glass__stage"
+        style={{ background: `linear-gradient(135deg, ${sw.frost}, ${sw.sky} 45%, ${sw.pearl})` }}
+      >
+        <div className="site-glass__card">
+          <strong>{t.docsOverview.glassCardTitle}</strong>
+          <p>{t.docsOverview.glassCardText}</p>
+          <div className="site-preview__row">
+            <Button>{t.docsOverview.themePreviewButton}</Button>
+            <Badge color="success">Success</Badge>
+          </div>
+        </div>
+        <div className="site-glass__swatches">
+          {Object.entries(sw).map(([name, hex]) => (
+            <span key={name} className="site-theme-swatch">
+              <span
+                className="site-theme-swatch__chip"
+                style={{ background: hex as string }}
+                aria-hidden="true"
+              />
+              <span className="site-theme-swatch__text">
+                {name} <code>{hex as string}</code>
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function DocsOverview() {
   const t = useSiteText();
   return (
@@ -182,6 +221,12 @@ export function DocsOverview() {
             .
           </p>
           <ThemePreview />
+        </section>
+
+        <section aria-label={t.docsOverview.glassTitle}>
+          <h3 className="site-h3">{t.docsOverview.glassTitle}</h3>
+          <p className="site-p">{t.docsOverview.glassText}</p>
+          <GlassPreview />
         </section>
 
         <h2 className="site-h2">{t.docsOverview.whatsInside}</h2>
