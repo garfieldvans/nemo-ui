@@ -15,7 +15,6 @@ const enUS = {
     npmPackage: (version: string) => `npm package @nemo-ui/ui v${version}`,
     viewOnNpm: (version: string) => `View v${version} on npm`,
     localeGroup: "Component interface language",
-    themePalette: "Theme palette",
     lightMode: "Light mode",
     darkMode: "Dark mode",
     enableLight: "Switch to light mode",
@@ -117,7 +116,7 @@ const enUS = {
     metaComponents: (count: number) => `${count} components`,
     metaTypeScript: "TypeScript",
     metaLightDark: "Light & dark mode",
-    metaPalettes: "10 color palettes",
+    metaPalettes: "1 color palette",
     metaNpm: (version: string) => `v${version} on npm`,
     metaLicense: "MIT License",
     quickStartTitle: "Start in one minute",
@@ -134,8 +133,7 @@ const enUS = {
       `${count} components with complete API documentation and examples you can copy right away.`,
     seeFullList: "See the full list →",
     ctaTitle: "Try everything at once",
-    ctaLead:
-      "The playground renders every component live — switch the palette and mode from the header.",
+    ctaLead: "The playground renders every component live — switch the mode from the header.",
     previewTitle: "Live preview",
     emailLabel: "Work email",
     emailPlaceholder: "name@company.com",
@@ -226,19 +224,8 @@ const enUS = {
       "Use the same tokens in your own components so everything stays consistent when the mode or palette changes. Neutral values 300–900 are automatically inverted in dark mode.",
     palettesTitle: "Built-in palettes",
     palettesText:
-      "Ten palettes are available and can be switched from the picker in this documentation's header. The palette choice is stored in localStorage, as is the light/dark mode.",
-    palettes: [
-      "Monochrome — black, white, and grey, the default palette.",
-      "Sapphire — calm blue, the previous default palette.",
-      "Deep Sea — dark blue with cool accents.",
-      "Monochrome Red — neutral with a red accent.",
-      "Cinnamon — warm brown.",
-      "Mint — fresh green.",
-      "Cinnabar — vivid red.",
-      "Glaucous — greyish blue.",
-      "Lime — lime green.",
-      "Gunmetal — dark bluish grey.",
-    ],
+      "One palette is available: Monochrome. It uses black, white, and grey for the brand colors. Status colors stay separate. Error is red, warning is yellow, and success is green. The light/dark mode is stored in localStorage.",
+    palettes: ["Monochrome — black, white, and grey."],
     overrideTitle: "Per-app override",
     overrideTextA: "For your own brand color, pass a",
     overrideTextB:
@@ -260,7 +247,7 @@ const enUS = {
   },
   playground: {
     summary:
-      "Every Nemo UI component is rendered live on this page. Switch the palette and mode from the header to see how they react, then copy code from the Code tab on each example. Use the sidebar search or component list to jump to a specific component.",
+      "Every Nemo UI component is rendered live on this page. Switch the mode from the header to see how they react, then copy code from the Code tab on each example. Use the sidebar search or component list to jump to a specific component.",
     readApi: "Read the API →",
   },
 };
@@ -277,7 +264,6 @@ const idID: SiteText = {
     npmPackage: (version) => `Paket npm @nemo-ui/ui v${version}`,
     viewOnNpm: (version) => `Lihat v${version} di npm`,
     localeGroup: "Bahasa antarmuka komponen",
-    themePalette: "Palet tema",
     lightMode: "Mode terang",
     darkMode: "Mode gelap",
     enableLight: "Aktifkan mode terang",
@@ -379,7 +365,7 @@ const idID: SiteText = {
     metaComponents: (count) => `${count} komponen`,
     metaTypeScript: "TypeScript",
     metaLightDark: "Mode terang & gelap",
-    metaPalettes: "10 palet warna",
+    metaPalettes: "1 palet warna",
     metaNpm: (version) => `v${version} di npm`,
     metaLicense: "Lisensi MIT",
     quickStartTitle: "Mulai dalam satu menit",
@@ -396,8 +382,7 @@ const idID: SiteText = {
       `${count} komponen dengan dokumentasi API lengkap dan contoh yang bisa langsung disalin.`,
     seeFullList: "Lihat daftar lengkap →",
     ctaTitle: "Coba semuanya sekaligus",
-    ctaLead:
-      "Playground menampilkan setiap komponen dalam keadaan hidup — ganti palet dan mode dari header.",
+    ctaLead: "Playground menampilkan setiap komponen dalam keadaan hidup — ganti mode dari header.",
     previewTitle: "Pratinjau langsung",
     emailLabel: "Email kerja",
     emailPlaceholder: "nama@perusahaan.com",
@@ -488,19 +473,8 @@ const idID: SiteText = {
       "Gunakan token yang sama di komponen buatanmu supaya tetap konsisten saat mode atau palet berganti. Nilai neutral 300–900 otomatis dibalik pada mode gelap.",
     palettesTitle: "Palet bawaan",
     palettesText:
-      "Sepuluh palet tersedia dan bisa diganti dari pemilih di header dokumentasi ini. Pilihan palet disimpan di localStorage, begitu juga mode terang/gelap.",
-    palettes: [
-      "Monochrome — hitam, putih, dan abu, palet default.",
-      "Sapphire — biru tenang, palet default sebelumnya.",
-      "Deep Sea — biru gelap dengan aksen dingin.",
-      "Monochrome Red — netral dengan aksen merah.",
-      "Cinnamon — cokelat hangat.",
-      "Mint — hijau segar.",
-      "Cinnabar — merah menyala.",
-      "Glaucous — biru keabu-abuan.",
-      "Lime — hijau limau.",
-      "Gunmetal — abu-abu gelap kebiruan.",
-    ],
+      "Satu palet tersedia: Monochrome. Palet ini memakai hitam, putih, dan abu untuk warna brand. Warna status tetap terpisah. Error merah, warning kuning, dan success hijau. Mode terang/gelap disimpan di localStorage.",
+    palettes: ["Monochrome — hitam, putih, dan abu."],
     overrideTitle: "Override per aplikasi",
     overrideTextA: "Untuk warna brand sendiri, kirim objek",
     overrideTextB:
@@ -522,7 +496,7 @@ const idID: SiteText = {
   },
   playground: {
     summary:
-      "Setiap komponen Nemo UI dirender langsung di halaman ini. Ganti palet dan mode dari header untuk melihat reaksinya, lalu salin kode dari tab Kode pada tiap contoh. Pakai pencarian atau daftar komponen di sidebar untuk melompat ke komponen tertentu.",
+      "Setiap komponen Nemo UI dirender langsung di halaman ini. Ganti mode dari header untuk melihat reaksinya, lalu salin kode dari tab Kode pada tiap contoh. Pakai pencarian atau daftar komponen di sidebar untuk melompat ke komponen tertentu.",
     readApi: "Baca API →",
   },
 };

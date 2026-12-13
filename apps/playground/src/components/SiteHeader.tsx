@@ -1,25 +1,10 @@
 import { FiGithub, FiMoon, FiSun } from "react-icons/fi";
-import {
-  primaryColor,
-  Select,
-  themeNames,
-  useLocale,
-  useTheme,
-  type Locale,
-  type ThemeName,
-} from "@nemo-ui/ui";
+import { useLocale, useTheme, type Locale } from "@nemo-ui/ui";
 import { Link, useRoute } from "../router";
 import { useSiteText } from "../i18n/siteText";
 import { NPM_URL, REPO_URL, UI_VERSION } from "../siteMeta";
-import { themeLabels } from "../themeLabels";
 
-export function SiteHeader({
-  themeName,
-  onThemeChange,
-}: {
-  themeName: ThemeName;
-  onThemeChange: (name: ThemeName) => void;
-}) {
+export function SiteHeader() {
   const path = useRoute();
   const { mode, setMode } = useTheme();
   const { locale, setLocale } = useLocale();
@@ -88,28 +73,6 @@ export function SiteHeader({
               </button>
             ))}
           </div>
-          <div className="site-palette">
-            <span
-              className="site-palette__dot"
-              style={{ background: primaryColor(themeName) }}
-              aria-hidden="true"
-            />
-            <Select
-              className="site-palette__select"
-              label={t.nav.themePalette}
-              options={themeNames.map((name) => ({
-                value: name,
-                label: themeLabels[name],
-              }))}
-              value={themeName}
-              onChange={(value) => onThemeChange(value as ThemeName)}
-              size="sm"
-              variant="outlined"
-              clearable={false}
-              placeholder={t.nav.themePalette}
-            />
-          </div>
-
           <button
             type="button"
             className="site-icon-button"
