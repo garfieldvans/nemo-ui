@@ -33,7 +33,7 @@ export function Portal({ children }: { children: ReactNode }) {
     };
   }, [portalNode]);
 
-  const cssVars = useMemo(() => toCssVarMap(theme), [theme]);
+  const cssVars = useMemo(() => toCssVarMap(theme, "nemo", mode), [theme, mode]);
 
   if (!portalNode) return null;
 

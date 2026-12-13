@@ -103,7 +103,7 @@ export function ThemeProvider({
     return themeOverride ? deepMerge(base, themeOverride) : base;
   }, [mode, themeOverride]);
 
-  const cssVars = useMemo(() => toCssVarMap(mergedTheme), [mergedTheme]);
+  const cssVars = useMemo(() => toCssVarMap(mergedTheme, "nemo", mode), [mergedTheme, mode]);
 
   const value = useMemo<ThemeContextValue>(
     () => ({ theme: mergedTheme, mode, setMode }),

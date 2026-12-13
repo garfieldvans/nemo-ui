@@ -167,7 +167,11 @@ function flatten(obj: Record<string, unknown>, prefix: string, out: CssVarMap): 
   }
 }
 
-export function toCssVarMap(tokens: ThemeTokens, namespace = "nemo"): CssVarMap {
+export function toCssVarMap(
+  tokens: ThemeTokens,
+  namespace = "nemo",
+  mode: ThemeMode = "light",
+): CssVarMap {
   const map: CssVarMap = {};
 
   // colors
@@ -185,9 +189,15 @@ export function toCssVarMap(tokens: ThemeTokens, namespace = "nemo"): CssVarMap 
   //   CanvasText supaya kontras AA di KEDUA mode (warna brand murni sering
   //   gagal, mis. kuning 1.6:1 di atas putih).
   // - `*-fill` : bg elemen filled yang berteks neutral-0 (putih di light,
-  //   gelap di dark) — dicampur 78% ke CanvasText supaya teks kontras.
+  //   gelap di dark) — dicampur 65% ke CanvasText supaya teks kontras.
+  //   Pengecualian: fill brand (primary & secondary) di mode gelap dibuat
+  //   putih murni, jadi teksnya perlu gelap (neutral-0 di dark = #050505).
+  //   Fill status (success/warning/error/info) tetap berwarna di dua mode.
   const textTone = (hex: string, pct = 60) => `color-mix(in srgb, ${hex} ${pct}%, CanvasText)`;
-  const fillTone = (hex: string) => `color-mix(in srgb, ${hex} 65%, CanvasText)`;
+  const fillTone = (hex: string, name: string) =>
+    mode === "dark" && (name === "primary" || name === "secondary")
+      ? "#FFFFFF"
+      : `color-mix(in srgb, ${hex} 65%, CanvasText)`;
   const tones: Array<[string, string, number?]> = [
     ["primary", tokens.colors.primary["500"]],
     ["secondary", tokens.colors.secondary["500"]],
@@ -200,7 +210,7 @@ export function toCssVarMap(tokens: ThemeTokens, namespace = "nemo"): CssVarMap 
   ];
   for (const [name, hex, pct] of tones) {
     map[`--${namespace}-${name}-text`] = textTone(hex, pct);
-    map[`--${namespace}-${name}-fill`] = fillTone(hex);
+    map[`--${namespace}-${name}-fill`] = fillTone(hex, name);
   }
 
   // spacing

@@ -70,8 +70,9 @@ function renderDeclarations(
   keys: string[],
   indent: string,
   referenceTones: boolean,
+  mode?: "light" | "dark",
 ): string {
-  const map = toCssVarMap(tokens);
+  const map = mode ? toCssVarMap(tokens, "nemo", mode) : toCssVarMap(tokens);
   const lines: string[] = [];
   let section = "";
 
@@ -92,7 +93,7 @@ function renderDeclarations(
 /** Hanya token yang benar-benar berbeda dari tema terang. */
 function changedKeys(): string[] {
   const light = toCssVarMap(defaultTheme);
-  const dark = toCssVarMap(darkTheme);
+  const dark = toCssVarMap(darkTheme, "nemo", "dark");
   return Object.keys(light).filter((key) => dark[key]?.toLowerCase() !== light[key].toLowerCase());
 }
 
@@ -104,11 +105,11 @@ export function generateThemesScss(): string {
 
   color-scheme: light;`;
 
-  const darkBlock = `${renderDeclarations(darkTheme, darkKeys, "  ", false)}
+  const darkBlock = `${renderDeclarations(darkTheme, darkKeys, "  ", false, "dark")}
 
   color-scheme: dark;`;
 
-  const mediaBlock = `${renderDeclarations(darkTheme, darkKeys, "    ", false)}
+  const mediaBlock = `${renderDeclarations(darkTheme, darkKeys, "    ", false, "dark")}
 
     color-scheme: dark;`;
 
