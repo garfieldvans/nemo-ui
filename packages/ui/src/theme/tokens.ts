@@ -100,10 +100,10 @@ export const defaultTheme: ThemeTokens = {
   // mode gelap jadi kaca abu gelap. Palet Glass menimpa tint/blur lewat
   // `toThemeOverride()`.
   glass: {
-    blur: "14px",
-    saturate: "1.4",
+    blur: "20px",
+    saturate: "1.6",
     tint: "#FFFFFF",
-    surfaceOpacity: 42,
+    surfaceOpacity: 28,
     border: "#FFFFFF",
   },
   fontFamily,
@@ -263,7 +263,8 @@ export function toCssVarMap(
   map[`--${namespace}-glass-filter`] = `blur(${glass.blur}) saturate(${glass.saturate})`;
   map[`--${namespace}-glass-surface`] =
     `color-mix(in srgb, ${glass.tint} ${glassSurfacePct}%, transparent)`;
-  map[`--${namespace}-glass-border`] = `color-mix(in srgb, ${glass.border} 55%, transparent)`;
+  map[`--${namespace}-glass-border`] = `color-mix(in srgb, ${glass.border} 70%, transparent)`;
+  map[`--${namespace}-glass-highlight`] = `color-mix(in srgb, ${glass.border} 90%, transparent)`;
 
   // font family
   map[`--${namespace}-font-family`] = tokens.fontFamily;

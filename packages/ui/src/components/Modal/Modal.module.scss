@@ -18,11 +18,13 @@ $modal-screen-padding: 16px;
   width: 100%;
   max-height: calc(100vh - ($modal-screen-padding * 2));
   background: var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff));
-  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
-  backdrop-filter: var(--nemo-glass-filter, blur(14px) saturate(1.4));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(20px) saturate(1.6));
+  backdrop-filter: var(--nemo-glass-filter, blur(20px) saturate(1.6));
   border: 1px solid var(--nemo-glass-border, var(--nemo-neutral-200, #e8eaed));
   border-radius: var(--nemo-radius-lg, 12px);
-  box-shadow: var(--nemo-shadow-xl, 0 20px 25px rgba(0, 0, 0, 0.1));
+  box-shadow:
+    inset 0 1px 0 var(--nemo-glass-highlight, rgba(255, 255, 255, 0.9)),
+    var(--nemo-shadow-xl, 0 20px 25px rgba(0, 0, 0, 0.1));
   color: var(--nemo-neutral-900, #202124);
   outline: none;
   overflow: hidden;
