@@ -109,8 +109,8 @@ body {
   height: var(--site-header-h);
   border-bottom: 1px solid var(--site-border);
   background: color-mix(in srgb, var(--site-surface) 88%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
+  backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
 }
 
 .site-header__inner {
@@ -596,9 +596,9 @@ body {
   color: var(--site-subtle);
 }
 
-/* Pratinjau glass — demo palet glass ala iPhone/iOS: kartu kaca putih susu
-   buram di atas konten sibuk (bentuk & garis teks abu). Blur kartu terlihat
-   karena konten di belakangnya tajam — seperti toolbar iOS di atas daftar. */
+/* Pratinjau glass — demo Liquid Glass: kartu kaca bening di atas konten
+   tajam. Isi di belakang tembus dan warnanya terlihat lebih kaya; tepi
+   atas menyala dan ada kilau diagonal tipis, seperti kaca Apple. */
 .site-glass {
   margin: 18px 0 34px;
   border: 1px solid var(--site-border);
@@ -625,8 +625,8 @@ body {
   background: var(--nemo-neutral-100, #e5e5e5);
 }
 
-/* Konten tajam di belakang kartu: lingkaran + baris teks abu yang hanya
-   terbaca buram lewat kaca — persis efek frosted iOS. */
+/* Konten tajam di belakang kartu: lingkaran abu + baris teks. Lewat kaca
+   bening isinya tetap terbaca, hanya lebih jernih dan warnanya lebih kaya. */
 .site-glass__underlay {
   position: absolute;
   inset: 0;
@@ -688,15 +688,22 @@ body {
 }
 
 .site-glass__card {
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 20px;
-  background: var(--nemo-glass-surface, rgb(255 255 255 / 0.62));
-  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
-  backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
-  border: 1px solid var(--nemo-glass-border, rgb(255 255 255 / 0.7));
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--nemo-glass-highlight, rgb(255 255 255 / 0.9)) 35%, transparent) 0%,
+      transparent 45%
+    ),
+    var(--nemo-glass-surface, rgb(255 255 255 / 0.24));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
+  backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
+  border: 1px solid var(--nemo-glass-border, rgb(255 255 255 / 0.85));
   box-shadow:
     0 8px 24px rgb(0 0 0 / 0.14),
-    inset 0 1px 0 var(--nemo-glass-highlight, rgb(255 255 255 / 0.9));
+    inset 0 1px 0 var(--nemo-glass-highlight, rgb(255 255 255 / 0.9)),
+    inset 0 -1px 0 rgb(255 255 255 / 0.35);
   color: var(--nemo-neutral-900, #171717);
   position: relative;
 }

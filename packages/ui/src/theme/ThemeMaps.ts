@@ -17,9 +17,9 @@ export const palette = {
       text: "ink",
     },
   },
-  // Glass ala iPhone/iOS (frosted toolbar): abu terang netral, kaca putih
-  // susu buram di atas konten. Bukan biru laut --- warna brand tetap netral,
-  // bedanya dari Monochrome ada di permukaan kaca yang translucent + blur.
+  // Liquid Glass (Apple): kaca bening abu netral. Tint nyaris tak
+  // terlihat, isi di belakang tembus dengan saturasi naik, tepi menyala.
+  // Warna brand tetap netral seperti Monochrome; bedanya ada di kaca.
   glass: {
     palette: {
       mist: "#F2F2F7",
@@ -36,11 +36,11 @@ export const palette = {
       text: "ink",
     },
     glass: {
-      blur: "18px",
-      saturate: "1.8",
-      // Tint putih susu: permukaan kaca iOS dominan putih translusen.
+      blur: "10px",
+      saturate: "1.55",
+      // Tint sangat tipis: Liquid Glass hampir tanpa warna sendiri.
       tint: "#FFFFFF",
-      surfaceOpacity: 62,
+      surfaceOpacity: 24,
       border: "#FFFFFF",
     },
   },

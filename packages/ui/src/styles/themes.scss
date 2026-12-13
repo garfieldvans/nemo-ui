@@ -118,11 +118,11 @@
   --nemo-opacity-pressed: 0.8;
 
   // Other
-  --nemo-glass-blur: 18px;
-  --nemo-glass-saturate: 1.8;
-  --nemo-glass-filter: blur(18px) saturate(1.8);
-  --nemo-glass-surface: color-mix(in srgb, #ffffff 62%, transparent);
-  --nemo-glass-border: color-mix(in srgb, #ffffff 70%, transparent);
+  --nemo-glass-blur: 10px;
+  --nemo-glass-saturate: 1.55;
+  --nemo-glass-filter: blur(10px) saturate(1.55) brightness(1.06);
+  --nemo-glass-surface: color-mix(in srgb, #ffffff 24%, transparent);
+  --nemo-glass-border: color-mix(in srgb, #ffffff 85%, transparent);
   --nemo-glass-highlight: color-mix(in srgb, #ffffff 90%, transparent);
 
   // Typography
@@ -179,7 +179,7 @@
   --nemo-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.5);
 
   // Other
-  --nemo-glass-surface: color-mix(in srgb, #ffffff 28%, transparent);
+  --nemo-glass-surface: color-mix(in srgb, #ffffff 11%, transparent);
 
   color-scheme: dark;
 }
@@ -232,7 +232,7 @@
     --nemo-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.5);
 
     // Other
-    --nemo-glass-surface: color-mix(in srgb, #ffffff 28%, transparent);
+    --nemo-glass-surface: color-mix(in srgb, #ffffff 11%, transparent);
 
     color-scheme: dark;
   }

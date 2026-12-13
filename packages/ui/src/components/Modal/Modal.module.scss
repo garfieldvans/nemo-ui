@@ -18,8 +18,8 @@ $modal-screen-padding: 16px;
   width: 100%;
   max-height: calc(100vh - ($modal-screen-padding * 2));
   background: var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff));
-  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
-  backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
+  backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
   border: 1px solid var(--nemo-glass-border, var(--nemo-neutral-200, #e8eaed));
   border-radius: var(--nemo-radius-lg, 12px);
   box-shadow:

@@ -297,8 +297,8 @@ $datepicker-transition: all 0.2s ease;
   width: $calendar-width;
   padding: 8px;
   background: var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff));
-  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
-  backdrop-filter: var(--nemo-glass-filter, blur(18px) saturate(1.8));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
+  backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
   border: 1px solid var(--nemo-glass-border, var(--nemo-neutral-200, #e8eaed));
   border-radius: var(--nemo-radius-md, 8px);
   box-shadow:

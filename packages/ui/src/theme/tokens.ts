@@ -96,14 +96,15 @@ export const defaultTheme: ThemeTokens = {
   radius: { ...radius },
   shadows: { ...shadows },
   opacity: { ...opacity },
-  // Kaca default: iOS-style frosted glass — putih susu translusen berat
-  // di mode terang, abu gelap translusen di mode gelap. Palet Glass
-  // menimpa tint/blur lewat `toThemeOverride()`.
+  // Liquid Glass (Apple): kaca bening, bukan kabut putih. Tint sangat
+  // tipis supaya isi di belakang tetap terlihat dan warnanya ikut naik,
+  // blur ringan, dan tepi menyala oleh highlight. Refraksi asli tidak
+  // bisa ditiru backdrop-filter browser, jadi ini pendekatan terdekatnya.
   glass: {
-    blur: "18px",
-    saturate: "1.8",
+    blur: "10px",
+    saturate: "1.55",
     tint: "#FFFFFF",
-    surfaceOpacity: 62,
+    surfaceOpacity: 24,
     border: "#FFFFFF",
   },
   fontFamily,
@@ -260,10 +261,11 @@ export function toCssVarMap(
     mode === "dark" ? Math.round(glass.surfaceOpacity * 0.45) : glass.surfaceOpacity;
   map[`--${namespace}-glass-blur`] = glass.blur;
   map[`--${namespace}-glass-saturate`] = glass.saturate;
-  map[`--${namespace}-glass-filter`] = `blur(${glass.blur}) saturate(${glass.saturate})`;
+  map[`--${namespace}-glass-filter`] =
+    `blur(${glass.blur}) saturate(${glass.saturate}) brightness(1.06)`;
   map[`--${namespace}-glass-surface`] =
     `color-mix(in srgb, ${glass.tint} ${glassSurfacePct}%, transparent)`;
-  map[`--${namespace}-glass-border`] = `color-mix(in srgb, ${glass.border} 70%, transparent)`;
+  map[`--${namespace}-glass-border`] = `color-mix(in srgb, ${glass.border} 85%, transparent)`;
   map[`--${namespace}-glass-highlight`] = `color-mix(in srgb, ${glass.border} 90%, transparent)`;
 
   // font family
