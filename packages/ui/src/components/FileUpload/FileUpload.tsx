@@ -1,104 +1,10 @@
+import { FiAlertCircle, FiCheck, FiFile, FiUpload, FiX } from "react-icons/fi";
 import { useEffect, useId, useRef, useState, forwardRef, useImperativeHandle } from "react";
 import styles from "./FileUpload.module.scss";
 
 import type { FileUploadProps, FileUploadRejection, FileUploadRef } from "./FileUpload.types";
 import { clsx } from "../../utils/clsx";
-
-function UploadIcon() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="17 8 12 3 7 8" />
-      <line x1="12" y1="3" x2="12" y2="15" />
-    </svg>
-  );
-}
-
-function FileIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <polyline points="14 2 14 8 20 8" />
-    </svg>
-  );
-}
-
-function RemoveIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
-
-function AlertIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <line x1="12" y1="8" x2="12" y2="12.5" />
-      <line x1="12" y1="16" x2="12" y2="16" />
-    </svg>
-  );
-}
+import { useLocale } from "../../i18n/LocaleContext";
 
 function formatSize(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
@@ -141,7 +47,7 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
       maxFiles,
       disabled = false,
       fullWidth = true,
-      dropText = "Tarik file ke sini atau klik untuk memilih",
+      dropText,
       hint,
       value,
       defaultValue,
@@ -156,6 +62,7 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
     },
     ref,
   ) => {
+    const { t } = useLocale();
     const inputRef = useRef<HTMLInputElement>(null);
     const zoneRef = useRef<HTMLDivElement>(null);
     const dragDepth = useRef(0);
@@ -341,9 +248,9 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
           onDrop={handleDrop}
         >
           <span className={styles["dropzone-icon"]}>
-            <UploadIcon />
+            <FiUpload size={24} aria-hidden="true" />
           </span>
-          <span className={styles["dropzone-text"]}>{dropText}</span>
+          <span className={styles["dropzone-text"]}>{dropText ?? t.dropText}</span>
           {hint && <span className={styles["dropzone-hint"]}>{hint}</span>}
         </div>
 
@@ -356,8 +263,8 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
               const progress = Math.min(100, Math.max(0, Math.round(itemState?.progress ?? 0)));
               const statusLabel =
                 status === "uploading"
-                  ? `Mengunggah ${progress}%`
-                  : (itemState?.message ?? (status === "success" ? "Selesai" : "Gagal diunggah"));
+                  ? t.uploadProgress(progress)
+                  : (itemState?.message ?? (status === "success" ? t.uploadDone : t.uploadFailed));
 
               return (
                 <li
@@ -366,7 +273,7 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
                   aria-busy={uploading || undefined}
                 >
                   <span className={styles["file-icon"]}>
-                    <FileIcon />
+                    <FiFile size={18} aria-hidden="true" />
                   </span>
                   <span className={styles["file-info"]}>
                     <span className={styles["file-name"]}>{file.name}</span>
@@ -375,7 +282,7 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
                       <span
                         className={styles["file-progress"]}
                         role="progressbar"
-                        aria-label={`Progres unggah ${file.name}`}
+                        aria-label={t.uploadProgressLabel(file.name)}
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-valuenow={progress}
@@ -407,20 +314,20 @@ export const FileUpload = forwardRef<FileUploadRef, FileUploadProps>(
                       {uploading ? (
                         <span className={styles["file-spinner"]} />
                       ) : status === "success" ? (
-                        <CheckIcon />
+                        <FiCheck size={16} strokeWidth={2.5} aria-hidden="true" />
                       ) : (
-                        <AlertIcon />
+                        <FiAlertCircle size={16} strokeWidth={2.5} aria-hidden="true" />
                       )}
                     </span>
                   )}
                   <button
                     type="button"
                     className={styles["file-remove"]}
-                    aria-label={`Hapus ${file.name}`}
+                    aria-label={t.removeFile(file.name)}
                     disabled={disabled || uploading}
                     onClick={() => removeFile(index)}
                   >
-                    <RemoveIcon />
+                    <FiX size={14} aria-hidden="true" />
                   </button>
                 </li>
               );

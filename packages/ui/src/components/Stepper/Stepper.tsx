@@ -1,26 +1,9 @@
+import { FiCheck } from "react-icons/fi";
 import { useCallback, useState } from "react";
 import styles from "./Stepper.module.scss";
 
 import type { StepperProps, StepperStepStatus } from "./Stepper.types";
 import { clsx } from "../../utils/clsx";
-
-function CheckIcon() {
-  return (
-    <svg
-      width={14}
-      height={14}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
 
 export function Stepper({
   steps,
@@ -63,7 +46,7 @@ export function Stepper({
         const marker = (
           <>
             {isComplete ? (
-              <CheckIcon />
+              <FiCheck size={14} strokeWidth={2.5} aria-hidden="true" />
             ) : status === "error" ? (
               <span aria-hidden="true">!</span>
             ) : (

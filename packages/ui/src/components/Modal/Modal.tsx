@@ -7,6 +7,7 @@ import { CloseIcon } from "../internal/icons";
 import { Portal } from "../internal/Portal";
 import { useFocusTrap } from "../internal/useFocusTrap";
 import { useScrollLock } from "../internal/useScrollLock";
+import { useLocale } from "../../i18n/LocaleContext";
 
 export function Modal({
   open,
@@ -27,6 +28,7 @@ export function Modal({
   // dari sisi komponen.
   //
   // Portal + focus trap + scroll lock diterapkan saat `open` aktif.
+  const { t } = useLocale();
   const baseId = useId().replace(/:/g, "");
   const titleId = `${baseId}-title`;
   const descId = `${baseId}-desc`;
@@ -74,7 +76,7 @@ export function Modal({
                   </p>
                 )}
               </div>
-              <button type="button" className={styles.close} onClick={close} aria-label="Tutup">
+              <button type="button" className={styles.close} onClick={close} aria-label={t.close}>
                 <CloseIcon size={16} />
               </button>
             </header>

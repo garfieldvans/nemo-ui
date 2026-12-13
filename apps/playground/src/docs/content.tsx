@@ -1,3 +1,4 @@
+import { FiPlus, FiTrash2 } from "react-icons/fi";
 import { useState } from "react";
 
 import {
@@ -19,35 +20,9 @@ import {
 } from "@nemo-ui/ui";
 import type { ComponentDoc } from "./types";
 
-const plusIcon = (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M12 5v14M5 12h14" />
-  </svg>
-);
+const plusIcon = <FiPlus aria-hidden="true" />;
 
-const trashIcon = (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M3 6h18" />
-    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-  </svg>
-);
+const trashIcon = <FiTrash2 aria-hidden="true" />;
 
 type Member = { nama: string; peran: string; status: string };
 

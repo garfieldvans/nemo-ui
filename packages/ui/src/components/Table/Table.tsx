@@ -1,3 +1,4 @@
+import { FiChevronDown } from "react-icons/fi";
 import { useMemo, useState } from "react";
 
 import styles from "./Table.module.scss";
@@ -6,6 +7,7 @@ import type { TableColumn, TableProps, TableSortState } from "./Table.types";
 import { clsx } from "../../utils/clsx";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { Pagination } from "../Pagination/Pagination";
+import { useLocale } from "../../i18n/LocaleContext";
 
 function defaultCell<T>(row: T, key: string): React.ReactNode {
   const value = (row as Record<string, unknown>)[key];
@@ -52,6 +54,7 @@ export function Table<T>({
   className,
   style,
 }: TableProps<T>) {
+  const { t } = useLocale();
   const [internalSort, setInternalSort] = useState<TableSortState | null>(defaultSort ?? null);
   const [internalSelected, setInternalSelected] = useState<string[]>(defaultSelectedKeys ?? []);
   const [internalPage, setInternalPage] = useState(pagination?.defaultPage ?? 1);
@@ -165,7 +168,7 @@ export function Table<T>({
                     indeterminate={!allSelected && someSelected}
                     disabled={pageData.length === 0}
                     onChange={toggleAll}
-                    aria-label="Pilih semua baris"
+                    aria-label={t.selectAllRows}
                   />
                 </th>
               )}
@@ -190,24 +193,15 @@ export function Table<T>({
                         onClick={() => handleSort(col.key)}
                       >
                         {col.header}
-                        <svg
+                        <FiChevronDown
                           className={clsx(
                             styles["sort-icon"],
                             active && styles["sort-icon--active"],
                             active && sort.direction === "asc" && styles["sort-icon--asc"],
                           )}
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+                          size={14}
                           aria-hidden="true"
-                        >
-                          <polyline points="6 9 12 15 18 9" />
-                        </svg>
+                        />
                       </button>
                     ) : (
                       col.header
@@ -236,7 +230,7 @@ export function Table<T>({
                           size="sm"
                           checked={selected}
                           onChange={() => toggleRow(key)}
-                          aria-label={`Pilih baris ${key}`}
+                          aria-label={t.selectRow(key)}
                         />
                       </td>
                     )}
@@ -257,8 +251,8 @@ export function Table<T>({
         <div className={styles["pagination"]}>
           <span className={styles["pagination-info"]}>
             {totalRows !== undefined
-              ? `${totalRows} baris · halaman ${currentPage} dari ${pageCount}`
-              : `Halaman ${currentPage} dari ${pageCount}`}
+              ? t.rowsOnPage(totalRows, currentPage, pageCount)
+              : t.pageOf(currentPage, pageCount)}
           </span>
           <Pagination
             page={currentPage}

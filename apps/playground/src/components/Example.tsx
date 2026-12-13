@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { DocExample } from "../docs/types";
+import { useSiteText } from "../i18n/siteText";
 import { CodeBlock } from "./CodeBlock";
 
 type ExampleTab = "preview" | "code";
@@ -13,6 +14,7 @@ export function Example({
   idPrefix?: string;
 }) {
   const [tab, setTab] = useState<ExampleTab>("preview");
+  const t = useSiteText();
   const anchorId = idPrefix ? `${idPrefix}-${example.id}` : example.id;
   const panelId = `example-${anchorId}-panel`;
 
@@ -27,7 +29,7 @@ export function Example({
           aria-controls={panelId}
           onClick={() => setTab("preview")}
         >
-          Pratinjau
+          {t.example.preview}
         </button>
         <button
           type="button"
@@ -37,7 +39,7 @@ export function Example({
           aria-controls={panelId}
           onClick={() => setTab("code")}
         >
-          Kode
+          {t.example.code}
         </button>
         <span className="site-example__spacer" />
       </div>

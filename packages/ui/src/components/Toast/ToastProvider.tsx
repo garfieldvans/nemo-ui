@@ -4,6 +4,7 @@ import styles from "./Toast.module.scss";
 import { clsx } from "../../utils/clsx";
 import { CloseIcon, ToneIcon } from "../internal/icons";
 import { Portal } from "../internal/Portal";
+import { useLocale } from "../../i18n/LocaleContext";
 import type { ToastContextValue, ToastItem, ToastOptions, ToastProviderProps } from "./Toast.types";
 
 export const ToastContext = createContext<ToastContextValue | null>(null);
@@ -24,6 +25,7 @@ export function ToastProvider({
   maxToasts = 5,
   queue = false,
 }: ToastProviderProps) {
+  const { t } = useLocale();
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const dismiss = useCallback((id: string) => {
@@ -81,7 +83,7 @@ export function ToastProvider({
         <div
           className={clsx(styles.viewport, styles[`viewport--${placement}`])}
           role="region"
-          aria-label="Notifikasi"
+          aria-label={t.notifications}
           aria-live="polite"
           aria-relevant="additions"
         >
@@ -95,6 +97,7 @@ export function ToastProvider({
 }
 
 function ToastView({ item, onDismiss }: { item: ToastItem; onDismiss: (id: string) => void }) {
+  const { t } = useLocale();
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const duration = item.duration ?? DEFAULT_DURATION;
@@ -140,7 +143,7 @@ function ToastView({ item, onDismiss }: { item: ToastItem; onDismiss: (id: strin
           type="button"
           className={styles["toast-close"]}
           onClick={() => onDismiss(item.id)}
-          aria-label="Tutup notifikasi"
+          aria-label={t.closeNotification}
         >
           <CloseIcon size={16} />
         </button>

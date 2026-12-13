@@ -1,13 +1,10 @@
 import type { DatePickerFormat, DatePickerRange } from "./DatePicker.types";
 
-export const WEEKDAY_SHORT = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
-
-const monthFormatter = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" });
-const dateFormatter = new Intl.DateTimeFormat("id-ID", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
+const weekdayFormatter = (locale: string) => new Intl.DateTimeFormat(locale, { weekday: "short" });
+const monthFormatter = (locale: string) =>
+  new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
+const dateFormatter = (locale: string) =>
+  new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" });
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -106,16 +103,27 @@ export function buildMonthMatrix(viewMonth: Date, weekStartsOn: 0 | 1): Date[] {
   return Array.from({ length: 42 }, (_, index) => addDays(start, index));
 }
 
-export function weekdayLabels(weekStartsOn: 0 | 1): string[] {
-  return Array.from({ length: 7 }, (_, index) => WEEKDAY_SHORT[(index + weekStartsOn) % 7]);
+export function weekdayLabels(weekStartsOn: 0 | 1, locale = "en-US"): string[] {
+  const formatter = weekdayFormatter(locale);
+  // 2024-01-07 adalah Minggu; urutan mulai dari hari pertama minggu terpilih.
+  const sunday = new Date(2024, 0, 7);
+  return Array.from({ length: 7 }, (_, index) =>
+    formatter.format(
+      new Date(
+        sunday.getFullYear(),
+        sunday.getMonth(),
+        sunday.getDate() + ((index + weekStartsOn) % 7),
+      ),
+    ),
+  );
 }
 
-export function formatMonthLabel(date: Date): string {
+export function formatMonthLabel(date: Date, locale = "en-US"): string {
   // id-ID menghasilkan huruf kecil ("januari 2026") — kapitalkan bulan pertama.
-  const label = monthFormatter.format(date);
+  const label = monthFormatter(locale).format(date);
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-export function formatLongDate(date: Date): string {
-  return dateFormatter.format(date);
+export function formatLongDate(date: Date, locale = "en-US"): string {
+  return dateFormatter(locale).format(date);
 }

@@ -1,3 +1,6 @@
+import { FiSearch, FiX } from "react-icons/fi";
+import { useSiteText } from "../i18n/siteText";
+
 export function ComponentSearch({
   value,
   onChange,
@@ -8,27 +11,15 @@ export function ComponentSearch({
   /** Class tambahan untuk mengatur lebar/posisi. */
   className?: string;
 }) {
+  const t = useSiteText();
   return (
     <div className={className ? `site-search ${className}` : "site-search"}>
-      <svg
-        className="site-search__icon"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        aria-hidden="true"
-      >
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" />
-      </svg>
+      <FiSearch className="site-search__icon" size={14} aria-hidden="true" />
       <input
         type="search"
         className="site-search__input"
-        placeholder="Cari komponen…"
-        aria-label="Cari komponen"
+        placeholder={t.search.placeholder}
+        aria-label={t.search.label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
@@ -37,10 +28,10 @@ export function ComponentSearch({
           type="button"
           className="site-search__clear"
           onClick={() => onChange("")}
-          aria-label="Hapus pencarian"
-          title="Hapus pencarian"
+          aria-label={t.search.clear}
+          title={t.search.clear}
         >
-          ×
+          <FiX size={14} aria-hidden="true" />
         </button>
       ) : null}
     </div>

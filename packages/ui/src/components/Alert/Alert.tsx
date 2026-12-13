@@ -4,6 +4,7 @@ import styles from "./Alert.module.scss";
 import type { AlertProps } from "./Alert.types";
 import { clsx } from "../../utils/clsx";
 import { CloseIcon, ToneIcon } from "../internal/icons";
+import { useLocale } from "../../i18n/LocaleContext";
 
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(
   (
@@ -22,6 +23,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
     },
     ref,
   ) => {
+    const { t } = useLocale();
     // error/warning = assertive (alert), success/info = polite (status)
     const resolvedRole = role ?? (tone === "error" || tone === "warning" ? "alert" : "status");
 
@@ -54,7 +56,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
             type="button"
             className={styles["alert-close"]}
             onClick={onClose}
-            aria-label="Tutup"
+            aria-label={t.close}
           >
             <CloseIcon size={16} />
           </button>

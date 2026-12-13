@@ -42,13 +42,13 @@ describe("DatePicker", () => {
     renderRange({ defaultValue: { start: JULY_16, end: JULY_16 }, onChange });
 
     await user.click(getInput());
-    expect(screen.getByRole("dialog", { name: "Pilih rentang tanggal" })).toBeDefined();
+    expect(screen.getByRole("dialog", { name: "Select date range" })).toBeDefined();
 
-    await user.click(getDay("12 Juli 2026"));
+    await user.click(getDay("July 12, 2026"));
     expect(onChange).not.toHaveBeenCalled();
     expect(screen.getByRole("dialog")).toBeDefined();
 
-    await user.click(getDay("20 Juli 2026"));
+    await user.click(getDay("July 20, 2026"));
     const range = onChange.mock.calls[0][0] as DatePickerRange;
     expect(range.start.getTime()).toBe(new Date(2026, 6, 12).getTime());
     expect(range.end.getTime()).toBe(new Date(2026, 6, 20).getTime());
@@ -62,8 +62,8 @@ describe("DatePicker", () => {
     renderRange({ defaultValue: { start: JULY_16, end: JULY_16 }, onChange });
 
     await user.click(getInput());
-    await user.click(getDay("20 Juli 2026"));
-    await user.click(getDay("12 Juli 2026"));
+    await user.click(getDay("July 20, 2026"));
+    await user.click(getDay("July 12, 2026"));
 
     const range = onChange.mock.calls[0][0] as DatePickerRange;
     expect(range.start.getTime()).toBe(new Date(2026, 6, 12).getTime());
@@ -75,7 +75,7 @@ describe("DatePicker", () => {
     const onChange = vi.fn();
     renderRange({ defaultValue: { start: JULY_10, end: JULY_16 }, onChange });
 
-    await user.click(screen.getByRole("button", { name: "Hapus rentang tanggal" }));
+    await user.click(screen.getByRole("button", { name: "Clear date range" }));
 
     expect(onChange).toHaveBeenLastCalledWith(null);
     expect(getInput()).toHaveValue("");
@@ -120,9 +120,9 @@ describe("DatePicker", () => {
 
     await user.click(getInput());
 
-    expect(screen.getByRole("dialog", { name: "Pilih tanggal" })).toBeDefined();
-    expect(screen.getByText("Juli 2026")).toBeDefined();
-    expect(getDay("16 Juli 2026")).toBeDefined();
+    expect(screen.getByRole("dialog", { name: "Select date" })).toBeDefined();
+    expect(screen.getByText("July 2026")).toBeDefined();
+    expect(getDay("July 16, 2026")).toBeDefined();
   });
 
   it("selects a day with the mouse and closes the calendar", async () => {
@@ -131,7 +131,7 @@ describe("DatePicker", () => {
     renderPicker({ defaultValue: JULY_16, onChange });
 
     await user.click(getInput());
-    await user.click(getDay("20 Juli 2026"));
+    await user.click(getDay("July 20, 2026"));
 
     expect((onChange.mock.calls[0][0] as Date).getTime()).toBe(new Date(2026, 6, 20).getTime());
     expect(getInput()).toHaveValue("20/07/2026");
@@ -175,9 +175,9 @@ describe("DatePicker", () => {
 
     await user.click(getInput());
 
-    expect(getDay("9 Juli 2026")).toBeDisabled();
-    expect(getDay("26 Juli 2026")).toBeDisabled();
-    expect(getDay("16 Juli 2026")).toBeEnabled();
+    expect(getDay("July 9, 2026")).toBeDisabled();
+    expect(getDay("July 26, 2026")).toBeDisabled();
+    expect(getDay("July 16, 2026")).toBeEnabled();
   });
 
   it("clears the value with the clear button", async () => {
@@ -185,7 +185,7 @@ describe("DatePicker", () => {
     const onChange = vi.fn();
     const { container } = renderPicker({ defaultValue: JULY_16, onChange, name: "tanggal" });
 
-    await user.click(screen.getByRole("button", { name: "Hapus tanggal" }));
+    await user.click(screen.getByRole("button", { name: "Clear date" }));
 
     expect(onChange).toHaveBeenLastCalledWith(null);
     expect(getInput()).toHaveValue("");
@@ -209,12 +209,12 @@ describe("DatePicker", () => {
     renderPicker({ defaultValue: JULY_16 });
 
     await user.click(getInput());
-    await user.click(screen.getByRole("button", { name: "Bulan sebelumnya" }));
-    expect(screen.getByText("Juni 2026")).toBeDefined();
+    await user.click(screen.getByRole("button", { name: "Previous month" }));
+    expect(screen.getByText("June 2026")).toBeDefined();
 
-    await user.click(screen.getByRole("button", { name: "Bulan berikutnya" }));
-    await user.click(screen.getByRole("button", { name: "Bulan berikutnya" }));
-    expect(screen.getByText("Agustus 2026")).toBeDefined();
+    await user.click(screen.getByRole("button", { name: "Next month" }));
+    await user.click(screen.getByRole("button", { name: "Next month" }));
+    expect(screen.getByText("August 2026")).toBeDefined();
   });
 
   it("supports the yyyy-mm-dd format for display, typing, and the hidden input", async () => {

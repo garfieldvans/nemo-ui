@@ -7,6 +7,7 @@ import { CloseIcon } from "../internal/icons";
 import { Portal } from "../internal/Portal";
 import { useFocusTrap } from "../internal/useFocusTrap";
 import { useScrollLock } from "../internal/useScrollLock";
+import { useLocale } from "../../i18n/LocaleContext";
 
 export function Drawer({
   open,
@@ -28,6 +29,7 @@ export function Drawer({
   // Portal + focus trap + scroll lock diterapkan saat `open` aktif.
   // Escape ditangani oleh useFocusTrap melalui onEscape; saat closeOnEsc true,
   // Escape akan memicu onOpenChange(false) dari komponen.
+  const { t } = useLocale();
   const baseId = useId().replace(/:/g, "");
   const titleId = `${baseId}-title`;
 
@@ -72,7 +74,7 @@ export function Drawer({
               <h2 id={titleId} className={styles.title}>
                 {title}
               </h2>
-              <button type="button" className={styles.close} onClick={close} aria-label="Tutup">
+              <button type="button" className={styles.close} onClick={close} aria-label={t.close}>
                 <CloseIcon size={16} />
               </button>
             </header>

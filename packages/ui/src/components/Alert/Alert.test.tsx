@@ -40,7 +40,7 @@ describe("Alert", () => {
         Perhatian
       </Alert>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Tutup" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 

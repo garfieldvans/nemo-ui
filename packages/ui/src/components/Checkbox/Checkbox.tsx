@@ -1,3 +1,4 @@
+import { FiCheck, FiMinus } from "react-icons/fi";
 import { useRef, useEffect, forwardRef, useId } from "react";
 import styles from "./Checkbox.module.scss";
 
@@ -69,30 +70,9 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           />
           <span className={boxClasses} aria-hidden="true">
             {indeterminate ? (
-              <svg
-                width={size === "sm" ? 8 : 10}
-                height={size === "sm" ? 8 : 10}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-                strokeLinecap="round"
-              >
-                <line x1="4" y1="12" x2="20" y2="12" />
-              </svg>
+              <FiMinus size={size === "sm" ? 8 : 10} strokeWidth={4} aria-hidden="true" />
             ) : (
-              <svg
-                width={size === "sm" ? 10 : 12}
-                height={size === "sm" ? 10 : 12}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+              <FiCheck size={size === "sm" ? 10 : 12} strokeWidth={3} aria-hidden="true" />
             )}
           </span>
           {label && <span className={styles.label}>{label}</span>}

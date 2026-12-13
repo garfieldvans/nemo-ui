@@ -75,7 +75,7 @@ describe("Drawer", () => {
 
   it("closes via the close button", () => {
     render(<Harness title="Judul" />);
-    fireEvent.click(screen.getByRole("button", { name: "Tutup" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 

@@ -174,13 +174,13 @@ describe("Table", () => {
     const onSelectionChange = vi.fn();
     renderTable({ selectable: true, onSelectionChange });
 
-    const rowOne = screen.getByRole("checkbox", { name: "Pilih baris 1" });
+    const rowOne = screen.getByRole("checkbox", { name: "Select row 1" });
     await user.click(rowOne);
     expect(rowOne).toBeChecked();
     expect(onSelectionChange).toHaveBeenLastCalledWith(["1"]);
 
     const selectAll = screen.getByRole("checkbox", {
-      name: "Pilih semua baris",
+      name: "Select all rows",
     });
     expect(selectAll).not.toBeChecked();
     await user.click(selectAll);
@@ -199,14 +199,14 @@ describe("Table", () => {
 
     expect(screen.getByText("Anggota 1")).toBeDefined();
     expect(screen.queryByText("Anggota 3")).toBeNull();
-    expect(screen.getByText("5 baris · halaman 1 dari 3")).toBeDefined();
+    expect(screen.getByText("5 rows · page 1 of 3")).toBeDefined();
 
-    await user.click(screen.getByRole("button", { name: "Halaman 2" }));
+    await user.click(screen.getByRole("button", { name: "Page 2" }));
 
     expect(onChange).toHaveBeenLastCalledWith(2);
     expect(screen.getByText("Anggota 3")).toBeDefined();
     expect(screen.queryByText("Anggota 1")).toBeNull();
-    expect(screen.getByText("5 baris · halaman 2 dari 3")).toBeDefined();
+    expect(screen.getByText("5 rows · page 2 of 3")).toBeDefined();
   });
 
   it("applies sorting before slicing the page", () => {
@@ -231,12 +231,12 @@ describe("Table", () => {
 
     expect(screen.getByText("Anggota 3")).toBeDefined();
     expect(screen.getByText("Anggota 4")).toBeDefined();
-    expect(screen.getByText("5 baris · halaman 2 dari 3")).toBeDefined();
+    expect(screen.getByText("5 rows · page 2 of 3")).toBeDefined();
 
-    await user.click(screen.getByRole("button", { name: "Halaman 3" }));
+    await user.click(screen.getByRole("button", { name: "Page 3" }));
     expect(onChange).toHaveBeenLastCalledWith(3);
     // Halaman tetap mengikuti prop `page` sampai pemanggil mengubahnya.
-    expect(screen.getByText("5 baris · halaman 2 dari 3")).toBeDefined();
+    expect(screen.getByText("5 rows · page 2 of 3")).toBeDefined();
   });
 
   it("selects all only within the visible page", async () => {
@@ -249,7 +249,7 @@ describe("Table", () => {
       pagination: { pageSize: 2 },
     });
 
-    await user.click(screen.getByRole("checkbox", { name: "Pilih semua baris" }));
+    await user.click(screen.getByRole("checkbox", { name: "Select all rows" }));
     expect(onSelectionChange).toHaveBeenLastCalledWith(["1", "2"]);
   });
 

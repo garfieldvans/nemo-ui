@@ -7,7 +7,7 @@
    ========================================================================== */
 
 :root {
-  --site-max: 1200px;
+  --site-max: 1440px;
   --site-gutter: 24px;
   --site-header-h: 60px;
   --site-text: var(--nemo-neutral-900, #202124);
@@ -18,6 +18,12 @@
   --site-canvas: var(--nemo-neutral-50, #f8f9fa);
   --site-hover: var(--nemo-neutral-100, #f1f3f4);
   --site-accent: var(--nemo-primary-text, #1967d2);
+  --site-scrollbar-thumb: color-mix(in srgb, var(--nemo-neutral-400, #9aa0a6) 55%, transparent);
+  --site-scrollbar-thumb-hover: color-mix(
+    in srgb,
+    var(--nemo-neutral-500, #80868b) 80%,
+    transparent
+  );
   --site-code-bg: #0d1117;
   --site-code-text: #e6edf3;
   --site-mono:
@@ -32,6 +38,41 @@ html {
 body {
   font-family: var(--nemo-font-family, system-ui, sans-serif);
   color: var(--site-text);
+}
+
+/* Scrollbar minimalis: lintasan transparan, thumb pil tipis yang sedikit
+   menebal & menguat saat di-hover/diseret. Berlaku global supaya sidebar,
+   rail TOC, blok kode, dan tabel API ikut rapi. Firefox memakai
+   scrollbar-width/color; WebKit/Blink memakai pseudo-element. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--site-scrollbar-thumb);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--site-scrollbar-thumb-hover);
+  border-width: 2px;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 .site-shell {
@@ -68,6 +109,7 @@ body {
   height: var(--site-header-h);
   border-bottom: 1px solid var(--site-border);
   background: color-mix(in srgb, var(--site-surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
@@ -158,6 +200,47 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.site-locale {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  background: var(--site-surface);
+}
+
+.site-locale__option {
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--site-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.site-locale__option:hover {
+  color: var(--site-text);
+}
+
+.site-locale__option[aria-pressed="true"] {
+  background: var(--site-hover);
+  color: var(--site-text);
+}
+
+.site-locale__option:focus-visible {
+  outline: 2px solid var(--nemo-primary-text, #1967d2);
+  outline-offset: 1px;
 }
 
 .site-palette {
@@ -773,9 +856,86 @@ body {
   font-weight: 500;
 }
 
-.site-content {
-  min-width: 0;
-  max-width: 820px;
+/* Di desktop tombol burger, backdrop, dan kepala drawer disembunyikan;
+   ketiganya hidup hanya di blok ≤960px di bawah. */
+.site-docs__nav-toggle,
+.site-sidebar-backdrop,
+.site-sidebar__head {
+  display: none;
+}
+
+/* Rail kanan «Di halaman ini» — hanya halaman komponen (via DocsLayout toc).
+   3 kolom: sidebar kiri + konten + rail. Konten menyempit dari 820px ke
+   ~880px di ≤1440px, masih di atas min-width tabel API (560px). */
+.site-docs--toc {
+  grid-template-columns: 236px minmax(0, 1fr) 200px;
+  gap: 40px;
+}
+
+.site-docs--toc .site-content {
+  max-width: none;
+}
+
+.site-toc {
+  position: sticky;
+  top: calc(var(--site-header-h) + 24px);
+  max-height: calc(100vh - var(--site-header-h) - 48px);
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.site-toc__title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--site-subtle);
+  margin: 0 0 10px;
+  padding-left: 12px;
+}
+
+.site-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--site-border);
+}
+
+.site-toc__link {
+  display: block;
+  padding: 5px 12px;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  color: var(--site-muted);
+  text-decoration: none;
+  line-height: 1.45;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.site-toc__link:hover {
+  color: var(--site-text);
+}
+
+.site-toc__link--sub {
+  padding-left: 24px;
+}
+
+.site-toc__link[aria-current="true"] {
+  color: var(--site-accent);
+  border-left-color: var(--site-accent);
+  font-weight: 500;
+}
+
+@media (max-width: 1180px) {
+  .site-docs--toc {
+    grid-template-columns: 236px minmax(0, 1fr);
+  }
+
+  .site-toc {
+    display: none;
+  }
 }
 
 /* ---------- Doc page ---------- */
@@ -931,13 +1091,12 @@ body {
   right: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   border: 1px solid rgb(255 255 255 / 0.16);
   background: rgb(255 255 255 / 0.06);
   color: #c9d5e1;
   font: inherit;
   font-size: 11.5px;
-  padding: 4px 8px;
+  padding: 5px 7px;
   border-radius: 6px;
   cursor: pointer;
   opacity: 0;
@@ -1073,55 +1232,6 @@ body {
   color: var(--site-text);
 }
 
-/* ---------- Playground ---------- */
-
-.site-playground {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 48px var(--site-gutter) 120px;
-}
-
-.site-playground__head {
-  margin-bottom: 8px;
-}
-
-.site-playground__head h1 {
-  font-size: clamp(30px, 4vw, 38px);
-  letter-spacing: -0.03em;
-  margin: 0 0 10px;
-  color: var(--site-text);
-}
-
-.site-playground__head p {
-  margin: 0;
-  color: var(--site-muted);
-  font-size: 16px;
-  max-width: 620px;
-  line-height: 1.65;
-}
-
-.site-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 22px;
-}
-
-.site-chip {
-  padding: 4px 11px;
-  border: 1px solid var(--site-border);
-  border-radius: 999px;
-  font-size: 13px;
-  color: var(--site-muted);
-  text-decoration: none;
-  background: var(--site-surface);
-}
-
-.site-chip:hover {
-  border-color: var(--site-accent);
-  color: var(--site-accent);
-}
-
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -1199,46 +1309,123 @@ body {
 @media (max-width: 960px) {
   .site-docs {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding-top: 24px;
+    gap: 20px;
+    padding-top: 20px;
+  }
+
+  /* Burger icon-only di layar kecil: hanya FiMenu, label dibaca screen reader via aria-label. */
+  .site-docs__nav-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    justify-self: start;
+    padding: 0;
+    border: 1px solid var(--site-border);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: var(--site-text);
+    cursor: pointer;
+  }
+
+  .site-docs__nav-toggle:hover {
+    background: var(--site-hover);
+  }
+
+  .site-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    border: 0;
+    padding: 0;
+    background: rgb(0 0 0 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .site-sidebar-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .site-sidebar {
-    position: static;
-    max-height: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 8px;
-    border: 1px solid var(--site-border);
-    border-radius: 10px;
+    flex-direction: column;
+    width: min(280px, 85vw);
+    height: 100vh;
+    max-height: none;
+    padding: 16px 20px 32px;
+    overflow: hidden;
+    border-right: 1px solid var(--site-border);
     background: var(--site-surface);
+    box-shadow: var(--nemo-shadow-lg, 0 12px 32px rgb(0 0 0 / 0.12));
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+  }
+
+  /* Kepala + search diam di atas; hanya daftar di bawahnya yang ter-scroll. */
+  .site-sidebar__top {
+    flex: none;
+  }
+
+  .site-sidebar__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .site-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .site-sidebar__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .site-sidebar__head .site-sidebar__title {
+    margin: 0;
+    padding: 0 10px;
+  }
+
+  .site-sidebar__close {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--site-border);
+    border-radius: 6px;
+    background: var(--site-surface);
+    color: var(--site-muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .site-sidebar__close:hover {
+    background: var(--site-hover);
+    color: var(--site-text);
   }
 
   .site-sidebar .site-search {
-    width: 100%;
-    margin-bottom: 4px;
-    padding: 0 4px;
-  }
-
-  .site-sidebar__group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px;
-    width: 100%;
-  }
-
-  .site-sidebar__empty {
-    width: 100%;
+    margin-bottom: 16px;
   }
 
   .site-sidebar__group + .site-sidebar__group {
-    margin-top: 8px;
+    margin-top: 22px;
   }
 
-  .site-sidebar__title {
-    width: 100%;
-    margin-bottom: 2px;
+  .site-sidebar__link:hover {
+    background: var(--site-hover);
   }
 }
 

@@ -1,21 +1,7 @@
+import { FiX } from "react-icons/fi";
 import styles from "./Chip.module.scss";
 import type { ChipProps } from "./Chip.types";
 import { clsx } from "../../utils/clsx";
-
-function RemoveIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M18 6 6 18M6 6l12 12" />
-    </svg>
-  );
-}
 
 export function Chip({
   children,
@@ -68,7 +54,7 @@ export function Chip({
             onRemove?.();
           }}
         >
-          <RemoveIcon />
+          <FiX aria-hidden="true" />
         </button>
       )}
     </span>

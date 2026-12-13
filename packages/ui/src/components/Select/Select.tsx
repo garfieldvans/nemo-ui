@@ -1,43 +1,10 @@
+import { FiChevronDown, FiX } from "react-icons/fi";
 import { useRef, useState, forwardRef, useImperativeHandle, useId } from "react";
 import styles from "./Select.module.scss";
 
 import type { SelectProps, SelectRef } from "./Select.types";
 import { clsx } from "../../utils/clsx";
-
-function ChevronIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="6 9 12 15 18 9" />
-    </svg>
-  );
-}
-
-function ClearIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
+import { useLocale } from "../../i18n/LocaleContext";
 
 export const Select = forwardRef<SelectRef, SelectProps>(
   (
@@ -113,7 +80,8 @@ export const Select = forwardRef<SelectRef, SelectProps>(
       filteredOptions.length === 0 ? -1 : Math.min(activeIndex, filteredOptions.length - 1);
 
     const showClear = clearable && Boolean(currentValue) && !disabled;
-    const toggleLabel = open ? "Tutup dropdown" : "Buka dropdown";
+    const { t } = useLocale();
+    const toggleLabel = open ? t.closeDropdown : t.openDropdown;
 
     const wrapperClasses = clsx(
       styles["select-wrapper"],
@@ -300,9 +268,9 @@ export const Select = forwardRef<SelectRef, SelectProps>(
               className={clsx(styles["icon-button"], styles["select-clear"])}
               onClick={handleClear}
               tabIndex={-1}
-              aria-label="Hapus pilihan"
+              aria-label={t.clearSelection}
             >
-              <ClearIcon />
+              <FiX size={16} aria-hidden="true" />
             </button>
           )}
           <button
@@ -311,7 +279,7 @@ export const Select = forwardRef<SelectRef, SelectProps>(
             onClick={() => (open ? closeMenu() : (openMenu(), inputRef.current?.focus()))}
             aria-label={toggleLabel}
           >
-            <ChevronIcon />
+            <FiChevronDown size={18} aria-hidden="true" />
           </button>
           {open && (
             <ul id={`${inputId}-listbox`} className={styles["select-menu"]} role="listbox">

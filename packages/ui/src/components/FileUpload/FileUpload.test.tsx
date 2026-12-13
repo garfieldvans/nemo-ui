@@ -12,7 +12,7 @@ const renderUpload = (props: Partial<FileUploadProps> = {}) =>
   render(<FileUpload label="Lampiran" {...props} />);
 
 const getInput = () => screen.getByLabelText("Lampiran") as HTMLInputElement;
-const getZone = () => screen.getByRole("button", { name: /Tarik file/ });
+const getZone = () => screen.getByRole("button", { name: /Drag files/ });
 
 describe("FileUpload", () => {
   it("lists the picked file with its size and reports it through onChange", async () => {
@@ -33,7 +33,7 @@ describe("FileUpload", () => {
     const onChange = vi.fn();
     renderUpload({ defaultValue: [makeFile("a.txt"), makeFile("b.txt")], onChange });
 
-    await user.click(screen.getByRole("button", { name: "Hapus a.txt" }));
+    await user.click(screen.getByRole("button", { name: "Remove a.txt" }));
 
     expect((onChange.mock.calls[0][0] as File[]).map((f) => f.name)).toEqual(["b.txt"]);
     expect(screen.queryByText("a.txt")).toBeNull();
@@ -46,11 +46,11 @@ describe("FileUpload", () => {
       getFileStatus: () => ({ status: "uploading", progress: 40 }),
     });
 
-    const bar = screen.getByRole("progressbar", { name: "Progres unggah laporan.pdf" });
+    const bar = screen.getByRole("progressbar", { name: "Upload progress laporan.pdf" });
     expect(bar).toHaveAttribute("aria-valuenow", "40");
     expect(bar).toHaveAttribute("aria-valuetext", "40%");
-    expect(screen.getByText("Mengunggah 40%")).toBeDefined();
-    expect(screen.getByRole("button", { name: "Hapus laporan.pdf" })).toBeDisabled();
+    expect(screen.getByText("Uploading 40%")).toBeDefined();
+    expect(screen.getByRole("button", { name: "Remove laporan.pdf" })).toBeDisabled();
   });
 
   it("clamps progress into the 0-100 range", () => {
@@ -59,11 +59,11 @@ describe("FileUpload", () => {
       getFileStatus: () => ({ status: "uploading", progress: 140 }),
     });
 
-    expect(screen.getByRole("progressbar", { name: "Progres unggah besar.bin" })).toHaveAttribute(
+    expect(screen.getByRole("progressbar", { name: "Upload progress besar.bin" })).toHaveAttribute(
       "aria-valuenow",
       "100",
     );
-    expect(screen.getByText("Mengunggah 100%")).toBeDefined();
+    expect(screen.getByText("Uploading 100%")).toBeDefined();
   });
 
   it("reports a finished upload per file", () => {
@@ -72,9 +72,9 @@ describe("FileUpload", () => {
       getFileStatus: () => ({ status: "success" }),
     });
 
-    expect(screen.getByText("Selesai")).toBeDefined();
+    expect(screen.getByText("Done")).toBeDefined();
     expect(screen.queryByRole("progressbar")).toBeNull();
-    expect(screen.getByRole("button", { name: "Hapus selesai.txt" })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: "Remove selesai.txt" })).not.toBeDisabled();
   });
 
   it("shows the failure message per file", () => {
@@ -84,14 +84,14 @@ describe("FileUpload", () => {
     });
 
     expect(screen.getByRole("alert")).toHaveTextContent("Kuota penyimpanan habis");
-    expect(screen.getByRole("button", { name: "Hapus gagal.txt" })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: "Remove gagal.txt" })).not.toBeDisabled();
   });
 
   it("renders no upload status without getFileStatus", () => {
     renderUpload({ defaultValue: [makeFile("biasa.txt")] });
 
     expect(screen.queryByRole("progressbar")).toBeNull();
-    expect(screen.queryByText("Selesai")).toBeNull();
+    expect(screen.queryByText("Done")).toBeNull();
   });
 
   it("rejects files larger than maxSize", async () => {
@@ -179,7 +179,7 @@ describe("FileUpload", () => {
     expect(clickSpy).not.toHaveBeenCalled();
     expect(getZone()).toHaveAttribute("aria-disabled", "true");
     expect(getInput()).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Hapus a.txt" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Remove a.txt" })).toBeDisabled();
 
     clickSpy.mockRestore();
   });

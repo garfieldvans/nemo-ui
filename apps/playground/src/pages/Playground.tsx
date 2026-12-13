@@ -1,27 +1,29 @@
 import { Example } from "../components/Example";
 import { componentDocs } from "../docs";
+import { useLocale } from "@nemo-ui/ui";
+import { getLocalizedDoc } from "../i18n/docsText";
+import { useSiteText } from "../i18n/siteText";
 import { Link } from "../router";
+import { DocsLayout } from "./Docs";
 
 export function Playground() {
+  const t = useSiteText();
+  const { locale } = useLocale();
+  const docs = componentDocs.map((doc) => getLocalizedDoc(doc, locale));
   return (
-    <div className="site-playground">
-      <header className="site-playground__head">
-        <h1>Playground</h1>
-        <p>
-          Setiap komponen Nemo UI dirender langsung di halaman ini. Ganti palet dan mode dari header
-          untuk melihat reaksinya, lalu salin kode dari tab Kode pada tiap contoh.
-        </p>
-      </header>
-
-      <nav className="site-chip-row" aria-label="Lompat ke komponen">
-        {componentDocs.map((doc) => (
-          <Link key={doc.slug} to={`#${doc.slug}`} className="site-chip">
-            {doc.name}
-          </Link>
-        ))}
+    <DocsLayout>
+      <nav className="site-breadcrumb" aria-label="Breadcrumb">
+        <Link to="/docs">{t.breadcrumb.documentation}</Link>
+        <span aria-hidden="true">/</span>
+        <span>Playground</span>
       </nav>
 
-      {componentDocs.map((doc) => (
+      <header className="site-doc-head">
+        <h1>Playground</h1>
+        <p className="site-doc-summary">{t.playground.summary}</p>
+      </header>
+
+      {docs.map((doc) => (
         <section key={doc.slug} id={doc.slug} style={{ marginTop: 56 }}>
           <h2 className="site-h2" style={{ marginTop: 0 }}>
             <Link to={`/docs/components/${doc.slug}`} style={{ color: "inherit" }}>
@@ -31,7 +33,7 @@ export function Playground() {
           <p className="site-p" style={{ marginTop: 0 }}>
             {doc.summary}{" "}
             <Link to={`/docs/components/${doc.slug}`} className="site-link">
-              Baca API →
+              {t.playground.readApi}
             </Link>
           </p>
           {doc.examples.map((example) => (
@@ -39,6 +41,6 @@ export function Playground() {
           ))}
         </section>
       ))}
-    </div>
+    </DocsLayout>
   );
 }

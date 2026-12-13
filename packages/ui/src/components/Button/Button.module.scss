@@ -6,7 +6,9 @@
   border: none;
   outline: none;
   transition: all 0.2s ease;
+  font-family: inherit;
   font-weight: 500;
+  border-radius: var(--nemo-radius-md, 8px);
 
   &:disabled {
     cursor: not-allowed;

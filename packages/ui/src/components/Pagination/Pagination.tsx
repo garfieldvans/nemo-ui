@@ -1,8 +1,10 @@
+import { FiChevronLeft, FiChevronRight, FiChevronsLeft, FiChevronsRight } from "react-icons/fi";
 import { useCallback, useState } from "react";
 import styles from "./Pagination.module.scss";
 
 import type { PaginationProps } from "./Pagination.types";
 import { clsx } from "../../utils/clsx";
+import { useLocale } from "../../i18n/LocaleContext";
 
 type PageItem = number | "gap";
 
@@ -22,33 +24,6 @@ function buildPages(page: number, pageCount: number, siblingCount: number): Page
   return [first, ...mid, last];
 }
 
-function ChevronIcon({
-  double = false,
-  direction,
-}: {
-  double?: boolean;
-  direction: "left" | "right";
-}) {
-  const rotate = direction === "right" ? undefined : "180 0 0 0";
-  return (
-    <svg
-      width={16}
-      height={16}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...(rotate ? { style: { transform: "scaleX(-1)" } } : {})}
-    >
-      <polyline points={direction === "left" ? "15 18 9 12 15 6" : "9 18 15 12 9 6"} />
-      {double && <polyline points={direction === "left" ? "19 18 13 12 19 6" : "5 18 11 12 5 6"} />}
-    </svg>
-  );
-}
-
 export function Pagination({
   page,
   defaultPage = 1,
@@ -56,10 +31,11 @@ export function Pagination({
   onChange,
   siblingCount = 1,
   size = "md",
-  ariaLabel = "Navigasi halaman",
+  ariaLabel,
   className,
   style,
 }: PaginationProps) {
+  const { t } = useLocale();
   const isControlled = page !== undefined;
   const [internalPage, setInternalPage] = useState(defaultPage);
   const current = isControlled ? page : internalPage;
@@ -81,24 +57,28 @@ export function Pagination({
     clsx(styles.button, styles[`button--${size}`], active && styles["button--active"], extra);
 
   return (
-    <nav aria-label={ariaLabel} className={clsx(styles.nav, className)} style={style}>
+    <nav
+      aria-label={ariaLabel ?? t.paginationLabel}
+      className={clsx(styles.nav, className)}
+      style={style}
+    >
       <button
         type="button"
         className={buttonClasses(false, styles["button--nav"])}
-        aria-label="Halaman pertama"
+        aria-label={t.firstPage}
         disabled={!canPrev}
         onClick={() => goto(1)}
       >
-        <ChevronIcon double direction="left" />
+        <FiChevronsLeft size={16} aria-hidden="true" />
       </button>
       <button
         type="button"
         className={buttonClasses(false, styles["button--nav"])}
-        aria-label="Halaman sebelumnya"
+        aria-label={t.previousPage}
         disabled={!canPrev}
         onClick={() => goto(current - 1)}
       >
-        <ChevronIcon direction="left" />
+        <FiChevronLeft size={16} aria-hidden="true" />
       </button>
 
       {pages.map((item, index) =>
@@ -115,7 +95,7 @@ export function Pagination({
             key={item}
             type="button"
             className={buttonClasses(item === current)}
-            aria-label={`Halaman ${item}`}
+            aria-label={t.page(item)}
             aria-current={item === current ? "page" : undefined}
             onClick={() => goto(item)}
           >
@@ -127,20 +107,20 @@ export function Pagination({
       <button
         type="button"
         className={buttonClasses(false, styles["button--nav"])}
-        aria-label="Halaman berikutnya"
+        aria-label={t.nextPage}
         disabled={!canNext}
         onClick={() => goto(current + 1)}
       >
-        <ChevronIcon direction="right" />
+        <FiChevronRight size={16} aria-hidden="true" />
       </button>
       <button
         type="button"
         className={buttonClasses(false, styles["button--nav"])}
-        aria-label="Halaman terakhir"
+        aria-label={t.lastPage}
         disabled={!canNext}
         onClick={() => goto(pageCount)}
       >
-        <ChevronIcon double direction="right" />
+        <FiChevronsRight size={16} aria-hidden="true" />
       </button>
     </nav>
   );

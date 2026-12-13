@@ -110,6 +110,10 @@ export function ThemeProvider({
     [mergedTheme, mode],
   );
 
+  // `fontFamily` sebelum ...style supaya consumer tetap bisa override
+  // secara eksplisit; nilai var --nemo-font-family ikut di cssVars.
+  const fontStyle: CSSProperties = { fontFamily: mergedTheme.fontFamily };
+
   // surface sebelum ...style supaya user bisa override background secara eksplisit.
   const surfaceStyle = surface !== false ? { background: surface ?? DEFAULT_SURFACE } : {};
 
@@ -118,7 +122,7 @@ export function ThemeProvider({
       <Component
         data-theme={mode}
         className={className}
-        style={{ ...surfaceStyle, ...style, colorScheme: mode, ...cssVars }}
+        style={{ ...fontStyle, ...surfaceStyle, ...style, colorScheme: mode, ...cssVars }}
       >
         {children}
       </Component>

@@ -1,8 +1,10 @@
+import { FiCalendar, FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { useId, useMemo, useRef, useState, forwardRef, useImperativeHandle } from "react";
 import styles from "./DatePicker.module.scss";
 
 import type { DatePickerProps, DatePickerRange, DatePickerRef } from "./DatePicker.types";
 import { clsx } from "../../utils/clsx";
+import { useLocale } from "../../i18n/LocaleContext";
 import {
   addDays,
   addMonths,
@@ -20,68 +22,6 @@ import {
   toISODate,
   weekdayLabels,
 } from "./dateUtils";
-
-function CalendarIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-      <line x1="16" y1="2" x2="16" y2="6" />
-      <line x1="8" y1="2" x2="8" y2="6" />
-      <line x1="3" y1="10" x2="21" y2="10" />
-    </svg>
-  );
-}
-
-function ChevronIcon({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {direction === "left" ? (
-        <polyline points="15 18 9 12 15 6" />
-      ) : (
-        <polyline points="9 18 15 12 9 6" />
-      )}
-    </svg>
-  );
-}
-
-function ClearIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
 
 export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
   (
@@ -118,6 +58,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
     },
     ref,
   ) => {
+    const { locale, t } = useLocale();
     const inputRef = useRef<HTMLInputElement>(null);
     const randomId = useId().replace(/:/g, "");
     const inputId = id ?? `datepicker-${randomId}`;
@@ -187,7 +128,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
       () => buildMonthMatrix(viewMonth, weekStartsOn),
       [viewMonth, weekStartsOn],
     );
-    const labels = useMemo(() => weekdayLabels(weekStartsOn), [weekStartsOn]);
+    const labels = useMemo(() => weekdayLabels(weekStartsOn, locale), [weekStartsOn, locale]);
     const today = startOfDay(new Date());
 
     const commit = (next: Date | DatePickerRange | null) => {
@@ -506,25 +447,25 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
             <button
               type="button"
               className={clsx(styles["icon-button"], styles["clear-button"])}
-              aria-label={isRangeMode ? "Hapus rentang tanggal" : "Hapus tanggal"}
+              aria-label={isRangeMode ? t.clearDateRange : t.clearDate}
               tabIndex={-1}
               onMouseDown={(e) => e.preventDefault()}
               onClick={handleClear}
             >
-              <ClearIcon />
+              <FiX size={16} aria-hidden="true" />
             </button>
           )}
 
           <button
             type="button"
             className={clsx(styles["icon-button"], styles["calendar-toggle"])}
-            aria-label={open ? "Tutup kalender" : "Buka kalender"}
+            aria-label={open ? t.closeCalendar : t.openCalendar}
             tabIndex={-1}
             disabled={disabled || readOnly}
             onMouseDown={(e) => e.preventDefault()}
             onClick={toggleCalendar}
           >
-            <CalendarIcon />
+            <FiCalendar size={18} aria-hidden="true" />
           </button>
 
           {open && (
@@ -532,32 +473,32 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
               id={calendarId}
               className={styles.calendar}
               role="dialog"
-              aria-label={isRangeMode ? "Pilih rentang tanggal" : "Pilih tanggal"}
+              aria-label={isRangeMode ? t.selectDateRange : t.selectDate}
               onMouseLeave={() => setHoveredDate(null)}
             >
               <div className={styles["calendar-header"]}>
                 <button
                   type="button"
                   className={styles["calendar-nav"]}
-                  aria-label="Bulan sebelumnya"
+                  aria-label={t.previousMonth}
                   tabIndex={-1}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setViewMonth((month) => addMonths(month, -1))}
                 >
-                  <ChevronIcon direction="left" />
+                  <FiChevronLeft size={16} aria-hidden="true" />
                 </button>
                 <span className={styles["calendar-title"]} aria-live="polite">
-                  {formatMonthLabel(viewMonth)}
+                  {formatMonthLabel(viewMonth, locale)}
                 </span>
                 <button
                   type="button"
                   className={styles["calendar-nav"]}
-                  aria-label="Bulan berikutnya"
+                  aria-label={t.nextMonth}
                   tabIndex={-1}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setViewMonth((month) => addMonths(month, 1))}
                 >
-                  <ChevronIcon direction="right" />
+                  <FiChevronRight size={16} aria-hidden="true" />
                 </button>
               </div>
 
@@ -610,7 +551,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
                                   open &&
                                   styles["calendar-day--active"],
                               )}
-                              aria-label={formatLongDate(day)}
+                              aria-label={formatLongDate(day, locale)}
                               aria-current={isSameDay(day, today) ? "date" : undefined}
                               disabled={outOfRange}
                               onMouseDown={(e) => e.preventDefault()}
