@@ -64,6 +64,7 @@ export function SiteHeader({
               placement="bottom"
               offset={6}
               ariaLabel={t.nav.themePalette}
+              className="site-palette__menu"
               trigger={
                 <button
                   type="button"

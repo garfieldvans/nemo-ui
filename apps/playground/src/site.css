@@ -226,6 +226,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  width: 148px;
   height: 32px;
   padding: 0 10px;
   border: 1px solid var(--site-border);
@@ -247,8 +248,19 @@ body {
 }
 
 .site-palette__value {
-  min-width: 62px;
+  flex: 1;
+  min-width: 0;
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Panel pilihan: lebar tetap, tidak mengikuti panjang label terpanjang. */
+.site-palette__menu {
+  width: 148px;
+  min-width: 0;
+  max-width: none;
 }
 
 .site-palette__option {
