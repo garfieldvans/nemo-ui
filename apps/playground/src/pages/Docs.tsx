@@ -172,6 +172,18 @@ export function DocsOverview() {
       </header>
 
       <div className="site-prose">
+        <section aria-label={t.docsOverview.themeTitle}>
+          <h2 className="site-h2">{t.docsOverview.themeTitle}</h2>
+          <p className="site-p">
+            {t.docsOverview.themeText}{" "}
+            <Link to="/docs/theming" className="site-link">
+              {t.docsOverview.themeReadMore}
+            </Link>
+            .
+          </p>
+          <ThemePreview />
+        </section>
+
         <h2 className="site-h2">{t.docsOverview.whatsInside}</h2>
         <p className="site-p">
           {t.docsOverview.insideLeadA} {componentDocs.length} {t.docsOverview.insideLeadB}{" "}
@@ -190,16 +202,6 @@ export function DocsOverview() {
             </li>
           ))}
         </ul>
-
-        <h2 className="site-h2">{t.docsOverview.themeTitle}</h2>
-        <p className="site-p">
-          {t.docsOverview.themeText}{" "}
-          <Link to="/docs/theming" className="site-link">
-            {t.docsOverview.themeReadMore}
-          </Link>
-          .
-        </p>
-        <ThemePreview />
 
         <h2 className="site-h2">{t.docsOverview.nextSteps}</h2>
       </div>
