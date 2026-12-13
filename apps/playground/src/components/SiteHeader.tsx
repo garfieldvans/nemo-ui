@@ -12,7 +12,8 @@ import { useSiteText } from "../i18n/siteText";
 import { NPM_URL, REPO_URL, UI_VERSION } from "../siteMeta";
 
 function themeLabel(name: ThemeName): string {
-  return name === "glass" ? "Glass" : "Monochrome";
+  // Label tampilan: nama palet dengan huruf awal kapital.
+  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 export function SiteHeader({

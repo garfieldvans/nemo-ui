@@ -1,4 +1,4 @@
-import type { ThemeOverride } from "./tokens";
+import { darkTheme, defaultTheme, type ThemeOverride } from "./tokens";
 
 export const palette = {
   monochrome: {
@@ -48,6 +48,27 @@ export const palette = {
       border: "#FFFFFF",
     },
   },
+  // Duotone: hanya dua warna — plum (tinta) dan brass (aksen). Netral tidak
+  // lagi abu murni: surface & border dicampur plum tipis (lihat `neutralTint`),
+  // canvas memakai parchment hangat. Permukaan rata, jadi tanpa blok `glass`.
+  duotone: {
+    palette: {
+      plum: "#2B2137",
+      brass: "#C08A3E",
+      parchment: "#F7F1E8",
+      ivory: "#FFFCF6",
+    },
+    semantic: {
+      // Brass jadi primary supaya dua nada kelihatan: aksen hangat di tombol,
+      // plum di teks dan elemen sekunder.
+      primary: "brass",
+      secondary: "plum",
+      accent: "brass",
+      background: "parchment",
+      text: "plum",
+    },
+    neutralTint: "plum",
+  },
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -61,7 +82,34 @@ export const themeNames = Object.keys(palette) as ThemeName[];
 type LooseTheme = {
   palette: Record<string, string>;
   semantic: Record<string, string | undefined>;
+  /** Warna untuk mencampur skala netral (khusus tema duotone). */
+  neutralTint?: string;
 };
+
+// Skala netral tema duotone: [token, porsi mode terang, porsi mode gelap].
+// Porsi kecil (7–20%) supaya warna tema terasa, tapi kontras teks tetap aman.
+// `light-dark()` memberi satu nilai untuk dua mode — ThemeProvider selalu
+// men-set `color-scheme` pada wrapper-nya.
+const TINT_STEPS = [
+  ["50", 7, 11],
+  ["100", 9, 14],
+  ["200", 13, 18],
+  ["300", 16, 22],
+  ["400", 18, 26],
+  ["500", 20, 30],
+  ["600", 16, 24],
+] as const;
+
+function tintedNeutrals(tint: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, lightPct, darkPct] of TINT_STEPS) {
+    const light = defaultTheme.colors.neutral[key];
+    const dark = darkTheme.colors.neutral[key];
+    out[key] =
+      `light-dark(color-mix(in srgb, ${tint} ${lightPct}%, ${light}), color-mix(in srgb, ${tint} ${darkPct}%, ${dark}))`;
+  }
+  return out;
+}
 
 function loose(name: ThemeName): LooseTheme {
   return palette[name] as LooseTheme;
@@ -145,6 +193,7 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
   const text = resolve("text");
   const secondary = resolve("secondary");
   const glass = (theme as { glass?: ThemeOverride["glass"] }).glass;
+  const tint = theme.neutralTint;
 
   // Skala warna dari satu warna dasar (resep sama untuk primary & secondary).
   const scale = (b: string) => ({
@@ -166,17 +215,25 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
       primary: scale(base),
       ...(secondary ? { secondary: scale(secondary) } : {}),
       ...(success ? { success } : {}),
-      ...(text
+      ...(tint || text
         ? {
             neutral: {
-              // Teks utama: mengikuti warna teks theme, tetap terbaca di
-              // mode gelap lewat sistem warna CanvasText (40% warna theme +
-              // 60% hitam/putih sesuai color-scheme → kontras ≥ 4.5:1).
-              "900": `color-mix(in srgb, ${text} 40%, CanvasText)`,
-              // Teks sekunder: diturunkan dari 900 (bukan cycle — properti
-              // berbeda) yang dicampur neutral-500 agar tetap abu-abu.
-              "800": "color-mix(in srgb, var(--nemo-neutral-900) 80%, var(--nemo-neutral-500))",
-              "700": "color-mix(in srgb, var(--nemo-neutral-900) 55%, var(--nemo-neutral-500))",
+              // Tema duotone: netral dasar dicampur warna tema.
+              ...(tint ? tintedNeutrals(tint) : {}),
+              ...(text
+                ? {
+                    // Teks utama: mengikuti warna teks theme, tetap terbaca di
+                    // mode gelap lewat sistem warna CanvasText (40% warna theme +
+                    // 60% hitam/putih sesuai color-scheme → kontras ≥ 4.5:1).
+                    "900": `color-mix(in srgb, ${text} 40%, CanvasText)`,
+                    // Teks sekunder: diturunkan dari 900 (bukan cycle — properti
+                    // berbeda) yang dicampur neutral-500 agar tetap abu-abu.
+                    "800":
+                      "color-mix(in srgb, var(--nemo-neutral-900) 80%, var(--nemo-neutral-500))",
+                    "700":
+                      "color-mix(in srgb, var(--nemo-neutral-900) 55%, var(--nemo-neutral-500))",
+                  }
+                : {}),
             },
           }
         : {}),

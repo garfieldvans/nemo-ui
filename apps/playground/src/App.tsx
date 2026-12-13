@@ -1,6 +1,7 @@
 import {
   LocaleProvider,
   ScrollToTop,
+  themeNames,
   themeSurfaces,
   toThemeOverride,
   ToastProvider,
@@ -48,7 +49,8 @@ function loadStoredLocale(): Locale {
 function loadStoredTheme(): ThemeName {
   try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === "monochrome" || stored === "glass") return stored;
+    // Daftar tema ikut daftar palet, jadi tema baru tidak perlu didaftar lagi.
+    if (stored && (themeNames as string[]).includes(stored)) return stored as ThemeName;
   } catch {
     // storage tidak tersedia — pakai default.
   }

@@ -185,7 +185,7 @@ const enUS = {
     componentsCount: (count: number) => `${count} components`,
     themeTitle: "Our theme",
     themeText:
-      "We use two palettes: Monochrome, black, white, and grey; and Glass, Apple Liquid Glass in neutral greys. Status colors stay separate — error is red, warning is yellow, and success is green. The preview below uses the live components, so it follows light and dark mode from the header. Use the palette picker in the header to switch the whole site.",
+      "We use three palettes: Monochrome, black, white, and grey; Duotone, plum ink and brass on a warm canvas; and Glass, Apple Liquid Glass in neutral greys. Status colors stay separate — error is red, warning is yellow, and success is green. The preview below uses the live components, so it follows light and dark mode from the header. Use the palette picker in the header to switch the whole site.",
     themePreviewTitle: "Theme preview",
     themePreviewButton: "Primary button",
     themePreviewSecondary: "Secondary",
@@ -457,7 +457,7 @@ const idID: SiteText = {
     componentsCount: (count) => `${count} komponen`,
     themeTitle: "Tema kami",
     themeText:
-      "Kami memakai dua palet: Monochrome, hitam, putih, dan abu; dan Glass, Liquid Glass ala Apple dalam abu netral. Warna status tetap terpisah — error merah, warning kuning, dan success hijau. Pratinjau di bawah memakai komponen yang hidup, jadi ikut mode terang dan gelap dari header. Gunakan pemilih palet di header untuk mengganti seluruh situs.",
+      "Kami memakai tiga palet: Monochrome, hitam, putih, dan abu; Duotone, tinta plum dan brass di atas kanvas hangat; dan Glass, Liquid Glass ala Apple dalam abu netral. Warna status tetap terpisah — error merah, warning kuning, dan success hijau. Pratinjau di bawah memakai komponen yang hidup, jadi ikut mode terang dan gelap dari header. Gunakan pemilih palet di header untuk mengganti seluruh situs.",
     themePreviewTitle: "Pratinjau tema",
     themePreviewButton: "Tombol utama",
     themePreviewSecondary: "Sekunder",
