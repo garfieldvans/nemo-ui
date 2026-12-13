@@ -81,5 +81,8 @@
     "vite-plugin-dts": "^5.0.3",
     "vitest": "^4.1.12",
     "vitest-axe": "^0.1.0"
+  },
+  "dependencies": {
+    "react-icons": "^5.7.0"
   }
 }

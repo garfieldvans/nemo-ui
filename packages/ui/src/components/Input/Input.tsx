@@ -1,3 +1,4 @@
+import { FiX } from "react-icons/fi";
 import styles from "./Input.module.scss";
 
 import type { InputProps, TextareaProps } from "./Input.types";
@@ -182,19 +183,7 @@ export const Input = forwardRef<InputRef, InputProps>(
               onClick={handleClear}
               aria-label={t.clearInput}
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
+              <FiX size={20} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -417,19 +406,7 @@ export const Textarea = forwardRef<TextareaRef, TextareaProps>(
               onClick={handleClear}
               aria-label={t.clearTextarea}
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
+              <FiX size={20} aria-hidden="true" />
             </button>
           )}
         </div>

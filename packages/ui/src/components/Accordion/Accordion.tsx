@@ -1,26 +1,9 @@
+import { FiChevronDown } from "react-icons/fi";
 import { useCallback, useId, useState } from "react";
 import styles from "./Accordion.module.scss";
 
 import type { AccordionProps } from "./Accordion.types";
 import { clsx } from "../../utils/clsx";
-
-function ChevronIcon() {
-  return (
-    <svg
-      width={16}
-      height={16}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <polyline points="6 9 12 15 18 9" />
-    </svg>
-  );
-}
 
 export function Accordion({
   items,
@@ -83,7 +66,7 @@ export function Accordion({
                   aria-hidden="true"
                   className={clsx(styles.chevron, open && styles["chevron--open"])}
                 >
-                  <ChevronIcon />
+                  <FiChevronDown size={16} aria-hidden="true" />
                 </span>
               </button>
             </h3>

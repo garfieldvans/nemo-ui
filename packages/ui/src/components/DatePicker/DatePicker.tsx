@@ -1,3 +1,4 @@
+import { FiCalendar, FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { useId, useMemo, useRef, useState, forwardRef, useImperativeHandle } from "react";
 import styles from "./DatePicker.module.scss";
 
@@ -21,68 +22,6 @@ import {
   toISODate,
   weekdayLabels,
 } from "./dateUtils";
-
-function CalendarIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-      <line x1="16" y1="2" x2="16" y2="6" />
-      <line x1="8" y1="2" x2="8" y2="6" />
-      <line x1="3" y1="10" x2="21" y2="10" />
-    </svg>
-  );
-}
-
-function ChevronIcon({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {direction === "left" ? (
-        <polyline points="15 18 9 12 15 6" />
-      ) : (
-        <polyline points="9 18 15 12 9 6" />
-      )}
-    </svg>
-  );
-}
-
-function ClearIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
 
 export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
   (
@@ -513,7 +452,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
               onMouseDown={(e) => e.preventDefault()}
               onClick={handleClear}
             >
-              <ClearIcon />
+              <FiX size={16} aria-hidden="true" />
             </button>
           )}
 
@@ -526,7 +465,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
             onMouseDown={(e) => e.preventDefault()}
             onClick={toggleCalendar}
           >
-            <CalendarIcon />
+            <FiCalendar size={18} aria-hidden="true" />
           </button>
 
           {open && (
@@ -546,7 +485,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setViewMonth((month) => addMonths(month, -1))}
                 >
-                  <ChevronIcon direction="left" />
+                  <FiChevronLeft size={16} aria-hidden="true" />
                 </button>
                 <span className={styles["calendar-title"]} aria-live="polite">
                   {formatMonthLabel(viewMonth, locale)}
@@ -559,7 +498,7 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setViewMonth((month) => addMonths(month, 1))}
                 >
-                  <ChevronIcon direction="right" />
+                  <FiChevronRight size={16} aria-hidden="true" />
                 </button>
               </div>
 

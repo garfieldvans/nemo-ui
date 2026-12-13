@@ -1,3 +1,4 @@
+import { FiCheck } from "react-icons/fi";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 
@@ -28,29 +29,11 @@ export default meta;
 
 type Story = StoryObj<typeof Menu>;
 
-function CheckIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 10.5l4 4L16 6.5" />
-    </svg>
-  );
-}
-
 export const Default: Story = {
   render: (args) => (
     <div style={{ padding: "64px 0" }}>
       <Menu {...args} trigger={<Button variant="outlined">Aksi</Button>} ariaLabel="Menu aksi">
-        <Menu.Item label="Ubah" icon={<CheckIcon />} />
+        <Menu.Item label="Ubah" icon={<FiCheck size={16} aria-hidden="true" />} />
         <Menu.Item label="Duplikat" />
         <Menu.Divider />
         <Menu.Item label="Hapus" disabled />
@@ -158,7 +141,7 @@ function WithSelectedItemDemo() {
         <Menu.Item
           key={v.value}
           label={v.label}
-          icon={v.value === active ? <CheckIcon /> : undefined}
+          icon={v.value === active ? <FiCheck size={16} aria-hidden="true" /> : undefined}
           onSelect={() => {
             setActive(v.value);
           }}
