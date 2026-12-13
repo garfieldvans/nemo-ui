@@ -39,5 +39,5 @@ body {
 }
 
 .nemo-page[data-theme="dark"] {
-  background-color: var(--nemo-canvas-dark, #17181c);
+  background-color: var(--nemo-canvas-dark, #0a0a0a);
 }

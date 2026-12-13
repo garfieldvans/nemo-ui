@@ -48,8 +48,8 @@ export function primaryColor(name: ThemeName): string {
  * - background gelap (mis. deepBrown): di mode terang dipakai tipis saja
  *   (~14%) → surface tetap terang & teks hitam kontras; di mode gelap
  *   dominan (~58%) → surface tetap gelap.
- * - background terang (mis. aliceBlue): di mode terang dominan (~60%),
- *   di mode gelap ditipiskan (~15%) agar tidak menyala di atas tema gelap.
+ * - background terang (mis. aliceBlue): di mode terang dominan (~67%),
+ *   di mode gelap ditipiskan (~4%) agar tidak menyala di atas tema gelap.
  * `undefined`/kosong = biarkan pakai surface default dari token.
  */
 function hexLuminance(hex: string): number {
@@ -77,7 +77,7 @@ export function themeSurfaces(name: ThemeName): {
   if (!bg) return {};
   const l = hexLuminance(bg);
   const lightPct = Math.round(12 + 55 * l); // gelap → ~12%, terang → ~67%
-  const darkPct = Math.round(60 - 50 * l); // gelap → ~60%, terang → ~10%
+  const darkPct = Math.round(58 - 54 * l); // gelap → ~58%, terang → ~4%
   return {
     light: `color-mix(in srgb, ${bg} ${lightPct}%, var(--nemo-neutral-50))`,
     dark: `color-mix(in srgb, ${bg} ${darkPct}%, var(--nemo-neutral-50))`,
