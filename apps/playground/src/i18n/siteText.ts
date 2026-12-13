@@ -247,6 +247,7 @@ const enUS = {
       "Two palettes are available: Monochrome and Glass. Monochrome uses black, white, and grey for the brand colors. Glass is Apple Liquid Glass in neutral greys: clear glass, thin tint, bright edge highlight, and light blur. Status colors stay separate. Error is red, warning is yellow, and success is green. The light/dark mode and palette are stored in localStorage.",
     palettes: [
       "Monochrome — black, white, and grey.",
+      "Duotone — two tones only: brass accents and plum ink on a warm canvas.",
       "Glass — Apple Liquid Glass: clear glass with a bright edge.",
     ],
     overrideTitle: "Per-app override",
@@ -519,6 +520,7 @@ const idID: SiteText = {
       "Dua palet tersedia: Monochrome dan Glass. Monochrome memakai hitam, putih, dan abu untuk warna brand. Glass adalah Liquid Glass ala Apple dalam abu netral: kaca bening, tint tipis, tepi terang menyala, dan blur ringan. Warna status tetap terpisah. Error merah, warning kuning, dan success hijau. Mode terang/gelap dan palet disimpan di localStorage.",
     palettes: [
       "Monochrome — hitam, putih, dan abu.",
+      "Duotone — hanya dua nada: aksen brass dan tinta plum di kanvas hangat.",
       "Glass — Liquid Glass ala Apple: kaca bening dengan tepi terang.",
     ],
     overrideTitle: "Override per aplikasi",
