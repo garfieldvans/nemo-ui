@@ -182,6 +182,16 @@ const enUS = {
     insideLeadC:
       "categories. Each component page contains runnable examples, code snippets, and a complete API table with default values.",
     componentsCount: (count: number) => `${count} components`,
+    themeTitle: "Our theme",
+    themeText:
+      "We use one palette only: Monochrome. It uses black, white, and grey for brand colors. Status colors stay separate — error is red, warning is yellow, and success is green. The preview below uses the live components, so it follows light and dark mode from the header.",
+    themePreviewTitle: "Theme preview",
+    themePreviewButton: "Primary button",
+    themePreviewSecondary: "Secondary",
+    themePreviewOn: "On",
+    themePreviewOff: "Off",
+    themeSwatchesLabel: "Monochrome palette",
+    themeReadMore: "Read the theming page",
     nextSteps: "Next steps",
     gettingStartedTitle: "Getting started",
     gettingStartedText: "Install the package and mount ThemeProvider in your app.",
@@ -431,6 +441,16 @@ const idID: SiteText = {
     insideLeadC:
       "kategori. Setiap halaman komponen berisi contoh yang bisa dijalankan, cuplikan kode, dan tabel API lengkap dengan nilai default.",
     componentsCount: (count) => `${count} komponen`,
+    themeTitle: "Tema kami",
+    themeText:
+      "Kami memakai satu palet saja: Monochrome. Palet ini memakai hitam, putih, dan abu untuk warna brand. Warna status tetap terpisah — error merah, warning kuning, dan success hijau. Pratinjau di bawah memakai komponen yang hidup, jadi ikut mode terang dan gelap dari header.",
+    themePreviewTitle: "Pratinjau tema",
+    themePreviewButton: "Tombol utama",
+    themePreviewSecondary: "Sekunder",
+    themePreviewOn: "Aktif",
+    themePreviewOff: "Nonaktif",
+    themeSwatchesLabel: "Palet Monochrome",
+    themeReadMore: "Baca halaman tema",
     nextSteps: "Langkah berikutnya",
     gettingStartedTitle: "Memulai",
     gettingStartedText: "Install paket dan pasang ThemeProvider di aplikasi kamu.",

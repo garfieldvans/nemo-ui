@@ -11,7 +11,7 @@ import {
   searchComponents,
   getLocalizedComponentDocs,
 } from "../docs";
-import { useLocale } from "@nemo-ui/ui";
+import { Badge, Button, Chip, palette, Switch, useLocale, useTheme } from "@nemo-ui/ui";
 import { useSiteText } from "../i18n/siteText";
 import { Link } from "../router";
 
@@ -103,6 +103,64 @@ export function Contoh() {
   );
 }`;
 
+function ThemePreview() {
+  const t = useSiteText();
+  const { mode } = useTheme();
+  const [on, setOn] = useState(true);
+  const swatches = [
+    { name: "ink", hex: palette.monochrome.palette.ink },
+    { name: "slate", hex: palette.monochrome.palette.slate },
+    { name: "steel", hex: palette.monochrome.palette.steel },
+    { name: "mist", hex: palette.monochrome.palette.mist },
+    { name: "paper", hex: palette.monochrome.palette.paper },
+  ];
+
+  return (
+    <div className="site-theme-preview">
+      <div className="site-theme-preview__bar">
+        <span className="site-theme-preview__title">{t.docsOverview.themePreviewTitle}</span>
+        <Badge color={mode === "dark" ? "secondary" : "primary"}>{mode}</Badge>
+      </div>
+      <div className="site-theme-preview__body">
+        <div className="site-preview__row">
+          <Button>{t.docsOverview.themePreviewButton}</Button>
+          <Button color="secondary" variant="outlined">
+            {t.docsOverview.themePreviewSecondary}
+          </Button>
+          <Badge color="success">Success</Badge>
+          <Badge color="warning">Warning</Badge>
+          <Badge color="error">Error</Badge>
+        </div>
+        <Switch
+          label={on ? t.docsOverview.themePreviewOn : t.docsOverview.themePreviewOff}
+          checked={on}
+          onChange={(event) => setOn(event.target.checked)}
+        />
+        <div className="site-preview__row">
+          <Chip color="primary">{t.docsOverview.themePreviewButton}</Chip>
+          <Chip color="success" variant="outlined">
+            Success
+          </Chip>
+        </div>
+        <div className="site-theme-swatches" aria-label={t.docsOverview.themeSwatchesLabel}>
+          {swatches.map((swatch) => (
+            <span key={swatch.name} className="site-theme-swatch">
+              <span
+                className="site-theme-swatch__chip"
+                style={{ background: swatch.hex }}
+                aria-hidden="true"
+              />
+              <span className="site-theme-swatch__text">
+                {swatch.name} <code>{swatch.hex}</code>
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function DocsOverview() {
   const t = useSiteText();
   return (
@@ -132,6 +190,16 @@ export function DocsOverview() {
             </li>
           ))}
         </ul>
+
+        <h2 className="site-h2">{t.docsOverview.themeTitle}</h2>
+        <p className="site-p">
+          {t.docsOverview.themeText}{" "}
+          <Link to="/docs/theming" className="site-link">
+            {t.docsOverview.themeReadMore}
+          </Link>
+          .
+        </p>
+        <ThemePreview />
 
         <h2 className="site-h2">{t.docsOverview.nextSteps}</h2>
       </div>
