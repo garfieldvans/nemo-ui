@@ -42,9 +42,11 @@ export function DocsLayout({ children, toc }: { children: ReactNode; toc?: TocIt
         className="site-docs__nav-toggle"
         aria-expanded={navOpen}
         aria-controls="site-sidebar"
+        aria-label={t.docsLayout.navigation}
+        title={t.docsLayout.navigation}
         onClick={() => setNavOpen(true)}
       >
-        <FiMenu size={16} aria-hidden="true" /> {t.docsLayout.navigation}
+        <FiMenu size={20} aria-hidden="true" />
       </button>
       <button
         type="button"
