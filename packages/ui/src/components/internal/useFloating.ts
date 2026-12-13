@@ -103,15 +103,28 @@ export function useFloating({
     [placement, offset, flip],
   );
 
-  // Panel hanya di-mount saat terbuka, jadi effect di bawah tidak sempat
-  // mengukur saat itu. Ukur begitu kedua elemen terpasang lewat ref callback,
-  // supaya panel pertama kali tampil sudah punya koordinat.
+  // Ukur sekarang, lalu ulangi sekali setelah paint: saat commit, lebar panel
+  // kadang masih 0 sehingga posisi tengah terhadap trigger salah.
+  const recalc = useCallback(() => {
+    const trigger = triggerElRef.current;
+    const panel = panelElRef.current;
+    if (!trigger || !panel) return;
+    compute(trigger, panel);
+    requestAnimationFrame(() => {
+      const t = triggerElRef.current;
+      const p = panelElRef.current;
+      if (t && p) compute(t, p);
+    });
+  }, [compute]);
+
+  // Panel hanya di-mount saat terbuka, jadi effect pengukur tidak sempat jalan.
+  // Ukur begitu kedua elemen terpasang lewat ref callback.
   const triggerRef = useCallback(
     (el: HTMLElement | null) => {
       triggerElRef.current = el;
-      if (el && panelElRef.current) compute(el, panelElRef.current);
+      if (el) recalc();
     },
-    [compute],
+    [recalc],
   );
 
   // Ukuran pertama dari panel ref di-commit phase: panelElRef sudah ter-set
@@ -127,9 +140,9 @@ export function useFloating({
   const panelRef = useCallback(
     (el: HTMLElement | null) => {
       panelElRef.current = el;
-      if (el && triggerElRef.current) compute(triggerElRef.current, el);
+      if (el) recalc();
     },
-    [compute],
+    [recalc],
   );
 
   useEffect(() => {
