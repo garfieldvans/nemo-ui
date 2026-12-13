@@ -48,14 +48,13 @@ export const palette = {
       border: "#FFFFFF",
     },
   },
-  // Duotone: hanya dua warna — hitam (tinta) dan kuning (aksen). Netral tidak
-  // lagi abu murni: surface & border dicampur kuning tipis (lihat
-  // `neutralTint`), canvas memakai krem hangat. Permukaan rata, tanpa `glass`.
+  // Duotone: hanya dua warna — kuning terang dan hitam. Mode terang memakai
+  // kanvas kuning dengan teks hitam; mode gelap dibalik: kanvas hitam dengan
+  // aksen kuning. Permukaan rata, jadi tanpa blok `glass`.
   duotone: {
     palette: {
       ink: "#111111",
-      yellow: "#F5C400",
-      cream: "#FAF7EC",
+      yellow: "#FFD60A",
       paper: "#FFFFFF",
     },
     semantic: {
@@ -65,13 +64,20 @@ export const palette = {
       primary: "ink",
       secondary: "yellow",
       accent: "yellow",
-      background: "cream",
+      background: "yellow",
       text: "ink",
     },
-    neutralTint: "yellow",
-    // Kuning murni sebagai teks gagal kontras (≈3.3:1 di atas canvas terang),
-    // jadi tone teksnya dicampur lebih banyak hitam.
-    tonePct: { secondary: 30 },
+    // Kanvas eksplisit: kuning terang di mode terang, hitam di mode gelap.
+    surfaces: { light: "#FFD60A", dark: "#0A0A0A" },
+    // Aksen dibalik per mode: emas gelap di atas kanvas kuning, kuning terang
+    // di atas kanvas hitam.
+    secondaryTone: { light: "#8A6A00", dark: "#FFD60A" },
+    // Netral dicampur hitam, bukan kuning, supaya border tetap terbaca di atas
+    // kanvas kuning.
+    neutralTint: "ink",
+    // 100% = tone teks memakai `secondaryTone` apa adanya, tanpa dicampur
+    // CanvasText (kalau dicampur, kuning di mode gelap jadi pucat).
+    tonePct: { secondary: 100 },
   },
 } as const;
 
@@ -88,8 +94,18 @@ type LooseTheme = {
   semantic: Record<string, string | undefined>;
   /** Warna untuk mencampur skala netral (khusus tema duotone). */
   neutralTint?: string;
+  /**
+   * Kanvas eksplisit per mode. Kalau ada, `themeSurfaces()` memakai nilai ini
+   * langsung, bukan menurunkan warna dari `semantic.background`.
+   */
+  surfaces?: { light: string; dark: string };
   /** Porsi warna saat membentuk `*-text`; lihat `ThemeTokens.tonePct`. */
   tonePct?: ThemeOverride["tonePct"];
+  /**
+   * Warna aksen berbeda per mode (mis. emas di kanvas kuning, kuning terang di
+   * kanvas hitam). Nilai ini menggantikan warna `secondary` sebagai dasar 500.
+   */
+  secondaryTone?: { light: string; dark: string };
 };
 
 // Skala netral tema duotone: [token, porsi mode terang, porsi mode gelap].
@@ -157,6 +173,8 @@ export function themeSurfaces(name: ThemeName): {
   dark?: string;
 } {
   const theme = loose(name);
+  // Tema dengan kanvas eksplisit (mis. duotone) memakai nilainya sendiri.
+  if (theme.surfaces) return { ...theme.surfaces };
   const ref = theme.semantic.background;
   const bg = ref ? theme.palette[ref] : undefined;
   if (!bg) return {};
@@ -201,6 +219,7 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
   const glass = (theme as { glass?: ThemeOverride["glass"] }).glass;
   const tint = theme.neutralTint;
   const tonePct = theme.tonePct;
+  const secondaryTone = theme.secondaryTone;
 
   // Skala warna dari satu warna dasar (resep sama untuk primary & secondary).
   const scale = (b: string) => ({
@@ -221,7 +240,15 @@ export function toThemeOverride(name: ThemeName): ThemeOverride {
     ...(tonePct ? { tonePct } : {}),
     colors: {
       primary: scale(base),
-      ...(secondary ? { secondary: scale(secondary) } : {}),
+      ...(secondary
+        ? {
+            secondary: scale(
+              secondaryTone
+                ? `light-dark(${secondaryTone.light}, ${secondaryTone.dark})`
+                : secondary,
+            ),
+          }
+        : {}),
       ...(success ? { success } : {}),
       ...(tint || text
         ? {
