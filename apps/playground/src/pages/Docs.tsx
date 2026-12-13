@@ -1,3 +1,4 @@
+import { FiMenu } from "react-icons/fi";
 import { useEffect, useState, type ReactNode } from "react";
 import { CodeBlock } from "../components/CodeBlock";
 import { ComponentSearch } from "../components/ComponentSearch";
@@ -43,7 +44,7 @@ export function DocsLayout({ children, toc }: { children: ReactNode; toc?: TocIt
         aria-controls="site-sidebar"
         onClick={() => setNavOpen(true)}
       >
-        <span aria-hidden="true">☰</span> {t.docsLayout.navigation}
+        <FiMenu size={16} aria-hidden="true" /> {t.docsLayout.navigation}
       </button>
       <button
         type="button"

@@ -1,3 +1,4 @@
+import { FiCheck, FiCopy } from "react-icons/fi";
 import { useCallback, useState } from "react";
 import type { PropRow } from "../docs/types";
 import { useSiteText } from "../i18n/siteText";
@@ -8,25 +9,6 @@ interface CodeBlockProps {
   standalone?: boolean;
   /** Sembunyikan tombol salin untuk blok yang sangat pendek. */
   hideCopy?: boolean;
-}
-
-function CopyIcon() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="9" y="9" width="12" height="12" rx="2" />
-      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-    </svg>
-  );
 }
 
 export function CodeBlock({ code, standalone, hideCopy }: CodeBlockProps) {
@@ -54,9 +36,13 @@ export function CodeBlock({ code, standalone, hideCopy }: CodeBlockProps) {
           className="site-copy"
           onClick={copy}
           aria-label={copied ? t.code.codeCopied : t.code.copyCode}
+          title={copied ? t.code.codeCopied : t.code.copyCode}
         >
-          <CopyIcon />
-          {copied ? t.code.copied : t.code.copy}
+          {copied ? (
+            <FiCheck size={12} aria-hidden="true" />
+          ) : (
+            <FiCopy size={12} aria-hidden="true" />
+          )}
         </button>
       )}
     </pre>

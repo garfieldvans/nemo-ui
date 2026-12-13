@@ -1,3 +1,4 @@
+import { FiCode, FiDroplet, FiFeather, FiUserCheck } from "react-icons/fi";
 import { useState } from "react";
 import { Badge, Button, Input, Switch, useLocale, useToast } from "@nemo-ui/ui";
 import { CodeBlock } from "../components/CodeBlock";
@@ -20,82 +21,12 @@ export default function App() {
   );
 }`;
 
-function AccessibilityIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="4.6" r="2.1" />
-      <path d="M3.5 9.2c2.8.7 5.6 1 8.5 1s5.7-.3 8.5-1M12 10.2v4.3m0 0-3.2 6M12 14.5l3.2 6" />
-    </svg>
-  );
-}
-
-function PaletteIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 3.2s5.8 6.3 5.8 10.6a5.8 5.8 0 1 1-11.6 0C6.2 9.5 12 3.2 12 3.2Z" />
-    </svg>
-  );
-}
-
-function CodeIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4" />
-    </svg>
-  );
-}
-
-function FeatherIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
-      <path d="M16 8 2 22" />
-      <path d="M17.5 15H9" />
-    </svg>
-  );
-}
-
-const featureIcons = [<AccessibilityIcon />, <PaletteIcon />, <CodeIcon />, <FeatherIcon />];
+const featureIcons = [
+  <FiUserCheck size={18} aria-hidden="true" />,
+  <FiDroplet size={18} aria-hidden="true" />,
+  <FiCode size={18} aria-hidden="true" />,
+  <FiFeather size={18} aria-hidden="true" />,
+];
 
 function HeroPreview() {
   const t = useSiteText();

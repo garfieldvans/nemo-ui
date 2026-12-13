@@ -1,3 +1,4 @@
+import { FiSearch } from "react-icons/fi";
 import { useEffect, useState } from "react";
 import {
   Checkbox,
@@ -22,25 +23,6 @@ const plans = [
   { value: "enterprise", label: "Enterprise", description: "Untuk tim besar" },
   { value: "vip", label: "VIP", disabled: true },
 ];
-
-function SearchIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="8" />
-      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-    </svg>
-  );
-}
 
 function ControlledSelect() {
   const [plan, setPlan] = useState("pro");
@@ -364,7 +346,7 @@ export const formsDocs: ComponentDoc[] = [
       {
         id: "adornments",
         title: "Ikon, affix & clearable",
-        code: `<Input label="Cari" placeholder="Cari komponen..." leftIcon={<SearchIcon />} />
+        code: `<Input label="Cari" placeholder="Cari komponen..." leftIcon={<FiSearch size={20} aria-hidden="true" />} />
 <Input label="Harga" prefix="Rp" placeholder="0" />
 <Input label="Domain" suffix="@nemo.dev" placeholder="nama" />
 <Input label="Clearable" clearable defaultValue="Hapus saya" />`,
@@ -374,7 +356,7 @@ export const formsDocs: ComponentDoc[] = [
             <Input
               label="Cari"
               placeholder="Cari komponen..."
-              leftIcon={<SearchIcon />}
+              leftIcon={<FiSearch size={20} aria-hidden="true" />}
               fullWidth
             />
             <Input label="Harga" prefix="Rp" placeholder="0" fullWidth />

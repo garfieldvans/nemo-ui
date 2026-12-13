@@ -1,3 +1,4 @@
+import { FiInbox } from "react-icons/fi";
 import {
   Alert,
   Button,
@@ -594,31 +595,14 @@ toast.warning("Ketiga");`,
           "Slot ikon selalu dibungkus aria-hidden — konten di sekitarnya (title/description) yang menyampaikan makna.",
         code: `<EmptyState
   icon={
-    <svg width={48} height={48} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-      <path d="M22 12h-6l-2 3h-4l-2-3H2" />
-    </svg>
+    <FiInbox size={48} aria-hidden="true" />
   }
   title="Kotak masuk kosong"
   description="Anda sudah membaca semua pesan."
 />`,
         preview: (
           <EmptyState
-            icon={
-              <svg
-                width={48}
-                height={48}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M22 12h-6l-2 3h-4l-2-3H2" />
-                <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
-              </svg>
-            }
+            icon={<FiInbox size={48} aria-hidden="true" />}
             title="Kotak masuk kosong"
             description="Anda sudah membaca semua pesan."
           />

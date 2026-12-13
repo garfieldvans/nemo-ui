@@ -1,3 +1,4 @@
+import { FiX } from "react-icons/fi";
 import { useState } from "react";
 import { useLocale } from "@nemo-ui/ui";
 import { componentDocs, searchComponents } from "../docs";
@@ -42,7 +43,7 @@ export function SiteSidebar({
           aria-label={t.sidebar.closeNav}
           onClick={onClose}
         >
-          ×
+          <FiX size={16} aria-hidden="true" />
         </button>
       </div>
       {/* Halaman indeks punya kolom pencarian sendiri untuk grid komponen. */}
