@@ -1,15 +1,8 @@
 import { useState } from "react";
 import { componentDocs, searchComponents } from "../docs";
+import { useSiteText } from "../i18n/siteText";
 import { Link, useRoute } from "../router";
 import { ComponentSearch } from "./ComponentSearch";
-
-const startLinks = [
-  { href: "/docs", label: "Pengenalan" },
-  { href: "/docs/getting-started", label: "Memulai" },
-  { href: "/docs/theming", label: "Tema & warna" },
-  { href: "/docs/components", label: "Semua komponen" },
-  { href: "/playground", label: "Playground" },
-];
 
 export function SiteSidebar({
   open = false,
@@ -20,6 +13,14 @@ export function SiteSidebar({
   onClose?: () => void;
   onNavigate?: () => void;
 }) {
+  const t = useSiteText();
+  const startLinks = [
+    { href: "/docs", label: t.sidebar.introduction },
+    { href: "/docs/getting-started", label: t.sidebar.gettingStarted },
+    { href: "/docs/theming", label: t.sidebar.theming },
+    { href: "/docs/components", label: t.sidebar.allComponents },
+    { href: "/playground", label: t.footer.playground },
+  ];
   const path = useRoute();
   const [query, setQuery] = useState("");
   const matches = searchComponents(query);
@@ -29,14 +30,14 @@ export function SiteSidebar({
     <aside
       id="site-sidebar"
       className={`site-sidebar${open ? " is-open" : ""}`}
-      aria-label="Navigasi dokumentasi"
+      aria-label={t.sidebar.navLabel}
     >
       <div className="site-sidebar__head">
-        <p className="site-sidebar__title">Navigasi</p>
+        <p className="site-sidebar__title">{t.sidebar.title}</p>
         <button
           type="button"
           className="site-sidebar__close"
-          aria-label="Tutup navigasi"
+          aria-label={t.sidebar.closeNav}
           onClick={onClose}
         >
           ×
@@ -46,7 +47,7 @@ export function SiteSidebar({
       {path === "/docs/components" ? null : <ComponentSearch value={query} onChange={setQuery} />}
 
       <div className="site-sidebar__group">
-        <p className="site-sidebar__title">Mulai</p>
+        <p className="site-sidebar__title">{t.sidebar.start}</p>
         {startLinks.map((link) => (
           <Link
             key={link.href}
@@ -62,9 +63,9 @@ export function SiteSidebar({
 
       <div className="site-sidebar__group">
         <p className="site-sidebar__title">
-          Komponen
+          {t.sidebar.components}
           <span className="site-sidebar__count" aria-live="polite">
-            {isSearching ? `${matches.length} hasil` : componentDocs.length}
+            {isSearching ? t.sidebar.results(matches.length) : componentDocs.length}
           </span>
         </p>
         {matches.map((doc) => {
@@ -83,7 +84,7 @@ export function SiteSidebar({
         })}
         {matches.length === 0 ? (
           <p className="site-sidebar__empty" role="status">
-            Tidak ada komponen yang cocok dengan “{query.trim()}”.
+            {t.sidebar.noMatches(query.trim())}
           </p>
         ) : null}
       </div>

@@ -1,3 +1,5 @@
+import { useSiteText } from "../i18n/siteText";
+
 export function ComponentSearch({
   value,
   onChange,
@@ -8,6 +10,7 @@ export function ComponentSearch({
   /** Class tambahan untuk mengatur lebar/posisi. */
   className?: string;
 }) {
+  const t = useSiteText();
   return (
     <div className={className ? `site-search ${className}` : "site-search"}>
       <svg
@@ -27,8 +30,8 @@ export function ComponentSearch({
       <input
         type="search"
         className="site-search__input"
-        placeholder="Cari komponen…"
-        aria-label="Cari komponen"
+        placeholder={t.search.placeholder}
+        aria-label={t.search.label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
@@ -37,8 +40,8 @@ export function ComponentSearch({
           type="button"
           className="site-search__clear"
           onClick={() => onChange("")}
-          aria-label="Hapus pencarian"
-          title="Hapus pencarian"
+          aria-label={t.search.clear}
+          title={t.search.clear}
         >
           ×
         </button>

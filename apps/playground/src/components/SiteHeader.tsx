@@ -8,6 +8,7 @@ import {
   type ThemeName,
 } from "@nemo-ui/ui";
 import { Link, useRoute } from "../router";
+import { useSiteText } from "../i18n/siteText";
 import { NPM_URL, REPO_URL, UI_VERSION } from "../siteMeta";
 import { themeLabels } from "../themeLabels";
 
@@ -65,6 +66,7 @@ export function SiteHeader({
   const path = useRoute();
   const { mode, setMode } = useTheme();
   const { locale, setLocale } = useLocale();
+  const t = useSiteText();
   const isDocs = path === "/docs" || path.startsWith("/docs/") || path === "/playground";
 
   return (
@@ -80,18 +82,18 @@ export function SiteHeader({
             href={NPM_URL}
             target="_blank"
             rel="noreferrer"
-            title={`Lihat v${UI_VERSION} di npm`}
+            title={t.nav.viewOnNpm(UI_VERSION)}
           >
             v{UI_VERSION}
           </a>
         </Link>
 
-        <nav className="site-nav" aria-label="Navigasi utama">
+        <nav className="site-nav" aria-label={t.nav.mainLabel}>
           <Link to="/" className="site-nav__link" aria-current={path === "/" ? "page" : undefined}>
-            Ikhtisar
+            {t.nav.overview}
           </Link>
           <Link to="/docs" className="site-nav__link" aria-current={isDocs ? "page" : undefined}>
-            Dokumentasi
+            {t.nav.documentation}
           </Link>
         </nav>
 
@@ -101,7 +103,7 @@ export function SiteHeader({
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label="Repository GitHub Nemo UI"
+            aria-label={t.nav.githubRepo}
             title="GitHub — garfieldvans/nemo-ui"
           >
             <GitHubIcon />
@@ -111,12 +113,12 @@ export function SiteHeader({
             href={NPM_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label={`Paket npm @nemo-ui/ui v${UI_VERSION}`}
+            aria-label={t.nav.npmPackage(UI_VERSION)}
             title={`npm — @nemo-ui/ui v${UI_VERSION}`}
           >
             npm
           </a>
-          <div className="site-locale" role="group" aria-label="Bahasa antarmuka komponen">
+          <div className="site-locale" role="group" aria-label={t.nav.localeGroup}>
             {(["en-US", "id-ID"] as Locale[]).map((value) => (
               <button
                 key={value}
@@ -137,7 +139,7 @@ export function SiteHeader({
             />
             <Select
               className="site-palette__select"
-              label="Palet tema"
+              label={t.nav.themePalette}
               options={themeNames.map((name) => ({
                 value: name,
                 label: themeLabels[name],
@@ -147,7 +149,7 @@ export function SiteHeader({
               size="sm"
               variant="outlined"
               clearable={false}
-              placeholder="Palet tema"
+              placeholder={t.nav.themePalette}
             />
           </div>
 
@@ -155,8 +157,8 @@ export function SiteHeader({
             type="button"
             className="site-icon-button"
             onClick={() => setMode(mode === "dark" ? "light" : "dark")}
-            aria-label={mode === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
-            title={mode === "dark" ? "Mode terang" : "Mode gelap"}
+            aria-label={mode === "dark" ? t.nav.enableLight : t.nav.enableDark}
+            title={mode === "dark" ? t.nav.lightMode : t.nav.darkMode}
           >
             {mode === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>

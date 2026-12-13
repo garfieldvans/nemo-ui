@@ -7,6 +7,7 @@ import {
   ToastProvider,
   ThemeProvider,
   useTheme,
+  useLocale,
   type Locale,
   type ThemeName,
 } from "@nemo-ui/ui";
@@ -14,6 +15,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { getComponentDoc } from "./docs";
+import { siteTexts, useSiteText } from "./i18n/siteText";
 import { ComponentPage } from "./pages/ComponentPage";
 import { ComponentsIndex, DocsOverview, GettingStarted, Theming } from "./pages/Docs";
 import { Home } from "./pages/Home";
@@ -57,22 +59,22 @@ function loadStoredLocale(): Locale {
 }
 
 function NotFound() {
+  const t = useSiteText();
   return (
     <div className="site-container" style={{ padding: "96px 24px 128px" }}>
       <p className="site-eyebrow">404</p>
       <h1 style={{ fontSize: 40, letterSpacing: "-0.03em", margin: "12px 0" }}>
-        Halaman tidak ditemukan
+        {t.notFound.heading}
       </h1>
       <p className="site-lead" style={{ marginBottom: 28 }}>
-        Alamat yang kamu buka tidak ada di dokumentasi ini. Coba mulai dari halaman utama atau
-        daftar komponen.
+        {t.notFound.lead}
       </p>
       <div className="site-cta-row">
         <Link to="/" className="site-button">
-          Kembali ke beranda
+          {t.notFound.backHome}
         </Link>
         <Link to="/docs/components" className="site-button site-button--outlined">
-          Lihat komponen
+          {t.notFound.seeComponents}
         </Link>
       </div>
     </div>
@@ -105,6 +107,8 @@ function Site({
 }) {
   const path = useRoute();
   const { mode } = useTheme();
+  const { locale } = useLocale();
+  const t = siteTexts[locale];
 
   // Sinkronkan color-scheme <html> supaya scrollbar & overscroll ikut mode,
   // dan tulis data-theme agar media query prefers-color-scheme di CSS tidak
@@ -123,20 +127,20 @@ function Site({
     const slug = path.startsWith("/docs/components/") ? path.slice("/docs/components/".length) : "";
     const doc = slug ? getComponentDoc(slug) : undefined;
     const titles: Record<string, string> = {
-      "/": "Nemo UI — Dokumentasi",
-      "/playground": "Playground — Nemo UI",
-      "/docs": "Dokumentasi — Nemo UI",
-      "/docs/getting-started": "Memulai — Nemo UI",
-      "/docs/theming": "Tema & warna — Nemo UI",
-      "/docs/components": "Semua komponen — Nemo UI",
+      "/": t.titles.home,
+      "/playground": t.titles.playground,
+      "/docs": t.titles.docs,
+      "/docs/getting-started": t.titles.gettingStarted,
+      "/docs/theming": t.titles.theming,
+      "/docs/components": t.titles.allComponents,
     };
-    document.title = doc ? `${doc.name} — Nemo UI` : (titles[path] ?? "Nemo UI — Dokumentasi");
-  }, [path]);
+    document.title = doc ? `${doc.name} — Nemo UI` : (titles[path] ?? t.titles.home);
+  }, [path, locale]);
 
   return (
     <div className="site-shell">
       <a href="#main" className="site-skip">
-        Lompat ke konten
+        {t.skipToContent}
       </a>
       <SiteHeader themeName={themeName} onThemeChange={onThemeChange} />
       <main id="main" className="site-main">

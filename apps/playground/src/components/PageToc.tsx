@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "../router";
+import { useSiteText } from "../i18n/siteText";
 
 export interface TocItem {
   id: string;
@@ -16,6 +17,7 @@ export interface TocItem {
  * membuat penanda berpindah tepat saat pembaca melewati judul baru.
  */
 export function PageToc({ items }: { items: TocItem[] }) {
+  const t = useSiteText();
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
@@ -48,8 +50,8 @@ export function PageToc({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <nav className="site-toc" aria-label="Di halaman ini">
-      <p className="site-toc__title">Di halaman ini</p>
+    <nav className="site-toc" aria-label={t.toc.label}>
+      <p className="site-toc__title">{t.toc.title}</p>
       <ul className="site-toc__list">
         {items.map((item) => (
           <li key={item.id}>

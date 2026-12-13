@@ -1,24 +1,22 @@
 import { Example } from "../components/Example";
 import { componentDocs } from "../docs";
+import { useSiteText } from "../i18n/siteText";
 import { Link } from "../router";
 import { DocsLayout } from "./Docs";
 
 export function Playground() {
+  const t = useSiteText();
   return (
     <DocsLayout>
       <nav className="site-breadcrumb" aria-label="Breadcrumb">
-        <Link to="/docs">Dokumentasi</Link>
+        <Link to="/docs">{t.breadcrumb.documentation}</Link>
         <span aria-hidden="true">/</span>
         <span>Playground</span>
       </nav>
 
       <header className="site-doc-head">
         <h1>Playground</h1>
-        <p className="site-doc-summary">
-          Setiap komponen Nemo UI dirender langsung di halaman ini. Ganti palet dan mode dari header
-          untuk melihat reaksinya, lalu salin kode dari tab Kode pada tiap contoh. Pakai pencarian
-          atau daftar komponen di sidebar untuk melompat ke komponen tertentu.
-        </p>
+        <p className="site-doc-summary">{t.playground.summary}</p>
       </header>
 
       {componentDocs.map((doc) => (
@@ -31,7 +29,7 @@ export function Playground() {
           <p className="site-p" style={{ marginTop: 0 }}>
             {doc.summary}{" "}
             <Link to={`/docs/components/${doc.slug}`} className="site-link">
-              Baca API →
+              {t.playground.readApi}
             </Link>
           </p>
           {doc.examples.map((example) => (

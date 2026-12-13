@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import type { PropRow } from "../docs/types";
+import { useSiteText } from "../i18n/siteText";
 
 interface CodeBlockProps {
   code: string;
@@ -29,6 +30,7 @@ function CopyIcon() {
 }
 
 export function CodeBlock({ code, standalone, hideCopy }: CodeBlockProps) {
+  const t = useSiteText();
   const [copied, setCopied] = useState(false);
 
   const copy = useCallback(() => {
@@ -51,10 +53,10 @@ export function CodeBlock({ code, standalone, hideCopy }: CodeBlockProps) {
           type="button"
           className="site-copy"
           onClick={copy}
-          aria-label={copied ? "Kode disalin" : "Salin kode"}
+          aria-label={copied ? t.code.codeCopied : t.code.copyCode}
         >
           <CopyIcon />
-          {copied ? "Tersalin" : "Salin"}
+          {copied ? t.code.copied : t.code.copy}
         </button>
       )}
     </pre>
@@ -62,6 +64,7 @@ export function CodeBlock({ code, standalone, hideCopy }: CodeBlockProps) {
 }
 
 export function PropTable({ title, rows }: { title: string; rows: PropRow[] }) {
+  const t = useSiteText();
   return (
     <div className="site-props">
       <div className="site-props__scroll">
@@ -76,14 +79,14 @@ export function PropTable({ title, rows }: { title: string; rows: PropRow[] }) {
               whiteSpace: "nowrap",
             }}
           >
-            {title} props
+            {title} {t.code.propsSuffix}
           </caption>
           <thead>
             <tr>
-              <th scope="col">Prop</th>
-              <th scope="col">Tipe</th>
-              <th scope="col">Default</th>
-              <th scope="col">Keterangan</th>
+              <th scope="col">{t.code.prop}</th>
+              <th scope="col">{t.code.type}</th>
+              <th scope="col">{t.code.default}</th>
+              <th scope="col">{t.code.description}</th>
             </tr>
           </thead>
           <tbody>
