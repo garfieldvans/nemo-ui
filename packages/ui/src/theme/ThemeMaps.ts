@@ -36,11 +36,11 @@ export const palette = {
       text: "ink",
     },
     glass: {
-      blur: "10px",
-      saturate: "1.55",
+      blur: "16px",
+      saturate: "1.8",
       // Tint sangat tipis: Liquid Glass hampir tanpa warna sendiri.
       tint: "#FFFFFF",
-      surfaceOpacity: 24,
+      surfaceOpacity: 18,
       border: "#FFFFFF",
     },
   },

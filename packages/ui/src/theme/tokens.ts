@@ -98,13 +98,13 @@ export const defaultTheme: ThemeTokens = {
   opacity: { ...opacity },
   // Liquid Glass (Apple): kaca bening, bukan kabut putih. Tint sangat
   // tipis supaya isi di belakang tetap terlihat dan warnanya ikut naik,
-  // blur ringan, dan tepi menyala oleh highlight. Refraksi asli tidak
-  // bisa ditiru backdrop-filter browser, jadi ini pendekatan terdekatnya.
+  // blur lebar, dan tepi menyala oleh highlight. Refraksi asli tidak bisa
+  // ditiru backdrop-filter browser, jadi ini pendekatan terdekatnya.
   glass: {
-    blur: "10px",
-    saturate: "1.55",
+    blur: "16px",
+    saturate: "1.8",
     tint: "#FFFFFF",
-    surfaceOpacity: 24,
+    surfaceOpacity: 18,
     border: "#FFFFFF",
   },
   fontFamily,

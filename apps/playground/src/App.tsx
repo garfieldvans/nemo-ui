@@ -135,7 +135,7 @@ function Site({
   }, [path, locale]);
 
   return (
-    <div className="site-shell">
+    <div className="site-shell" data-palette={themeName}>
       <a href="#main" className="site-skip">
         {t.skipToContent}
       </a>

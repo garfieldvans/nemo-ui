@@ -56,8 +56,8 @@ $toast-shadow: var(--nemo-shadow-lg, 0 10px 15px rgba(0, 0, 0, 0.1));
   width: 100%;
   padding: $toast-padding;
   background: var(--nemo-glass-surface, var(--nemo-neutral-0, #ffffff));
-  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
-  backdrop-filter: var(--nemo-glass-filter, blur(10px) saturate(1.55) brightness(1.06));
+  -webkit-backdrop-filter: var(--nemo-glass-filter, blur(16px) saturate(1.8) brightness(1.06));
+  backdrop-filter: var(--nemo-glass-filter, blur(16px) saturate(1.8) brightness(1.06));
   border: 1px solid var(--nemo-glass-border, var(--nemo-neutral-200, #e8eaed));
   border-radius: $toast-radius;
   box-shadow:
