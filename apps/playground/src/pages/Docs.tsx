@@ -169,8 +169,6 @@ const glassDemoVars = {
   "--nemo-neutral-700": "#3f3f46",
   "--nemo-neutral-300": "rgb(255 255 255 / 0.55)",
   "--nemo-primary-text": "#0a5bd0",
-  "--nemo-glass-surface": "color-mix(in srgb, #ffffff 26%, transparent)",
-  "--nemo-glass-border": "color-mix(in srgb, #ffffff 70%, transparent)",
 } as CSSProperties;
 
 export function GlassPreview() {

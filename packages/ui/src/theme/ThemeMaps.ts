@@ -20,6 +20,9 @@ export const palette = {
   // Liquid Glass (Apple): kaca bening abu netral. Tint nyaris tak
   // terlihat, isi di belakang tembus dengan saturasi naik, tepi menyala.
   // Warna brand tetap netral seperti Monochrome; bedanya ada di kaca.
+  // Ini satu-satunya tema yang menyalakan efek kaca (`enabled: true`).
+  // Monochrome sengaja tidak punya blok `glass`, jadi ia memakai default
+  // rata dari tokens.ts: putih/hitam/abu tanpa blur dan tanpa kilau.
   glass: {
     palette: {
       mist: "#F2F2F7",
@@ -36,6 +39,7 @@ export const palette = {
       text: "ink",
     },
     glass: {
+      enabled: true,
       blur: "16px",
       saturate: "1.8",
       // Tint sangat tipis: Liquid Glass hampir tanpa warna sendiri.

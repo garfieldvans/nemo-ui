@@ -43,6 +43,12 @@ export interface ThemeOpacity {
 }
 
 export interface ThemeGlass {
+  /**
+   * Saklar efek kaca. `false` = permukaan rata (tema Monochrome): tanpa blur,
+   * tanpa kilau, tanpa tepi menyala, latar solid. `true` = Liquid Glass.
+   * Default `true` supaya tema lama yang belum punya blok `glass` tidak berubah.
+   */
+  enabled?: boolean;
   /** Radius blur untuk `backdrop-filter` permukaan kaca, mis. `"14px"`. */
   blur: string;
   /** Saturasi di belakang permukaan kaca, mis. `"1.4"`. */
@@ -96,15 +102,14 @@ export const defaultTheme: ThemeTokens = {
   radius: { ...radius },
   shadows: { ...shadows },
   opacity: { ...opacity },
-  // Liquid Glass (Apple): kaca bening, bukan kabut putih. Tint sangat
-  // tipis supaya isi di belakang tetap terlihat dan warnanya ikut naik,
-  // blur lebar, dan tepi menyala oleh highlight. Refraksi asli tidak bisa
-  // ditiru backdrop-filter browser, jadi ini pendekatan terdekatnya.
+  // Default = permukaan rata. Efek kaca adalah TEMA tersendiri (lihat
+  // `palette.glass` di ThemeMaps), bukan efek yang selalu menyala.
   glass: {
-    blur: "16px",
-    saturate: "1.8",
+    enabled: false,
+    blur: "0px",
+    saturate: "1",
     tint: "#FFFFFF",
-    surfaceOpacity: 18,
+    surfaceOpacity: 0,
     border: "#FFFFFF",
   },
   fontFamily,
@@ -256,17 +261,33 @@ export function toCssVarMap(
   //   (~45%) supaya teks terang tetap kontras di atas latar yang gelap.
   // Konsumen yang tidak mengenal token ini (tema lama dari user) tetap aman
   // lewat fallback ke glass default.
+  //
+  // Glass mati (`enabled: false`, mis. Monochrome): setiap komponen memakai
+  // nilai fallback miliknya sendiri (solid neutral-0, neutral-50, dst). Caranya
+  // dengan `initial`, yang membuat custom property menjadi guaranteed-invalid
+  // sehingga `var(--nemo-glass-surface, <fallback>)` memakai fallback-nya.
+  // Jadi tombol, card, modal, dan input kembali rata tanpa mengubah CSS-nya.
   const glass = tokens.glass ?? defaultTheme.glass;
-  const glassSurfacePct =
-    mode === "dark" ? Math.round(glass.surfaceOpacity * 0.45) : glass.surfaceOpacity;
-  map[`--${namespace}-glass-blur`] = glass.blur;
-  map[`--${namespace}-glass-saturate`] = glass.saturate;
-  map[`--${namespace}-glass-filter`] =
-    `blur(${glass.blur}) saturate(${glass.saturate}) brightness(1.06)`;
-  map[`--${namespace}-glass-surface`] =
-    `color-mix(in srgb, ${glass.tint} ${glassSurfacePct}%, transparent)`;
-  map[`--${namespace}-glass-border`] = `color-mix(in srgb, ${glass.border} 85%, transparent)`;
-  map[`--${namespace}-glass-highlight`] = `color-mix(in srgb, ${glass.border} 90%, transparent)`;
+  const glassOn = glass.enabled !== false;
+  if (glassOn) {
+    const glassSurfacePct =
+      mode === "dark" ? Math.round(glass.surfaceOpacity * 0.45) : glass.surfaceOpacity;
+    map[`--${namespace}-glass-blur`] = glass.blur;
+    map[`--${namespace}-glass-saturate`] = glass.saturate;
+    map[`--${namespace}-glass-filter`] =
+      `blur(${glass.blur}) saturate(${glass.saturate}) brightness(1.06)`;
+    map[`--${namespace}-glass-surface`] =
+      `color-mix(in srgb, ${glass.tint} ${glassSurfacePct}%, transparent)`;
+    map[`--${namespace}-glass-border`] = `color-mix(in srgb, ${glass.border} 85%, transparent)`;
+    map[`--${namespace}-glass-highlight`] = `color-mix(in srgb, ${glass.border} 90%, transparent)`;
+  } else {
+    map[`--${namespace}-glass-blur`] = "0px";
+    map[`--${namespace}-glass-saturate`] = "1";
+    map[`--${namespace}-glass-filter`] = "none";
+    map[`--${namespace}-glass-surface`] = "initial";
+    map[`--${namespace}-glass-border`] = "initial";
+    map[`--${namespace}-glass-highlight`] = "transparent";
+  }
 
   // font family
   map[`--${namespace}-font-family`] = tokens.fontFamily;

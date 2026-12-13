@@ -1,6 +1,11 @@
 // Mixin kaca bersama (Liquid Glass).
 // Semua nilai datang dari token --nemo-glass-* yang ditulis tokens.ts, dengan
 // fallback yang sama seperti komponen permukaan lain (Card, Modal, dst).
+//
+// Efek ini hanya menyala di tema Glass. Di tema rata (Monochrome), tokens.ts
+// menulis --nemo-glass-filter: none, highlight: transparent, dan surface/border
+// sebagai `initial` — sehingga var() di sini memakai fallback solid milik
+// masing-masing komponen dan permukaan kembali rata tanpa blur.
 
 @mixin glass-blur {
   -webkit-backdrop-filter: var(--nemo-glass-filter, blur(16px) saturate(1.8) brightness(1.06));
