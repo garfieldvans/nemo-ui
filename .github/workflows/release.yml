@@ -20,7 +20,7 @@ jobs:
       pull-requests: write # buka/update PR "Version Packages"
       id-token: write # provenance attestation (OIDC)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Perlu riwayat penuh agar action bisa mendeteksi tag & commit versi.
           fetch-depth: 0
