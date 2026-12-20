@@ -46,7 +46,7 @@ jobs:
       # dilayani dari subpath /<repo>/ tanpa konfigurasi base tambahan.
       - run: pnpm build-storybook
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: storybook-static
 
